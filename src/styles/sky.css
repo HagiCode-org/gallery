@@ -19,9 +19,7 @@
     overflow: clip;
     border: 1px solid var(--sky-line);
     border-radius: var(--radius-xl);
-    background:
-      radial-gradient(ellipse 52% 78% at 72% 52%, #16264b 0%, transparent 72%),
-      linear-gradient(180deg, var(--sky-mid), var(--sky-deep));
+    background: radial-gradient(ellipse 52% 78% at 72% 52%, #16264b 0%, transparent 72%), linear-gradient(180deg, var(--sky-mid), var(--sky-deep));
     color: var(--sky-fg);
   }
 
@@ -311,12 +309,7 @@
     }
 
     .sky-label {
-      translate: clamp(
-          calc(0.5rem - var(--nxn) * 1cqw),
-          -50%,
-          calc(100cqw - 0.5rem - var(--nxn) * 1cqw - 100%)
-        )
-        0;
+      translate: clamp(calc(0.5rem - var(--nxn) * 1cqw), -50%, calc(100cqw - 0.5rem - var(--nxn) * 1cqw - 100%)) 0;
     }
 
     .sky-copy {
@@ -387,9 +380,7 @@
     overflow: clip;
     border: 1px solid var(--sky-line);
     border-radius: var(--radius-xl);
-    background:
-      radial-gradient(ellipse 60% 90% at 18% 0%, #16264b 0%, transparent 70%),
-      linear-gradient(180deg, var(--sky-mid), var(--sky-deep));
+    background: radial-gradient(ellipse 60% 90% at 18% 0%, #16264b 0%, transparent 70%), linear-gradient(180deg, var(--sky-mid), var(--sky-deep));
     color: var(--sky-fg);
     scroll-margin-top: 1rem;
   }
@@ -427,7 +418,7 @@
     gap: 0.6rem;
     margin: 0;
     color: var(--sky-muted);
-    font-family: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
     font-size: 0.8125rem;
     font-variant-numeric: tabular-nums;
   }
@@ -507,11 +498,10 @@
   }
 
   .roster-art::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
-    background:
-      linear-gradient(0deg, rgb(8 13 25 / 0.94) 0%, rgb(8 13 25 / 0.6) 38%, rgb(8 13 25 / 0.36) 100%);
+    background: linear-gradient(0deg, rgb(8 13 25 / 0.94) 0%, rgb(8 13 25 / 0.6) 38%, rgb(8 13 25 / 0.36) 100%);
   }
 
   .roster-panel[data-pending] .roster-art {
@@ -573,7 +563,7 @@
   .roster-count {
     margin: 0;
     color: var(--sky-star);
-    font-family: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
     font-size: 0.75rem;
     font-variant-numeric: tabular-nums;
   }
@@ -619,16 +609,11 @@
     }
 
     .roster-row::after {
-      content: '';
+      content: "";
       position: absolute;
       inset: -1.75rem calc(-1 * var(--roster-pad)) calc(-1 * var(--roster-pad));
       z-index: 1;
-      background: radial-gradient(
-        circle 19rem at var(--lx, 50%) var(--ly, 50%),
-        transparent 0%,
-        rgb(8 13 25 / 0.1) 45%,
-        rgb(8 13 25 / 0.42) 100%
-      );
+      background: radial-gradient(circle 19rem at var(--lx, 50%) var(--ly, 50%), transparent 0%, rgb(8 13 25 / 0.1) 45%, rgb(8 13 25 / 0.42) 100%);
       /* The room's own edges are the veil's edges; the top, under the heading, fades in so it leaves no seam. */
       mask-image: linear-gradient(180deg, transparent, #000 2.5rem);
       opacity: 0;

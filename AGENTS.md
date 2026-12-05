@@ -19,7 +19,7 @@ pnpm run dev                    # i18n generate, then astro dev --host 0.0.0.0
 pnpm run build                  # i18n generate, then astro build
 pnpm run check                  # i18n generate, astro check, tsc --noEmit
 pnpm run verify                 # build, then scripts/verify-foundation.mjs
-pnpm test                       # i18n generate, node --test scripts/__tests__/*.test.mjs, vitest run src
+pnpm test                       # i18n generate, node --test scripts/__tests__/*.test.mjs, vp test run src
 pnpm run i18n:check             # audit, doctor, generate and generate --check (run in CI)
 pnpm run i18n:generate          # regenerate i18n resources from src/i18n
 pnpm run check:registry         # registry neutrality (also run in CI)

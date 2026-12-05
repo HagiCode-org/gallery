@@ -132,7 +132,35 @@
     /* Motion curves shared by every component. --spring settles with one small overshoot. */
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-    --spring: linear(0, 0.0368 3.8%, 0.128 7.7%, 0.2497 11.5%, 0.3835 15.4%, 0.5163 19.2%, 0.6391 23.1%, 0.7469 26.9%, 0.8369 30.8%, 0.9089 34.6%, 0.9637 38.5%, 1.0032 42.3%, 1.0295 46.2%, 1.0453 50%, 1.0528 53.8%, 1.0542 57.7%, 1.0514 61.5%, 1.0459 65.4%, 1.0391 69.2%, 1.0318 73.1%, 1.0247 76.9%, 1.0182 80.8%, 1.0126 84.6%, 1.0079 88.5%, 1.0042 92.3%, 1.0014 96.2%, 1);
+    --spring: linear(
+      0,
+      0.0368 3.8%,
+      0.128 7.7%,
+      0.2497 11.5%,
+      0.3835 15.4%,
+      0.5163 19.2%,
+      0.6391 23.1%,
+      0.7469 26.9%,
+      0.8369 30.8%,
+      0.9089 34.6%,
+      0.9637 38.5%,
+      1.0032 42.3%,
+      1.0295 46.2%,
+      1.0453 50%,
+      1.0528 53.8%,
+      1.0542 57.7%,
+      1.0514 61.5%,
+      1.0459 65.4%,
+      1.0391 69.2%,
+      1.0318 73.1%,
+      1.0247 76.9%,
+      1.0182 80.8%,
+      1.0126 84.6%,
+      1.0079 88.5%,
+      1.0042 92.3%,
+      1.0014 96.2%,
+      1
+    );
     scrollbar-color: color-mix(in oklab, var(--muted-foreground) 55%, transparent) transparent;
     accent-color: var(--primary);
     -webkit-tap-highlight-color: transparent;
@@ -149,16 +177,7 @@
     overflow-x: clip;
     background: var(--background);
     color: var(--foreground);
-    font-family:
-      system-ui,
-      -apple-system,
-      'Segoe UI',
-      Roboto,
-      'Helvetica Neue',
-      Arial,
-      'PingFang SC',
-      'Microsoft YaHei',
-      sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
     line-height: 1.6;
     overflow-wrap: break-word;
   }
@@ -186,4 +205,3 @@
     outline-offset: 3px;
   }
 }
-
