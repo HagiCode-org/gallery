@@ -50,6 +50,7 @@ The `i18n:sync`, `i18n:sync:write`, `i18n:prune` and `i18n:prune:write` scripts 
 
 - `.github/workflows/gallery-ci.yml`: on pull requests to `main`. Runs a frozen-lockfile install, `check:registry`, `i18n:check`, `check`, `test` and `verify`.
 - `.github/workflows/gallery-deploy-gh-pages.yml`: on push to `main`, on manual dispatch, and hourly at minute 17 (`17 * * * *`). It builds, verifies, assembles the gh-pages payload and warms the deployment domains.
+- `.gitea/workflows/sync-main.yml` (on the NAS Gitea): keeps GitHub's `main` following the NAS `main`, fast-forward only, never force. Runs on push to `main`, every 30 minutes and on manual dispatch. Commit and push to `origin` (the NAS); do not push to GitHub yourself.
 
 ## Package Management
 
