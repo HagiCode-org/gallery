@@ -31,9 +31,10 @@ export default defineConfig({
     },
   },
   integrations: [
-    // Both Hagilight integrations keep their default features on. hagilightFavicon() edits Astro's config head only;
+    // Hagilight keeps its other default features on. hagilightFavicon() edits Astro's config head only;
     // the layout passes the same icon through SEOHead (see src/layouts/BaseLayout.astro).
-    hagilight(),
+    // PostHog, Google Analytics and 51LA are composed in BaseLayout.astro with one consent popup, so the integration's own PostHog and popup are off here.
+    hagilight({ analytics: { posthog: { enabled: false } } }),
     hagilightFavicon(),
     // React renders the shadcn components to static HTML at build time. No client:* directive is used.
     react(),
