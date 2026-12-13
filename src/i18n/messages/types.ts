@@ -36,12 +36,6 @@ export interface Messages {
   }
   readonly images: PluralForms
   readonly albums: PluralForms
-  readonly notFound: {
-    readonly title: string
-    readonly description: string
-    readonly body: string
-    readonly back: string
-  }
   readonly album: {
     readonly nav: string
     readonly back: string
