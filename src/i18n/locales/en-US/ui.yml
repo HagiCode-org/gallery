@@ -22,11 +22,6 @@ albums:
   few: "{{n}} albums"
   many: "{{n}} albums"
   other: "{{n}} albums"
-notFound:
-  title: Page not found
-  description: The address is not an album or a page of the gallery.
-  body: This address is not an album or a page of the gallery. An album that is not published has no page.
-  back: Back to the albums
 album:
   nav: Album
   back: All albums

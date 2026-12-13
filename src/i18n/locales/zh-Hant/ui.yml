@@ -22,11 +22,6 @@ albums:
   few: "{{n}} 個相簿"
   many: "{{n}} 個相簿"
   other: "{{n}} 個相簿"
-notFound:
-  title: 找不到頁面
-  description: 此網址不是圖庫中的相簿或頁面。
-  body: 此網址不是圖庫中的相簿或頁面。尚未發佈的相簿沒有頁面。
-  back: 返回相簿列表
 album:
   nav: 相簿
   back: 所有相簿

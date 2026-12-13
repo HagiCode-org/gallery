@@ -116,11 +116,19 @@ for (const file of htmlFiles) {
     .replace(/index\.html$/u, "")}`
   const pageUrl = new URL(pageRoute, PAGE_ORIGIN).href
   const html = readFileSync(file, "utf8")
+
+  // 404.html is the unified Hagilight 404 and redirect page: a standalone page with no site shell, owned by the Hagilight
+  // package. It is checked for its own markers only; the page rules below describe the gallery's own pages.
+  if (page === "dist/404.html") {
+    expect(html.includes("data-hagilight-not-found-page"), `${page} must be the unified Hagilight 404 page`)
+    expect(html.includes("data-hagilight-not-found"), `${page} must carry the unified Hagilight 404 redirect`)
+    continue
+  }
+
   const metaTags = html.match(/<meta\b[^>]*>/giu) ?? []
   const linkTags = html.match(/<link\b[^>]*>/giu) ?? []
 
-  // The language the address carries. 404.html is the one page whose address says nothing; it ships in the default language.
-  const pageLocale = page === "dist/404.html" ? DEFAULT_LOCALE : splitLocalePath(pageRoute).locale
+  const pageLocale = splitLocalePath(pageRoute).locale
   expect(new RegExp(`<html\\b[^>]*\\slang="${pageLocale}"`, "u").test(html), `${page} root element must declare lang="${pageLocale}"`)
   expect((html.match(/<title>/giu) ?? []).length === 1, `${page} must contain exactly one <title>`)
   const canonicalLinks = linkTags.filter((tag) => attr(tag, "rel") === "canonical")
@@ -144,19 +152,15 @@ for (const file of htmlFiles) {
   expect(languageLinks.length === SUPPORTED_LOCALES.length, `${page} language menu must list ${SUPPORTED_LOCALES.length} languages, found ${languageLinks.length}`)
   expect(html.includes("data-theme-toggle"), `${page} must render the theme toggle`)
   expect(html.includes("localStorage.getItem('starlight-theme')"), `${page} must apply the stored theme before first paint`)
-  // Pages that exist in every language pair their translations with hreflang links; 404.html exists once.
+  // Every page pairs its translations with hreflang links.
   const alternates = linkTags.filter((tag) => attr(tag, "rel") === "alternate" && attr(tag, "hreflang") !== undefined)
-  if (page === "dist/404.html") {
-    expect(alternates.length === 0, `${page} must not declare hreflang alternates, found ${alternates.length}`)
-  } else {
-    const pagePath = splitLocalePath(pageRoute).path
-    const wanted = new Map([...SUPPORTED_LOCALES.map((code) => [code, `${SITE_URL}${localePath(code, pagePath)}`]), ["x-default", `${SITE_URL}${localePath(DEFAULT_LOCALE, pagePath)}`]])
-    const found = new Map(alternates.map((tag) => [attr(tag, "hreflang"), decodeAttr(attr(tag, "href") ?? "")]))
-    expect(
-      found.size === wanted.size && [...wanted].every(([code, href]) => found.get(code) === href),
-      `${page} hreflang alternates must be ${[...wanted].map(([code, href]) => `${code} ${href}`).join(", ")}`,
-    )
-  }
+  const pagePath = splitLocalePath(pageRoute).path
+  const wanted = new Map([...SUPPORTED_LOCALES.map((code) => [code, `${SITE_URL}${localePath(code, pagePath)}`]), ["x-default", `${SITE_URL}${localePath(DEFAULT_LOCALE, pagePath)}`]])
+  const found = new Map(alternates.map((tag) => [attr(tag, "hreflang"), decodeAttr(attr(tag, "href") ?? "")]))
+  expect(
+    found.size === wanted.size && [...wanted].every(([code, href]) => found.get(code) === href),
+    `${page} hreflang alternates must be ${[...wanted].map(([code, href]) => `${code} ${href}`).join(", ")}`,
+  )
 
   // Footer: exactly one, with attribution, build labels, and sitemap and RSS links that resolve.
   const footers = html.match(/<footer\b[\s\S]*?<\/footer>/giu) ?? []

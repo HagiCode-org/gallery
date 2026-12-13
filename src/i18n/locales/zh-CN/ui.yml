@@ -22,11 +22,6 @@ albums:
   few: "{{n}} 个相册"
   many: "{{n}} 个相册"
   other: "{{n}} 个相册"
-notFound:
-  title: 页面不存在
-  description: 该地址不是图库中的相册或页面。
-  body: 该地址不是图库中的相册或页面。尚未发布的相册没有页面。
-  back: 返回相册列表
 album:
   nav: 相册
   back: 全部相册

@@ -22,11 +22,6 @@ albums:
   few: "{{n}} Alben"
   many: "{{n}} Alben"
   other: "{{n}} Alben"
-notFound:
-  title: Seite nicht gefunden
-  description: Diese Adresse ist weder ein Album noch eine Seite der Galerie.
-  body: Diese Adresse ist weder ein Album noch eine Seite der Galerie. Ein nicht veröffentlichtes Album hat keine Seite.
-  back: Zurück zu den Alben
 album:
   nav: Album
   back: Alle Alben

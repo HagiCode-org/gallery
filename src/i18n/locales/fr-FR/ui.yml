@@ -22,11 +22,6 @@ albums:
   few: "{{n}} albums"
   many: "{{n}} d’albums"
   other: "{{n}} albums"
-notFound:
-  title: Page introuvable
-  description: Cette adresse n’est ni un album ni une page de la galerie.
-  body: Cette adresse n’est ni un album ni une page de la galerie. Un album non publié n’a pas de page.
-  back: Retour aux albums
 album:
   nav: Album
   back: Tous les albums
