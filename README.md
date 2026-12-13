@@ -47,6 +47,15 @@ pnpm run build
 pnpm run preview
 ```
 
+To check and test the code:
+
+```bash
+pnpm run check            # astro check and tsc --noEmit
+pnpm test                 # script tests and the src unit tests
+pnpm run i18n:check       # locale audit and generated i18n resources (also run in CI)
+pnpm run verify           # build, then scripts/verify-foundation.mjs
+```
+
 ## PostHog events
 
 The viewer sends two site-level events to PostHog when a visitor has not opted out and PostHog is loaded. They are
