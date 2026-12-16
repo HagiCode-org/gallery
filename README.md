@@ -63,7 +63,7 @@ defined in `src/lib/posthog-events.ts`, and the viewer sends them from `src/scri
 
 | Event | When it fires | Properties |
 |-------|---------------|------------|
-| `gallery_image_opened` | The viewer opens from a thumbnail or from a shared `#image` link. Moving to another image inside an open viewer does not send it. | `album`: the album's public slug |
+| `gallery_image_opened` | The viewer opens from a thumbnail or from a shared image link (the URL fragment is the image key). Moving to another image inside an open viewer does not send it. | `album`: the album's public slug |
 | `gallery_image_zoomed` | A zoom-in step starts a zoom gesture: a wheel or pinch step, a double tap, the zoom button, or `+`. | none |
 
 `album` is the only property. No image URL, file name, caption or prompt is ever sent.
