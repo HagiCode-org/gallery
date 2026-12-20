@@ -229,8 +229,8 @@ importers:
         specifier: ^0.9.10
         version: 0.9.11(@emnapi/runtime@1.11.3)(prettier@3.9.10)(typescript@6.0.3)
       '@hagicode/hagi18n':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.3.4
+        version: 0.3.4
       '@types/react':
         specifier: ^19.3.0
         version: 19.3.0
@@ -696,8 +696,8 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@hagicode/hagi18n@0.3.3':
-    resolution: {integrity: sha512-EodZQ89yfghu4+1SF9tFsR9h2BDOc4nEZoZTwz1BPCv3dXoX9pHqVeA1LusifIJFcXECJvMQqxLDpN98nQxUIg==}
+  '@hagicode/hagi18n@0.3.4':
+    resolution: {integrity: sha512-MvH6IHCzcr/TYaV7PXx77p/Gj5NqzkZ3tVF8zIPjE6f8Kgvmpb+wEl+LuQ4Z0dQ20AHSlrgGKUQCQz0vZQmnKg==}
     engines: {node: '>=24.0.0'}
     hasBin: true
 
@@ -5372,7 +5372,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@hagicode/hagi18n@0.3.3':
+  '@hagicode/hagi18n@0.3.4':
     dependencies:
       '@types/js-yaml': 4.0.9
       commander: 14.0.3
