@@ -56,6 +56,7 @@ The `i18n:sync`, `i18n:sync:write`, `i18n:prune` and `i18n:prune:write` scripts 
 
 - The repository uses pnpm, pinned in `package.json` `packageManager`. Run `corepack enable` once, then `pnpm install`. `pnpm-lock.yaml` is the only lockfile.
 - Settings live in `pnpm-workspace.yaml`. `allowBuilds` lists the dependencies whose install scripts may run; review any new dependency with an install script and add it there.
+- `overrides` in `pnpm-workspace.yaml` pins patched transitive versions (cross-spawn, vite; the advisories are in the comment there). Do not drop an override without checking its advisory.
 - A local registry mirror belongs in `~/.npmrc` only. `pnpm run check:registry` fails on mirror hosts in tracked files.
 - Undeclared imports fail under pnpm's strict layout: declare the package instead of hoisting it.
 
