@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+/* The shared components: their stylesheets and class scanning. This site keeps its own tokens and @theme mapping (so source.css, not tailwind.css). */
+@import "@hagicode/ui/source.css";
 
 /* The dark variant follows the active theme: an explicit data-theme="dark", or, with no attribute, a dark system
    preference. An explicit light choice turns it off even on a dark system. The header's theme toggle
@@ -25,6 +27,7 @@
   --popover: #ffffff;
   --popover-foreground: #202938;
   --primary: #1d4ed8;
+  --primary-text: #1d4ed8;
   --primary-foreground: #ffffff;
   --secondary: #eff4ff;
   --secondary-foreground: #1f3b75;
@@ -55,6 +58,7 @@
   --popover: #18243a;
   --popover-foreground: #e5ebf5;
   --primary: #8fb0ff;
+  --primary-text: #8fb0ff;
   --primary-foreground: #101a2a;
   --secondary: #1d2a40;
   --secondary-foreground: #e5ebf5;
@@ -79,6 +83,7 @@
     --popover: #18243a;
     --popover-foreground: #e5ebf5;
     --primary: #8fb0ff;
+    --primary-text: #8fb0ff;
     --primary-foreground: #101a2a;
     --secondary: #1d2a40;
     --secondary-foreground: #e5ebf5;
@@ -106,6 +111,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-primary-text: var(--primary-text);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);

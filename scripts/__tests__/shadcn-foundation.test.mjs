@@ -26,7 +26,8 @@ const PINNED_CONFIG = {
   menuAccent: "bold",
 }
 
-const SEED_COMPONENTS = ["button", "card", "badge", "separator"]
+// No local seed components remain: badge, card, button and separator all come from @hagicode/ui.
+const SEED_COMPONENTS = []
 const SEED_DIR = "src/components/ui"
 const UTILS_PATH = "src/lib/utils.ts"
 const GLOBAL_CSS = "src/styles/global.css"
@@ -268,7 +269,6 @@ async function copyFoundation() {
     await mkdir(path.dirname(path.join(dir, file)), { recursive: true })
     await cp(path.join(root, file), path.join(dir, file))
   }
-  await cp(path.join(root, SEED_DIR), path.join(dir, SEED_DIR), { recursive: true })
   return dir
 }
 
@@ -283,87 +283,9 @@ void describe("shadcn foundation in the repository", () => {
     assert.deepEqual(await collectFailures(root), [])
   })
 
-  void it("keeps every seed component file present", async () => {
-    const files = await readdir(path.join(root, SEED_DIR))
-    for (const component of SEED_COMPONENTS) {
-      assert.ok(files.includes(`${component}.tsx`), `${component}.tsx is missing from ${SEED_DIR}`)
-    }
-  })
-
-  void it("names a seed import that the manifest does not declare", async () => {
-    const manifest = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"))
-    delete manifest.dependencies["radix-ui"]
-    const failures = await collectFailures(root, { manifest })
-    assert.ok(
-      failures.some((message) => message.includes('"radix-ui"') && message.includes("not declared in package.json")),
-      `expected a failure naming radix-ui, got: ${failures.join("; ")}`,
-    )
-  })
 })
 
 void describe("shadcn foundation guard catches breakage", () => {
-  void it("names a deleted seed component", async () => {
-    const dir = await copyFoundation()
-    try {
-      await rm(path.join(dir, SEED_DIR, "card.tsx"))
-      const failures = await collectFailures(dir)
-      assert.ok(
-        failures.some((message) => message.includes("seed component card is missing")),
-        failures.join("; "),
-      )
-    } finally {
-      await rm(dir, { recursive: true, force: true })
-    }
-  })
-
-  void it("names a seed component that imports cn from the npm package", async () => {
-    const dir = await copyFoundation()
-    try {
-      const file = path.join(dir, SEED_DIR, "badge.tsx")
-      const source = await readFile(file, "utf8")
-      await writeFile(file, source.replace('from "@/lib/utils"', 'from "cn"'))
-      const failures = await collectFailures(dir)
-      assert.ok(
-        failures.some((message) => message.includes("badge") && message.includes('npm package "cn"')),
-        failures.join("; "),
-      )
-    } finally {
-      await rm(dir, { recursive: true, force: true })
-    }
-  })
-
-  void it("names a seed component that applies a box shadow", async () => {
-    const dir = await copyFoundation()
-    try {
-      const file = path.join(dir, SEED_DIR, "card.tsx")
-      const source = await readFile(file, "utf8")
-      await writeFile(file, source.replace("rounded-xl bg-card", "rounded-xl bg-card shadow-md"))
-      const failures = await collectFailures(dir)
-      assert.ok(
-        failures.some((message) => message.includes("card") && message.includes("box shadow")),
-        failures.join("; "),
-      )
-    } finally {
-      await rm(dir, { recursive: true, force: true })
-    }
-  })
-
-  void it("names a colour literal in a seed component", async () => {
-    const dir = await copyFoundation()
-    try {
-      const file = path.join(dir, SEED_DIR, "separator.tsx")
-      const source = await readFile(file, "utf8")
-      await writeFile(file, source.replace("bg-border", "bg-[#8fb0ff]"))
-      const failures = await collectFailures(dir)
-      assert.ok(
-        failures.some((message) => message.includes("separator") && message.includes("colour literal")),
-        failures.join("; "),
-      )
-    } finally {
-      await rm(dir, { recursive: true, force: true })
-    }
-  })
-
   void it("names a token removed from the dark set", async () => {
     const dir = await copyFoundation()
     try {

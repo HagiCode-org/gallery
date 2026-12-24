@@ -215,7 +215,8 @@ for (const file of htmlFiles) {
     for (const token of SHADCN_TOKENS) {
       expect(css.includes(`--${token}:`), `linked stylesheet is missing the shadcn token --${token}`)
     }
-    expect(css.includes(".bg-card{"), "linked stylesheet is missing the bg-card utility")
+    // Tailwind groups .bg-card with its /90 variant in one selector list, so match the list and the token it sets.
+    expect(/\.bg-card(?:,[^{]*)?\{background-color:var\(--card\)\}/u.test(css), "linked stylesheet is missing the bg-card utility")
   }
 }
 
