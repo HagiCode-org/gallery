@@ -27,8 +27,8 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.0",
-    "@hagicode/hagilight": "0.32.2",
-    "@hagicode/hagilight-core": "0.32.2",
+    "@hagicode/hagilight": "0.34.1",
+    "@hagicode/hagilight-core": "0.34.1",
     "@hagicode/ui": "0.7.0",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.3.8",
