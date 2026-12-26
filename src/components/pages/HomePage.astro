@@ -1,5 +1,5 @@
 ---
-import QQGroup from '@hagicode/hagilight-core/QQGroup';
+import { renderQqGroup } from '@hagicode/hagilight-core/qq-group';
 import AlbumCard from '@/components/gallery/AlbumCard.astro';
 import ModelPanel from '@/components/gallery/ModelPanel.astro';
 import Thumb from '@/components/gallery/Thumb.astro';
@@ -90,9 +90,7 @@ const albumHref = (loaded: LoadedAlbum) => {
           <path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"></path>
         </svg>
       </a>
-      <div class="sky-community">
-        <QQGroup locale={locale} />
-      </div>
+      <div class="sky-community" set:html={renderQqGroup({ locale })} />
     </div>
     {
       stars.length > 0 && (
@@ -191,5 +189,8 @@ const albumHref = (loaded: LoadedAlbum) => {
   <script>
     import '../../scripts/gallery-client.ts';
     import '../../scripts/sky.ts';
+    import { installQqGroup } from '@hagicode/hagilight-core/qq-group';
+
+    installQqGroup();
   </script>
 </BaseLayout>
