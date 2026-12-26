@@ -66,6 +66,14 @@
     text-wrap: pretty;
   }
 
+  .sky-community {
+    --hagilight-qq-surface: var(--card);
+    --hagilight-qq-text: var(--card-foreground);
+    --hagilight-qq-accent: var(--primary);
+    --hagilight-qq-on-accent: var(--primary-foreground);
+    margin-top: 0.75rem;
+  }
+
   .sky-cta {
     display: inline-flex;
     align-items: center;
