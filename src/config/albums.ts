@@ -38,71 +38,16 @@ export const ALBUMS: readonly Album[] = [
     prefix: "anime-theme-backgrounds",
   },
   {
-    slug: "antigravity-feather-girl-gallery",
-    prefix: "antigravity-feather-girl-gallery",
-    featuredOnHome: true,
-  },
-  {
     slug: "cat-head-gallery",
     prefix: "cat-head-gallery",
-  },
-  {
-    slug: "claude-antler-girl-gallery",
-    prefix: "claude-antler-girl-gallery",
-    featuredOnHome: true,
-  },
-  {
-    slug: "deepseek-whale-girl-gallery",
-    prefix: "deepseek-whale-girl-gallery",
-    featuredOnHome: true,
   },
   {
     slug: "document-subject-theme-previews",
     prefix: "document-subject-theme-previews",
   },
   {
-    slug: "doubao-sunny-girl-gallery",
-    prefix: "doubao-sunny-girl-gallery",
-    featuredOnHome: true,
-  },
-  {
-    slug: "gemini-twin-star-girl-gallery",
-    prefix: "gemini-twin-star-girl-gallery",
-    featuredOnHome: true,
-  },
-  {
-    slug: "glm-black-book-girl-gallery",
-    prefix: "glm-black-book-girl-gallery",
-    featuredOnHome: true,
-  },
-  {
-    slug: "gpt-knot-girl-gallery",
-    prefix: "gpt-knot-girl-gallery",
-    featuredOnHome: true,
-  },
-  {
-    slug: "grok-punk-girl-gallery",
-    prefix: "grok-punk-girl-gallery",
-    featuredOnHome: true,
-  },
-  {
     slug: "hero-avatars",
     prefix: "hero-avatars",
-  },
-  {
-    slug: "hunyuan-neon-girl-gallery",
-    prefix: "hunyuan-neon-girl-gallery",
-    featuredOnHome: true,
-  },
-  {
-    slug: "kimi-moon-girl-gallery",
-    prefix: "kimi-moon-girl-gallery",
-    featuredOnHome: true,
-  },
-  {
-    slug: "minimax-conch-girl-gallery",
-    prefix: "minimax-conch-girl-gallery",
-    featuredOnHome: true,
   },
   {
     slug: "planning-direction-icons",
@@ -115,11 +60,6 @@ export const ALBUMS: readonly Album[] = [
   {
     slug: "prompt-scenario-covers",
     prefix: "prompt-scenario-covers",
-  },
-  {
-    slug: "qwen-porcelain-girl-gallery",
-    prefix: "qwen-porcelain-girl-gallery",
-    featuredOnHome: true,
   },
   {
     slug: "scenario-stage-backgrounds",

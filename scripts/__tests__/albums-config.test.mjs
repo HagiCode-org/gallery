@@ -13,24 +13,12 @@ const EXPECTED_PREFIXES = [
   "achievement-icons",
   "agent-cli-default-cats",
   "anime-theme-backgrounds",
-  "antigravity-feather-girl-gallery",
   "cat-head-gallery",
-  "claude-antler-girl-gallery",
-  "deepseek-whale-girl-gallery",
   "document-subject-theme-previews",
-  "doubao-sunny-girl-gallery",
-  "gemini-twin-star-girl-gallery",
-  "glm-black-book-girl-gallery",
-  "gpt-knot-girl-gallery",
-  "grok-punk-girl-gallery",
   "hero-avatars",
-  "hunyuan-neon-girl-gallery",
-  "kimi-moon-girl-gallery",
-  "minimax-conch-girl-gallery",
   "planning-direction-icons",
   "preset-task-backgrounds",
   "prompt-scenario-covers",
-  "qwen-porcelain-girl-gallery",
   "scenario-stage-backgrounds",
   "session-favicons",
   "startup-splash",
@@ -63,24 +51,8 @@ void describe("album configuration (task 1.2)", () => {
     assert.equal(new Set(ALBUMS.map((album) => album.prefix)).size, ALBUMS.length)
   })
 
-  void it("includes the model character albums in the home rotation and excludes default cats", () => {
-    assert.deepEqual(
-      ALBUMS.filter((album) => album.featuredOnHome).map((album) => album.slug),
-      [
-        "antigravity-feather-girl-gallery",
-        "claude-antler-girl-gallery",
-        "deepseek-whale-girl-gallery",
-        "doubao-sunny-girl-gallery",
-        "gemini-twin-star-girl-gallery",
-        "glm-black-book-girl-gallery",
-        "gpt-knot-girl-gallery",
-        "grok-punk-girl-gallery",
-        "hunyuan-neon-girl-gallery",
-        "kimi-moon-girl-gallery",
-        "minimax-conch-girl-gallery",
-        "qwen-porcelain-girl-gallery",
-      ],
-    )
+  void it("features no album on the home page", () => {
+    assert.deepEqual(ALBUMS.filter((album) => album.featuredOnHome), [])
   })
 
   void it("refuses a duplicate slug and names it", () => {
