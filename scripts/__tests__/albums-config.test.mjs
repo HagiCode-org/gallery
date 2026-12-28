@@ -9,22 +9,7 @@ import { ALBUMS, IMAGE_BASE_URL, assertUniqueAlbums } from "../../src/config/alb
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 const CONFIG_FILE = path.join(root, "src", "config", "albums.ts")
 
-const EXPECTED_PREFIXES = [
-  "achievement-icons",
-  "agent-cli-default-cats",
-  "anime-theme-backgrounds",
-  "cat-head-gallery",
-  "document-subject-theme-previews",
-  "hero-avatars",
-  "planning-direction-icons",
-  "preset-task-backgrounds",
-  "prompt-scenario-covers",
-  "scenario-stage-backgrounds",
-  "session-favicons",
-  "startup-splash",
-  "tier-rating-badges",
-  "tokenmonitor-stage-illustrations",
-]
+const EXPECTED_PREFIXES = ["hero-avatars"]
 
 // Every file under src/, as absolute paths.
 async function sourceFiles(dir = path.join(root, "src")) {

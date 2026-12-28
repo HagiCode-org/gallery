@@ -6,7 +6,7 @@ header:
   themeLight: Claro
   themeDark: Oscuro
 home:
-  lede: "Las imágenes detrás de HagiCode: avatares de gatos, retratos de héroes, escenas de inicio. Cada una se genera con img-gen, se agrupa en un álbum y se abre con el prompt que la creó."
+  lede: "Los retratos de héroes detrás de HagiCode. Cada uno se genera con img-gen y se abre con el prompt que lo creó."
   browse: Explorar los álbumes
   albumsHeading: Álbumes
   modelsHeading: Modelos

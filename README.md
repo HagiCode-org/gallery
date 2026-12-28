@@ -7,10 +7,9 @@ pipeline publishes.
 ## What you get
 
 - **A home page of albums.** Each published album is listed with its name and description. The agent and model albums (`featuredOnHome` in `src/config/albums.ts`) stand in their own dark room under the sky, one panel each: on a mouse the open panel follows the pointer or keyboard focus, on touch the panels swipe. Every other album stays on the wall below. The pictures on the home page, and which model panel starts open, are drawn at random once per build and cut to small AVIF files (`src/lib/gallery/homeThumbs.ts`, written under `/_astro/`), so every visitor gets the same few small files until the next build.
-  The model character albums were withdrawn on 2026-12-27, so no album is featured now and the home page shows only the sky and the wall.
-  Selected agent and model albums take turns in the first spot on each visit or refresh once published. Agent CLI
-  default cats stays in the regular album list. Covers, stacks and sky
-  pictures are sampled from each album on every visit; the same cover appears in the sky and on its card.
+  Only the hero avatars album is listed for now; the other albums were withdrawn on 2026-12-28. The site stays up for a
+  later redesign that adds video content. Covers and sky pictures are sampled from the album on every visit; the same
+  cover appears in the sky and on its card.
   Every part of a model panel opens its album, pictures included, and every way into an album (panel, card, star) opens it at the picture shown as its cover: the link carries `#cover=<image key>`, and the album page scrolls to that picture and rings it once.
 - **A grid page per album.** Every album shows its images as a grid of thumbnails, with a control to change the thumbnail
   size.

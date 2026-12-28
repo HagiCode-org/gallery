@@ -6,7 +6,7 @@ header:
   themeLight: 라이트
   themeDark: 다크
 home:
-  lede: "HagiCode 뒤에 있는 이미지들: 고양이 아바타, 히어로 초상화, 스플래시 장면. 모두 img-gen으로 렌더링해 앨범으로 묶었고, 각 이미지를 만든 프롬프트와 함께 볼 수 있습니다."
+  lede: "HagiCode 뒤에 있는 히어로 초상화들. 모두 img-gen으로 렌더링했고, 각 이미지를 만든 프롬프트와 함께 볼 수 있습니다."
   browse: 앨범 둘러보기
   albumsHeading: 앨범
   modelsHeading: 모델

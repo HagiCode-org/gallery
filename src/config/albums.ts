@@ -26,60 +26,8 @@ export interface Album {
 
 export const ALBUMS: readonly Album[] = [
   {
-    slug: "achievement-icons",
-    prefix: "achievement-icons",
-  },
-  {
-    slug: "agent-cli-default-cats",
-    prefix: "agent-cli-default-cats",
-  },
-  {
-    slug: "anime-theme-backgrounds",
-    prefix: "anime-theme-backgrounds",
-  },
-  {
-    slug: "cat-head-gallery",
-    prefix: "cat-head-gallery",
-  },
-  {
-    slug: "document-subject-theme-previews",
-    prefix: "document-subject-theme-previews",
-  },
-  {
     slug: "hero-avatars",
     prefix: "hero-avatars",
-  },
-  {
-    slug: "planning-direction-icons",
-    prefix: "planning-direction-icons",
-  },
-  {
-    slug: "preset-task-backgrounds",
-    prefix: "preset-task-backgrounds",
-  },
-  {
-    slug: "prompt-scenario-covers",
-    prefix: "prompt-scenario-covers",
-  },
-  {
-    slug: "scenario-stage-backgrounds",
-    prefix: "scenario-stage-backgrounds",
-  },
-  {
-    slug: "session-favicons",
-    prefix: "session-favicons",
-  },
-  {
-    slug: "startup-splash",
-    prefix: "startup-splash",
-  },
-  {
-    slug: "tier-rating-badges",
-    prefix: "tier-rating-badges",
-  },
-  {
-    slug: "tokenmonitor-stage-illustrations",
-    prefix: "tokenmonitor-stage-illustrations",
   },
 ]
 

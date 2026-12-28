@@ -6,7 +6,7 @@ header:
   themeLight: Hell
   themeDark: Dunkel
 home:
-  lede: "Die Bilder hinter HagiCode: Katzen-Avatare, Heldenporträts, Startbildschirm-Szenen. Jedes Bild wird mit img-gen erzeugt, in einem Album gesammelt und lässt sich mit dem Prompt öffnen, der es hervorgebracht hat."
+  lede: "Die Heldenporträts hinter HagiCode. Jedes Bild wird mit img-gen erzeugt und lässt sich mit dem Prompt öffnen, der es hervorgebracht hat."
   browse: Alben ansehen
   albumsHeading: Alben
   modelsHeading: Modelle
