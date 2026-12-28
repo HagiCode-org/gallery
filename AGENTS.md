@@ -32,6 +32,7 @@ The `i18n:sync`, `i18n:sync:write`, `i18n:prune` and `i18n:prune:write` scripts 
 - `src/config/albums.ts`: the album list. `featuredOnHome` marks the agent and model albums that stand on the home page; `listBeforePublish` lists an album as "Images coming soon" before its first publish.
 - `src/lib/gallery/homeThumbs.ts`: the home page thumbnails, cut to AVIF at build time.
 - `src/lib/posthog-events.ts`, `src/scripts/viewer.ts`: the two analytics events and the viewer that sends them.
+- Shared UI controls (Badge, Card) come from `@hagicode/ui`, pinned to an exact version in `package.json`; there is no local `src/components/ui/`. `src/styles/global.css` imports `@hagicode/ui/source.css` so Tailwind scans the package's classes.
 - `src/i18n/`: locale resources and the `locales/<locale>/` YAML files; `hagi18n.yaml` is the locale tool's config.
 - `scripts/generate-i18n-resources.mjs`: generates the i18n resources; `--check` fails when they are stale.
 - `PRODUCT.md`: product purpose and users. `DESIGN.md`: the visual design tokens and rules.
