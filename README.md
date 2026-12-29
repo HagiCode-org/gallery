@@ -6,10 +6,10 @@ pipeline publishes.
 
 ## What you get
 
-- **A home page of albums.** Each published album is listed with its name and description. The agent and model albums (`featuredOnHome` in `src/config/albums.ts`) stand in their own dark room under the sky, one panel each: on a mouse the open panel follows the pointer or keyboard focus, on touch the panels swipe. Every other album stays on the wall below. The pictures on the home page, and which model panel starts open, are drawn at random once per build and cut to small AVIF files (`src/lib/gallery/homeThumbs.ts`, written under `/_astro/`), so every visitor gets the same few small files until the next build.
-  Only the hero avatars album is listed for now; the other albums were withdrawn on 2026-12-28. Covers and sky pictures are sampled from the album on every visit; the same
+- **A home page of albums.** Each published album is listed with its name and description. Albums marked `featuredOnHome` in `src/config/albums.ts` (meant for the agent and model albums; none is listed right now) get their own dark room under the sky, a wall of cards, one each, where hovering or focusing a card lifts it and unfolds its description. Every other album stays on the wall below. The pictures on the home page are drawn at random once per build and cut to small AVIF files (`src/lib/gallery/homeThumbs.ts`, written under `/_astro/`), so every visitor gets the same few small files until the next build.
+  Only the hero avatars album is listed for now; the other albums were withdrawn on 2026-12-28. The same
   cover appears in the sky and on its card.
-  Every part of a model panel opens its album, pictures included, and every way into an album (panel, card, star) opens it at the picture shown as its cover: the link carries `#cover=<image key>`, and the album page scrolls to that picture and rings it once.
+  Every part of a card in the dark room opens its album, pictures included, and every way into an album from the home page opens it at the picture shown as its cover: the link carries `#cover=<image key>`, and the album page scrolls to that picture and rings it once.
 - **A videos page.** `/videos/` lists HagiCode's feature films, each in landscape and portrait, and plays them in a
   dialog. Chinese pages show the Chinese version, every other language the English one. The files are on
   `video.hagicode.com`; without JavaScript each link opens the H.264 file.
