@@ -1,5 +1,6 @@
 siteDescription: Explora las imágenes del pipeline img-gen de HagiCode. Cada imagen muestra sus prompts, su semilla y los detalles de generación.
 header:
+  videos: "Vídeos"
   language: Idioma
   theme: Tema
   themeSystem: Sistema
@@ -59,3 +60,15 @@ viewer:
   negativePrompt: Prompt negativo
   seed: Semilla
   generated: Generada
+videos:
+  title: "Vídeos"
+  lede: "Vídeos cortos sobre las funciones de HagiCode, en horizontal y en vertical. Las imágenes proceden de la demo web y los datos son ficticios. Los vídeos están en inglés."
+  landscape: "Horizontal"
+  portrait: "Vertical"
+  close: "Cerrar"
+  play: "Reproducir"
+videoCount:
+  one: "{{n}} vídeo"
+  few: "{{n}} vídeos"
+  many: "{{n}} vídeos"
+  other: "{{n}} vídeos"

@@ -1,5 +1,6 @@
 siteDescription: 瀏覽 HagiCode img-gen 流程生成的圖片，每張圖都附有提示詞、種子與生成詳情。
 header:
+  videos: "影片"
   language: 語言
   theme: 主題
   themeSystem: 跟隨系統
@@ -59,3 +60,15 @@ viewer:
   negativePrompt: 反向提示詞
   seed: 種子
   generated: 產生時間
+videos:
+  title: "影片"
+  lede: "HagiCode 功能短片，每支都有橫版和直版。畫面來自網頁展示版，資料是虛構的；影片內文字為簡體中文。"
+  landscape: "橫版"
+  portrait: "直版"
+  close: "關閉"
+  play: "播放"
+videoCount:
+  one: "{{n}} 支影片"
+  few: "{{n}} 支影片"
+  many: "{{n}} 支影片"
+  other: "{{n}} 支影片"

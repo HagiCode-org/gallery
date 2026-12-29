@@ -1,5 +1,6 @@
 siteDescription: HagiCode の img-gen パイプラインで生成した画像を閲覧できます。各画像にプロンプト、シード、生成の詳細を表示します。
 header:
+  videos: "動画"
   language: 言語
   theme: テーマ
   themeSystem: システム設定
@@ -59,3 +60,15 @@ viewer:
   negativePrompt: ネガティブプロンプト
   seed: シード
   generated: 生成日時
+videos:
+  title: "動画"
+  lede: "HagiCode の機能を紹介する短い動画です。横型と縦型があります。映像は Web デモで撮影したもので、データは架空です。動画内の言語は英語です。"
+  landscape: "横型"
+  portrait: "縦型"
+  close: "閉じる"
+  play: "再生"
+videoCount:
+  one: "{{n}} 本の動画"
+  few: "{{n}} 本の動画"
+  many: "{{n}} 本の動画"
+  other: "{{n}} 本の動画"

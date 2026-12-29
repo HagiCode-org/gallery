@@ -20,6 +20,7 @@ export interface ViewerScriptMessages {
 export interface Messages {
   readonly siteDescription: string
   readonly header: {
+    readonly videos: string
     readonly language: string
     readonly theme: string
     readonly themeSystem: string
@@ -34,6 +35,15 @@ export interface Messages {
     readonly moreHeading: string
     readonly empty: string
   }
+  readonly videos: {
+    readonly title: string
+    readonly lede: string
+    readonly landscape: string
+    readonly portrait: string
+    readonly close: string
+    readonly play: string
+  }
+  readonly videoCount: PluralForms
   readonly images: PluralForms
   readonly albums: PluralForms
   readonly album: {

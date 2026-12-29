@@ -1,5 +1,6 @@
 siteDescription: HagiCode의 img-gen 파이프라인으로 만든 이미지를 둘러보세요. 모든 이미지에 프롬프트, 시드, 생성 정보가 함께 표시됩니다.
 header:
+  videos: "동영상"
   language: 언어
   theme: 테마
   themeSystem: 시스템 설정
@@ -59,3 +60,15 @@ viewer:
   negativePrompt: 부정 프롬프트
   seed: 시드
   generated: 생성 시각
+videos:
+  title: "동영상"
+  lede: "HagiCode 기능을 소개하는 짧은 영상이며, 가로형과 세로형이 있습니다. 화면은 웹 데모에서 가져왔고 데이터는 가상입니다. 영상 속 언어는 영어입니다."
+  landscape: "가로형"
+  portrait: "세로형"
+  close: "닫기"
+  play: "재생"
+videoCount:
+  one: "동영상 {{n}}개"
+  few: "동영상 {{n}}개"
+  many: "동영상 {{n}}개"
+  other: "동영상 {{n}}개"

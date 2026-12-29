@@ -1,5 +1,6 @@
 siteDescription: 浏览 HagiCode img-gen 流水线生成的图片，每张图都附带提示词、种子和生成详情。
 header:
+  videos: "视频"
   language: 语言
   theme: 主题
   themeSystem: 跟随系统
@@ -59,3 +60,15 @@ viewer:
   negativePrompt: 反向提示词
   seed: 种子
   generated: 生成时间
+videos:
+  title: "视频"
+  lede: "HagiCode 功能短片，每条都有横版和竖版。画面来自网页演示版，数据是虚构的。"
+  landscape: "横版"
+  portrait: "竖版"
+  close: "关闭"
+  play: "播放"
+videoCount:
+  one: "{{n}} 条视频"
+  few: "{{n}} 条视频"
+  many: "{{n}} 条视频"
+  other: "{{n}} 条视频"

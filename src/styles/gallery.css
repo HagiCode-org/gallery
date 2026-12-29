@@ -1267,3 +1267,195 @@
     }
   }
 }
+
+@layer components {
+  .site-nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.5rem;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    text-decoration: none;
+  }
+
+  .site-nav-link:hover,
+  .site-nav-link[aria-current="page"] {
+    color: var(--foreground);
+  }
+
+  /* On a phone the header stays one row: the link gives up its padding and the brand keeps to one line. */
+  @media (max-width: 35.99rem) {
+    .site-header .site-brand {
+      font-size: 0.875rem;
+      white-space: nowrap;
+    }
+
+    .site-header .site-controls {
+      gap: 0.25rem;
+    }
+
+    .site-nav-link {
+      padding: 0;
+    }
+  }
+
+  .videos-page {
+    --gutter: clamp(1rem, 3vw, 2.5rem);
+    padding: 0 var(--gutter) 4rem;
+  }
+
+  .videos-head {
+    padding: clamp(1.5rem, 5vw, 4rem) 0 clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .videos-head h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 800;
+    line-height: 1.04;
+  }
+
+  .videos-head p {
+    max-width: 60ch;
+    color: var(--muted-foreground);
+  }
+
+  .videos-count {
+    margin-top: 0.5rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .video-wall {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 2rem 1.25rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .video-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .video-card h2 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .video-card p {
+    flex: 1;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+  }
+
+  .video-poster {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .video-poster img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .video-play {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    box-sizing: content-box;
+    padding: 0.625rem;
+    border-radius: 999px;
+    background: rgb(5 7 12 / 0.72);
+    color: #eef2f9;
+  }
+
+  .video-shapes {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .video-shapes a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--foreground);
+    font-size: 0.875rem;
+    text-decoration: none;
+  }
+
+  .video-poster:focus-visible,
+  .video-shapes a:focus-visible,
+  .video-dialog button:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .video-dialog {
+    margin: auto;
+    padding: 0.75rem;
+    border: 1px solid #243453;
+    border-radius: var(--radius);
+    background: #05070c;
+    color: #eef2f9;
+    width: min(96vw, 80rem, calc((100dvh - 7rem) * 16 / 9));
+    max-width: none;
+  }
+
+  .video-dialog[data-shape="portrait"] {
+    width: min(96vw, calc((100dvh - 7rem) * 9 / 16));
+  }
+
+  .video-dialog::backdrop {
+    background: rgb(5 7 12 / 0.82);
+  }
+
+  .video-dialog-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .video-dialog-bar h2 {
+    overflow: hidden;
+    font-size: 1rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .video-dialog button {
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius);
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+
+  .video-dialog video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .video-dialog[data-shape="portrait"] video {
+    aspect-ratio: 9 / 16;
+  }
+}

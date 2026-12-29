@@ -1,5 +1,6 @@
 siteDescription: Parcourez les images de la chaîne img-gen de HagiCode. Chaque image affiche ses prompts, sa seed et les détails de génération.
 header:
+  videos: "Vidéos"
   language: Langue
   theme: Thème
   themeSystem: Système
@@ -59,3 +60,15 @@ viewer:
   negativePrompt: Prompt négatif
   seed: Seed
   generated: Généré le
+videos:
+  title: "Vidéos"
+  lede: "De courtes vidéos sur les fonctions de HagiCode, en paysage et en portrait. Les images viennent de la démo web et les données sont fictives. Les vidéos sont en anglais."
+  landscape: "Paysage"
+  portrait: "Portrait"
+  close: "Fermer"
+  play: "Lire"
+videoCount:
+  one: "{{n}} vidéo"
+  few: "{{n}} vidéos"
+  many: "{{n}} vidéos"
+  other: "{{n}} vidéos"

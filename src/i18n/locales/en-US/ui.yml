@@ -1,5 +1,6 @@
 siteDescription: Browse images from HagiCode's img-gen pipeline. Every image shows its prompts, seed and generation details.
 header:
+  videos: "Videos"
   language: Language
   theme: Theme
   themeSystem: System
@@ -59,3 +60,15 @@ viewer:
   negativePrompt: Negative prompt
   seed: Seed
   generated: Generated
+videos:
+  title: "Videos"
+  lede: "Short films of HagiCode features, in landscape and portrait. The footage comes from the web demo and its data is invented."
+  landscape: "Landscape"
+  portrait: "Portrait"
+  close: "Close"
+  play: "Play"
+videoCount:
+  one: "{{n}} video"
+  few: "{{n}} videos"
+  many: "{{n}} videos"
+  other: "{{n}} videos"

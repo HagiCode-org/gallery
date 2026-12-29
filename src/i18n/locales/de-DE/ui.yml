@@ -1,5 +1,6 @@
 siteDescription: Bilder aus der img-gen-Pipeline von HagiCode ansehen. Jedes Bild zeigt seine Prompts, den Seed und die Details der Erzeugung.
 header:
+  videos: "Videos"
   language: Sprache
   theme: Design
   themeSystem: System
@@ -59,3 +60,15 @@ viewer:
   negativePrompt: Negativer Prompt
   seed: Seed
   generated: Erzeugt
+videos:
+  title: "Videos"
+  lede: "Kurzfilme zu den Funktionen von HagiCode, im Quer- und Hochformat. Die Aufnahmen stammen aus der Web-Demo, die Daten sind erfunden. Die Videos sind auf Englisch."
+  landscape: "Querformat"
+  portrait: "Hochformat"
+  close: "Schließen"
+  play: "Abspielen"
+videoCount:
+  one: "{{n}} Video"
+  few: "{{n}} Videos"
+  many: "{{n}} Videos"
+  other: "{{n}} Videos"

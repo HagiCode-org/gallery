@@ -1,5 +1,6 @@
 siteDescription: Изображения из пайплайна img-gen HagiCode. Для каждой картинки показаны промпты, seed и сведения о генерации.
 header:
+  videos: "Видео"
   language: Язык
   theme: Тема
   themeSystem: Системная
@@ -59,3 +60,15 @@ viewer:
   negativePrompt: Негативный промпт
   seed: Сид
   generated: Создано
+videos:
+  title: "Видео"
+  lede: "Короткие ролики о функциях HagiCode в горизонтальном и вертикальном формате. Кадры сняты в веб-демо, данные вымышлены. Ролики на английском языке."
+  landscape: "Горизонтальное"
+  portrait: "Вертикальное"
+  close: "Закрыть"
+  play: "Воспроизвести"
+videoCount:
+  one: "{{n}} видео"
+  few: "{{n}} видео"
+  many: "{{n}} видео"
+  other: "{{n}} видео"

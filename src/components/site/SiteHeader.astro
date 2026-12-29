@@ -17,6 +17,7 @@ const { locale, pagePath, messages } = Astro.props;
 <header class="site-header">
   <a href={localePath(locale, '/')} class="site-brand">{SITE_NAME}</a>
   <div class="site-controls">
+    <a href={localePath(locale, '/videos/')} class="site-nav-link" aria-current={pagePath === '/videos/' ? 'page' : undefined}>{messages.videos}</a>
     <LanguageMenu locale={locale} pagePath={pagePath} messages={messages} />
     <ThemeToggle messages={messages} />
   </div>

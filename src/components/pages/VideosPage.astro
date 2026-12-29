@@ -1,0 +1,72 @@
+---
+import { DEFAULT_LOCALE, SITE_NAME, type Locale } from '@/config/site';
+import { formatCount } from '@/i18n/locales';
+import { messagesFor } from '@/i18n/messages';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { VIDEOS, videoLanguage } from '@/lib/videos';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const messages = messagesFor(locale);
+const language = videoLanguage(locale);
+const contentLang = language === 'zh' ? 'zh-CN' : 'en-US';
+const shapes = ['landscape', 'portrait'] as const;
+---
+
+<BaseLayout
+  title={`${messages.videos.title} · ${SITE_NAME}`}
+  description={messages.videos.lede}
+  locale={locale}
+  pagePath="/videos/"
+>
+  <div class="videos-page">
+    <header class="videos-head">
+      <h1>{messages.videos.title}</h1>
+      <p>{messages.videos.lede}</p>
+      <p class="videos-count">{formatCount(locale, messages.videoCount, VIDEOS.length)}</p>
+    </header>
+    <ul class="video-wall">
+      {
+        VIDEOS.map((video, position) => {
+          const text = video[language];
+          // Without JavaScript every one of these links opens the H.264 file.
+          const player = (shape: (typeof shapes)[number]) => ({
+            href: text[shape].h264,
+            'data-video': shape,
+            'data-av1': text[shape].av1,
+            'data-poster': text[shape].poster,
+            'data-title': text.title,
+          });
+          return (
+            <li class="video-card" id={video.id}>
+              <a class="video-poster" {...player('landscape')} aria-label={`${messages.videos.play}: ${text.title}`}>
+                <img src={text.landscape.poster} width="1280" height="720" alt="" loading={position < 3 ? 'eager' : 'lazy'} decoding="async" />
+                <svg class="video-play" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+              </a>
+              <h2 lang={contentLang}>{text.title}</h2>
+              <p lang={contentLang}>{text.description}</p>
+              <div class="video-shapes">
+                {shapes.map((shape) => (
+                  <a {...player(shape)} aria-label={`${messages.videos[shape]}: ${text.title}`}>{messages.videos[shape]}</a>
+                ))}
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+    <dialog class="video-dialog" aria-labelledby="video-dialog-title" data-video-dialog>
+      <div class="video-dialog-bar">
+        <h2 id="video-dialog-title" lang={contentLang} data-video-title></h2>
+        <button type="button" data-video-close aria-label={messages.videos.close}>×</button>
+      </div>
+      <video controls playsinline preload="none" data-video-player></video>
+    </dialog>
+  </div>
+  <script>
+    import '../../scripts/video-player.ts';
+  </script>
+</BaseLayout>

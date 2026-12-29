@@ -1,0 +1,13 @@
+---
+import VideosPage from '@/components/pages/VideosPage.astro';
+import type { Locale } from '@/config/site';
+import { PREFIXED_LOCALES } from '@/i18n/locales';
+
+export function getStaticPaths() {
+  return PREFIXED_LOCALES.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+---
+
+<VideosPage locale={locale} />
