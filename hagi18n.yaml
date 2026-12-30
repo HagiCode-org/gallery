@@ -12,7 +12,7 @@ targetLocales:
   - pt-BR
   - ru-RU
 # Values that several languages share with English on purpose: loanwords (Album, Details, Seed, System), the byte unit,
-# the keyboard hints in the zoom tooltip, the French count forms, "Videos" in German and "Portrait" in French. The list applies to every locale, so add a key only
+# the keyboard hints in the zoom tooltip, the French count forms, the product name "Agent", "Sessions" in French, "Videos" in German and "Portrait" in French. The list applies to every locale, so add a key only
 # when its English spelling is correct in the language that needs it.
 auditIdenticalAllowlist:
   ui.yml:
@@ -33,6 +33,8 @@ auditIdenticalAllowlist:
     - header.videos
     - videos.title
     - videos.portrait
+    - topics.agent
+    - topics.session
 doctor:
   excludedDirectories:
     - .astro

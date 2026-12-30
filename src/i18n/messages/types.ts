@@ -1,3 +1,4 @@
+import type { TopicId } from "../../lib/gallery/topics.ts"
 import type { PluralForms } from "../locales.ts"
 
 // Everything the viewer script needs in the browser. It travels as JSON on the dialog (data-messages), so it holds only
@@ -28,13 +29,16 @@ export interface Messages {
     readonly themeDark: string
   }
   readonly home: {
-    readonly lede: string
-    readonly browse: string
+    readonly topics: string
+    readonly watch: string
+    readonly pausePreview: string
+    readonly playPreview: string
+    readonly allFilms: string
+    readonly pictures: string
     readonly albumsHeading: string
-    readonly modelsHeading: string
-    readonly moreHeading: string
     readonly empty: string
   }
+  readonly topics: Readonly<Record<TopicId, string>>
   readonly videos: {
     readonly title: string
     readonly lede: string

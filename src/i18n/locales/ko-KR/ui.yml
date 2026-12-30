@@ -1,4 +1,4 @@
-siteDescription: HagiCode의 img-gen 파이프라인으로 만든 이미지를 둘러보세요. 모든 이미지에 프롬프트, 시드, 생성 정보가 함께 표시됩니다.
+siteDescription: "HagiCode 기능 소개 영상과 img-gen 파이프라인이 만든 이미지를 둘러보세요. 모든 이미지에 프롬프트, 시드, 생성 정보가 함께 표시됩니다."
 header:
   videos: "동영상"
   language: 언어
@@ -7,12 +7,25 @@ header:
   themeLight: 라이트
   themeDark: 다크
 home:
-  lede: "HagiCode 뒤에 있는 히어로 초상화들. 모두 img-gen으로 렌더링했고, 각 이미지를 만든 프롬프트와 함께 볼 수 있습니다."
-  browse: 앨범 둘러보기
-  albumsHeading: 앨범
-  modelsHeading: 모델
-  moreHeading: 다른 앨범
-  empty: 아직 공개된 앨범이 없습니다.
+  topics: "주제"
+  watch: "소리와 함께 보기"
+  pausePreview: "미리보기 일시정지"
+  playPreview: "미리보기 재생"
+  allFilms: "모든 동영상"
+  pictures: "이미지"
+  albumsHeading: "앨범"
+  empty: "아직 게시된 앨범이 없습니다."
+topics:
+  overview: "개요"
+  agent: "Agent"
+  proposal: "제안"
+  session: "세션"
+  automation: "자동화"
+  monitor: "모니터링"
+  views: "보기"
+  knowledge: "지식"
+  project: "프로젝트와 Git"
+  system: "시스템과 CLI"
 images:
   one: 이미지 {{n}}장
   few: 이미지 {{n}}장

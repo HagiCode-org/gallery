@@ -36,10 +36,6 @@ void describe("album configuration (task 1.2)", () => {
     assert.equal(new Set(ALBUMS.map((album) => album.prefix)).size, ALBUMS.length)
   })
 
-  void it("features no album on the home page", () => {
-    assert.deepEqual(ALBUMS.filter((album) => album.featuredOnHome), [])
-  })
-
   void it("refuses a duplicate slug and names it", () => {
     assert.throws(
       () =>

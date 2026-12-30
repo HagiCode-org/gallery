@@ -1,4 +1,4 @@
-siteDescription: 瀏覽 HagiCode img-gen 流程生成的圖片，每張圖都附有提示詞、種子與生成詳情。
+siteDescription: "觀看 HagiCode 功能短片，瀏覽 img-gen 產生的圖片。每張圖都附帶提示詞、種子和產生詳情。"
 header:
   videos: "影片"
   language: 語言
@@ -7,12 +7,25 @@ header:
   themeLight: 淺色
   themeDark: 深色
 home:
-  lede: HagiCode 背後的英雄肖像。每一張都由 img-gen 渲染，並附上產生它的提示詞。
-  browse: 瀏覽相簿
-  albumsHeading: 相簿
-  modelsHeading: 模型
-  moreHeading: 更多相簿
-  empty: 目前沒有已發佈的相簿。
+  topics: "主題"
+  watch: "觀看完整版"
+  pausePreview: "暫停預覽"
+  playPreview: "播放預覽"
+  allFilms: "全部影片"
+  pictures: "圖片"
+  albumsHeading: "相簿"
+  empty: "目前沒有已發布的相簿。"
+topics:
+  overview: "總覽"
+  agent: "Agent"
+  proposal: "提案"
+  session: "工作階段"
+  automation: "自動化"
+  monitor: "監控"
+  views: "檢視"
+  knowledge: "知識庫"
+  project: "專案與 Git"
+  system: "系統與命令列"
 images:
   one: "{{n}} 張圖片"
   few: "{{n}} 張圖片"

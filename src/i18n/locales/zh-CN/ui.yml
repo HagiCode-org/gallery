@@ -1,4 +1,4 @@
-siteDescription: 浏览 HagiCode img-gen 流水线生成的图片，每张图都附带提示词、种子和生成详情。
+siteDescription: "观看 HagiCode 功能短片，浏览 img-gen 生成的图片。每张图都附带提示词、种子和生成详情。"
 header:
   videos: "视频"
   language: 语言
@@ -7,12 +7,25 @@ header:
   themeLight: 浅色
   themeDark: 深色
 home:
-  lede: HagiCode 背后的英雄肖像。每一张都由 img-gen 渲染，并附带生成它的提示词。
-  browse: 浏览相册
-  albumsHeading: 相册
-  modelsHeading: 模型
-  moreHeading: 更多相册
-  empty: 暂无已发布的相册。
+  topics: "主题"
+  watch: "观看完整版"
+  pausePreview: "暂停预览"
+  playPreview: "播放预览"
+  allFilms: "全部视频"
+  pictures: "图片"
+  albumsHeading: "相册"
+  empty: "暂无已发布的相册。"
+topics:
+  overview: "总览"
+  agent: "Agent"
+  proposal: "提案"
+  session: "会话"
+  automation: "自动化"
+  monitor: "监控"
+  views: "视图"
+  knowledge: "知识库"
+  project: "项目与 Git"
+  system: "系统与命令行"
 images:
   one: "{{n}} 张图片"
   few: "{{n}} 张图片"

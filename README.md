@@ -6,10 +6,13 @@ pipeline publishes.
 
 ## What you get
 
-- **A home page of albums.** Each published album is listed with its name and description. Albums marked `featuredOnHome` in `src/config/albums.ts` (meant for the agent and model albums; none is listed right now) get their own dark room under the sky, a wall of cards, one each, where hovering or focusing a card lifts it and unfolds its description. Every other album stays on the wall below. The pictures on the home page are drawn at random once per build and cut to small AVIF files (`src/lib/gallery/homeThumbs.ts`, written under `/_astro/`), so every visitor gets the same few small files until the next build.
-  Only the hero avatars album is listed for now; the other albums were withdrawn on 2026-12-28. The same
-  cover appears in the sky and on its card.
-  Every part of a card in the dark room opens its album, pictures included, and every way into an album from the home page opens it at the picture shown as its cover: the link carries `#cover=<image key>`, and the album page scrolls to that picture and rings it once.
+- **A home page of films and pictures.** A stage shows one topic at a time (`src/lib/gallery/topics.ts`): its feature
+  film as a muted preview, its pictures and its other films. Films join a topic by the first word of their id, albums by
+  `topic` in `src/config/albums.ts`. Under the stage every published album is listed with its name and description. The
+  pictures on the home page are drawn at random once per build and cut to small AVIF files
+  (`src/lib/gallery/homeThumbs.ts`, written under `/_astro/`). Only the hero avatars album is listed for now; the other
+  albums were withdrawn on 2026-12-28. Every picture on the home page opens its album at that picture: the link carries
+  `#cover=<image key>`, and the album page scrolls to it and rings it once.
 - **A videos page.** `/videos/` lists HagiCode's feature films, each in landscape and portrait, and plays them in a
   dialog. Chinese pages show the Chinese version, every other language the English one. The files are on
   `video.hagicode.com`; without JavaScript each link opens the H.264 file.

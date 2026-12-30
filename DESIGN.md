@@ -1,6 +1,6 @@
 ---
 name: HagiCode Gallery
-description: A quiet, blue-accented page around a wall of pictures, with two dark rooms inside it: the sky hero and the viewer.
+description: A quiet, blue-accented page around a wall of pictures, with two dark rooms inside it: the stage and the viewer.
 colors:
   primary: "#1d4ed8"
   primary-foreground: "#ffffff"
@@ -26,13 +26,13 @@ colors:
   muted-foreground-dark: "#aab8ce"
   border-dark: "#293851"
   input-dark: "#33445f"
-  sky-deep: "#080d19"
-  sky-mid: "#0f1a31"
-  sky-fg: "#eaf0fa"
-  sky-muted: "#b4c2d9"
-  sky-line: "#243453"
-  sky-star: "#8fb0ff"
-  sky-ink: "#0b1424"
+  stage-room: "#080d19"
+  stage-raised: "#111b31"
+  stage-fg: "#eaf0fa"
+  stage-muted: "#b4c2d9"
+  stage-line: "#243453"
+  stage-star: "#8fb0ff"
+  stage-ink: "#0b1424"
   viewer-bg: "#05070c"
   viewer-panel: "#0a0f19"
   viewer-fg: "#eef2f9"
@@ -83,9 +83,9 @@ components:
     rounded: "{rounded.lg}"
     height: "32px"
     padding: "0 10px"
-  button-sky-cta:
-    backgroundColor: "{colors.sky-star}"
-    textColor: "{colors.sky-ink}"
+  button-stage-tab:
+    backgroundColor: "{colors.stage-star}"
+    textColor: "{colors.stage-ink}"
     rounded: "{rounded.lg}"
     height: "44px"
     padding: "0 18px 0 20px"
@@ -114,14 +114,14 @@ components:
 
 **Creative North Star: "The Night Room"**
 
-A picture is judged in a dark room, so the gallery builds one. The page around it is a pale or deep blue-grey sheet that stays quiet on purpose: one blue, a system font, ringed surfaces, no shadow on any piece of chrome. Pictures supply the colour. Inside that page sit two dark rooms that do not change with the visitor's theme: the sky hero on the home page and the viewer that opens over an album. They carry their own palette because the thing in front of the visitor is a picture, and a picture reads best against near-black.
+A picture is judged in a dark room, so the gallery builds one. The page around it is a pale or deep blue-grey sheet that stays quiet on purpose: one blue, a system font, ringed surfaces, no shadow on any piece of chrome. Pictures supply the colour. Inside that page sit two dark rooms that do not change with the visitor's theme: the stage on the home page and the viewer that opens over an album. They carry their own palette because the thing in front of the visitor is a picture, and a picture reads best against near-black.
 
-Density is open. The wall of albums and the grid of thumbnails fill the width up to 120rem, with the gutter doing the framing. Motion is authored once per surface (the wall rising on home, the thumbnail travelling into the viewer) and everything else is a short transition. Nothing is added that the data does not carry: a key, a size, a prompt, a seed.
+Density is open. The wall of albums and the grid of thumbnails fill the width up to 120rem, with the gutter doing the framing. Motion is authored once per surface (the topic change on the home stage, the thumbnail travelling into the viewer) and everything else is a short transition. Nothing is added that the data does not carry: a key, a size, a prompt, a seed.
 
 **Key Characteristics:**
 - One blue for links, actions and focus; the pictures carry all other colour.
 - Chrome separates with rings and borders; a shadow means a picture has been lifted.
-- Fixed dark rooms (sky, model roster, viewer) inside a theme-following page; the model roster shows every model at once and lights the one near the pointer.
+- Fixed dark rooms (stage, viewer) inside a theme-following page; on the stage films and pictures stand side by side, grouped by topic.
 - Native system font and a native monospace for keys, counts and readouts; no web font.
 - Motion is one authored moment per surface; hover effects belong to a fine pointer; reduced motion removes all of it.
 
@@ -131,7 +131,7 @@ A blue-tinted neutral page with one cobalt accent in light and a soft periwinkle
 
 ### Primary
 - **Cobalt Link** (#1d4ed8): the single action colour on the light page: links, default buttons, the album scroll-progress line.
-- **Periwinkle Glow** (#8fb0ff): the same role on the dark page, and the star colour in the sky hero, where it also fills the call-to-action. Focus rings use it in dark (`ring` in dark is the same value).
+- **Periwinkle Glow** (#8fb0ff): the same role on the dark page, and the accent on the stage, where it fills the selected topic. Focus rings use it in dark (`ring` in dark is the same value).
 
 ### Secondary
 - **Pale Wash** (#eff4ff) with **Deep Slate Blue** (#1f3b75) text: the pressed state of a density button. In dark, #1d2a40 with the page foreground.
@@ -145,15 +145,15 @@ A blue-tinted neutral page with one cobalt accent in light and a soft periwinkle
 - **Ring Blue** (#3164d3): the focus ring on the light page.
 
 ### The Dark Rooms
-- **Sky** (deep #080d19, mid #0f1a31, line #243453, text #eaf0fa, muted #b4c2d9, ink #0b1424): the home hero. A vertical wash from mid to deep with one radial glow (#16264b) behind the stars.
+- **Stage** (room #080d19, raised #111b31, line #243453, text #eaf0fa, muted #b4c2d9, ink #0b1424): the home screening room. The only glow is the light of the picture on screen, a tiny copy of the current frame blurred behind it.
 - **Viewer** (#05070c, panel #0a0f19, text #eef2f9, muted #a5b3c9, line white at 14%): the image viewer. Near-black, so the picture is the brightest thing in the room.
 
 ### Named Rules
 **The One Blue Rule.** Links, actions and focus use the single blue (Cobalt Link in light, Periwinkle Glow in dark). A second accent hue is not introduced; colour variety comes from the images.
 
-**The Fixed Dark Rule.** The sky and the viewer stay dark in a light theme. They own a palette; page tokens do not leak into them and theirs do not leak out.
+**The Fixed Dark Rule.** The stage and the viewer stay dark in a light theme. They own a palette; page tokens do not leak into them and theirs do not leak out.
 
-**The Picture Tint Rule.** Where a surface needs colour, borrow it from the album's own cover (the blurred wash behind a card, the glow under an album page, the ambient light behind the viewer picture) instead of picking a decorative hue.
+**The Picture Tint Rule.** Where a surface needs colour, borrow it from the album's own cover (the blurred wash behind a card, the glow under an album page, the ambient light behind the viewer picture and the stage screen) instead of picking a decorative hue.
 
 ## Typography
 
@@ -164,7 +164,7 @@ A blue-tinted neutral page with one cobalt accent in light and a soft periwinkle
 **Character:** Native and unfussy: a heavy, tightly tracked system sans for titles and a monospace for anything that is data (image keys, counts, ranges, seeds). No web font is loaded; the foundation test enforces it.
 
 ### Hierarchy
-- **Display** (800, `clamp(2.75rem, 7.4vw, 5.75rem)`, 1.04, -0.035em): the sky hero's single `h1`.
+- **Display** (800, `clamp(2.75rem, 7.4vw, 5.75rem)`, 1.04, -0.035em): the 404 and video pages' large titles; the home page's `h1` is for screen readers only, and the film title on stage (800, `clamp(1.375rem, 3vw, 2.25rem)`) is what reads as the headline there.
 - **Headline** (800, `clamp(2.5rem, 7vw, 5rem)`, 1.04, -0.03em): the album page's `h1`. The base `h1` is `clamp(2.25rem, 8vw, 3.5rem)` at the same weight.
 - **Title** (700, 1.125rem, 1.2, -0.01em): album card titles. The featured first card grows to `clamp(1.375rem, 2.4vw, 1.875rem)`.
 - **Body** (400, 0.9375rem to 1rem, 1.6): descriptions and ledes, in muted foreground, capped near 34ch to 44ch.
@@ -177,7 +177,7 @@ A blue-tinted neutral page with one cobalt accent in light and a soft periwinkle
 
 ## Layout
 
-A single column that fills up to 120rem, framed by a fluid gutter of `clamp(1rem, 3vw, 2.5rem)`. Home is the sky hero followed by the album wall: an auto-fill grid with 18rem minimum cells and a `clamp(0.75rem, 1.6vw, 1.5rem)` gap, where the first album spans two columns and two rows from 48rem up. An album page is a sticky bar, a hero (text left, cover right, stacked on small screens) and a thumbnail grid.
+A single column that fills up to 120rem, framed by a fluid gutter of `clamp(1rem, 3vw, 2.5rem)`. Home is the stage followed by the album wall: an auto-fill grid with 18rem minimum cells and a `clamp(0.75rem, 1.6vw, 1.5rem)` gap, where the first album spans two columns and two rows from 48rem up. From 64rem the stage is two columns, the screen with its title, pictures and films on the left and the topic list on the right; below that the topics become a strip above the screen. The screen is at most 52svh tall so pictures are in the first view. An album page is a sticky bar, a hero (text left, cover right, stacked on small screens) and a thumbnail grid.
 
 The thumbnail grid is auto-fill on a `--cell` size: 9.5rem by default, with an S / M / L control from 40rem up (6.5rem, 9.5rem, 16rem). Cells keep each image's own aspect ratio. Below 48rem the viewer's details become a grid row under the picture (54dvh at most): the stage shrinks to what is left, so the picture and the previous / next buttons stay in view while the prompts are read, and the panel leads with the prompts, each in a faint well, with the short facts two to a row after them. On a phone the S / M / L control is shown (three, two and one columns), the site bar is one row (the language shows its globe alone), the album hero puts the title across the full width, and after the lead album each home card becomes a row (stack left, text right). Every flex and grid child carries `min-w-0` so long labels wrap at 360px. Touch targets are 44px (2.75rem) for links and viewer buttons, 36px for the density buttons.
 
@@ -199,7 +199,7 @@ Flat chrome, lifted pictures. Page surfaces (cards, the sticky bar, the density 
 
 ## Shapes
 
-Gently rounded and consistent. The base radius is 0.625rem (10px) with a derived scale: 6px small, 8px medium (thumbnails, the density control), 10px large (buttons), 14px extra large (cards, the sky's frame, the album cover). Circles are reserved for viewer controls (999px). The sky's cover images use 14px and its satellites 8px. Borders are 1px hairlines in the border token, or white at 14 to 22% inside the dark rooms.
+Gently rounded and consistent. The base radius is 0.625rem (10px) with a derived scale: 6px small, 8px medium (thumbnails, the density control), 10px large (buttons), 14px extra large (cards, the stage's frame, the album cover). Circles are reserved for viewer controls (999px). The stage's screen uses 10px and its thumbnails 8px. Borders are 1px hairlines in the border token, or white at 14 to 22% inside the dark rooms.
 
 ## Components
 
@@ -209,7 +209,7 @@ Quiet and precise: small, ringed, native-feeling controls that leave the picture
 - **Shape:** 10px radius, 32px tall by default, 14px weight-500 label, 16px Lucide icons.
 - **Primary:** Cobalt Link fill with white text, 80% opacity on hover; 1px press nudge. Focus is a 3px ring at 50% ring colour.
 - **Secondary / Ghost / Outline:** token-based tonal fills from the shadcn seed; ghost hovers to the muted fill.
-- **Sky call-to-action:** Periwinkle Glow fill with sky-ink text, 44px tall, 10px radius, a lighter #aac2ff on hover, and a 3px downward nudge of its arrow.
+- **Stage controls:** pills over the picture (44px, near-black at 78%, white-at-22% edge) at the top right, where the films carry no lettering; the watch pill turns Periwinkle Glow when the screen is hovered or focused.
 
 ### Chips
 - **Badge** (shadcn seed) for small labels; no other chip pattern is in use.
@@ -237,17 +237,14 @@ A full-screen native `<dialog>` in the Viewer palette. A blurred, dimmed copy of
 ### Album card stack (signature)
 A fan of three pictures that settle with a spring and open wider on hover (a fine pointer only), over the cover's blurred wash and a soft pointer spotlight.
 
-### Model roster (signature)
-A second dark room under the sky for the agent and model albums (`featuredOnHome`), in the Sky palette: one wall with every model on show at once. Each model is a 4:5 card with the album's fanned pictures at their real shape over its blurred cover wash, the name and the count; the description unfolds under a fine pointer or the keyboard. The columns follow the room's width (2, 3, 4, then 6, by container query) and the last row is centred. A fine pointer is a spotlight: a veil over the wall dims the cards far from it to at most 42% and leaves the ones near it clear, the card under it sits above the veil, leans up to 8deg toward the pointer and lifts 4.5%; the keyboard lights the card with focus. Without script, on touch or with reduced motion (no lean) every card is simply visible and linked. The cards rise once as the wall scrolls in (each on its own view timeline). Albums that are not models stay on the white wall under the heading "More albums".
-
-### Sky hero (signature)
-A dark framed room (14px radius, sky-line border) holding the `h1`, a lede, the call-to-action, and one star per album: the album's cover (14px radius, 1px white-at-22% edge) with a name label beneath and smaller satellite pictures around it. A canvas draws lines between neighbouring albums.
+### Stage (signature)
+A dark framed room (14px radius) holding one topic at a time: its film on the screen, the film's title and description, the topic's pictures, then its other films. The topic list is a tab list; the selected topic is a Periwinkle Glow fill with ink text. The screen plays a muted preview over the poster, moves on to the topic's next film when one ends, and throws its colours into the room. The preview runs only while the screen is in view and the full player is closed, does not start by itself with reduced motion or data saving, and always has a pause button. A topic change is one view transition (the tab fill slides, the screen and title cross over) with the thumbnails dealing in. Without script every topic is shown in turn and every film links to its file.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** let the pictures carry colour; keep the chrome to the one blue, the neutrals and the dark rooms.
-- **Do** keep the sky and the viewer dark in every theme.
+- **Do** keep the stage and the viewer dark in every theme.
 - **Do** use a shadow only on a lifted picture, always with an offset and a blur.
 - **Do** write scroll-driven animation as longhands (`animation-name`, `animation-timeline`), because the minifier folds a complete shorthand into one declaration that some browsers drop.
 - **Do** put hover effects behind `(hover: hover) and (pointer: fine)` and make every animation resolve to the plain visible state, so a page without script or with reduced motion shows everything.

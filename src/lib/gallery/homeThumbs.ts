@@ -4,8 +4,8 @@ import { getImage } from "astro:assets"
 import { isPending, loadAlbums, thumbnailFor, type Thumbnail } from "./albums"
 import { fitWithin, samplePictures } from "./home"
 
-// Longest edge in pixels. A card or panel stack is drawn about 220-260px wide; a sky star is at most 108px and its
-// satellites and the blurred wash behind a card are smaller still.
+// Longest edge in pixels. A card stack is drawn about 220-260px wide and a picture on the stage about 144px; the
+// blurred wash behind a card is smaller still.
 export const CARD_EDGE = 320
 export const SMALL_EDGE = 160
 

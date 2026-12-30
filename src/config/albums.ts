@@ -10,6 +10,8 @@
 //   the rule can keep answering without the header until it expires (max-age 86400), so purge it if it matters.
 // Re-run this probe when the R2 CORS rule changes.
 
+import type { TopicId } from "../lib/gallery/topics.ts"
+
 export const IMAGE_BASE_URL = "https://img-gen.hagicode.com"
 
 export interface Album {
@@ -17,8 +19,9 @@ export interface Album {
   readonly slug: string
   // R2 prefix, the batch's output.publish.prefix. Unique across ALBUMS.
   readonly prefix: string
-  // Selected agent and model albums that take turns leading the home page once they have images.
-  readonly featuredOnHome?: true
+  // The home page topic whose films this album's pictures stand beside (src/lib/gallery/topics.ts). An album without
+  // one is still listed under the stage.
+  readonly topic?: TopicId
   // List the album before img-gen has published its index. It then shows with no images and a "coming soon" note, and
   // fills in on the first build after the publish. Remove the flag once the album is published.
   readonly listBeforePublish?: true
@@ -28,6 +31,7 @@ export const ALBUMS: readonly Album[] = [
   {
     slug: "hero-avatars",
     prefix: "hero-avatars",
+    topic: "agent",
   },
 ]
 

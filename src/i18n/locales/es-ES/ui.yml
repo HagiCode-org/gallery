@@ -1,4 +1,4 @@
-siteDescription: Explora las imágenes del pipeline img-gen de HagiCode. Cada imagen muestra sus prompts, su semilla y los detalles de generación.
+siteDescription: "Mira los cortos de funciones de HagiCode y explora las imágenes de su flujo img-gen. Cada imagen muestra sus prompts, semilla y datos de generación."
 header:
   videos: "Vídeos"
   language: Idioma
@@ -7,12 +7,25 @@ header:
   themeLight: Claro
   themeDark: Oscuro
 home:
-  lede: "Los retratos de héroes detrás de HagiCode. Cada uno se genera con img-gen y se abre con el prompt que lo creó."
-  browse: Explorar los álbumes
-  albumsHeading: Álbumes
-  modelsHeading: Modelos
-  moreHeading: Más álbumes
-  empty: Todavía no hay álbumes publicados.
+  topics: "Temas"
+  watch: "Ver con sonido"
+  pausePreview: "Pausar vista previa"
+  playPreview: "Reproducir vista previa"
+  allFilms: "Todos los vídeos"
+  pictures: "Imágenes"
+  albumsHeading: "Álbumes"
+  empty: "Aún no hay álbumes publicados."
+topics:
+  overview: "Resumen"
+  agent: "Agent"
+  proposal: "Propuestas"
+  session: "Sesiones"
+  automation: "Automatización"
+  monitor: "Supervisión"
+  views: "Vistas"
+  knowledge: "Conocimiento"
+  project: "Proyectos y Git"
+  system: "Sistema y CLI"
 images:
   one: "{{n}} imagen"
   few: "{{n}} imágenes"

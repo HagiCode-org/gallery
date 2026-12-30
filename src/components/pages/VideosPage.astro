@@ -1,5 +1,6 @@
 ---
 import { DEFAULT_LOCALE, SITE_NAME, type Locale } from '@/config/site';
+import VideoDialog from '@/components/site/VideoDialog.astro';
 import { formatCount } from '@/i18n/locales';
 import { messagesFor } from '@/i18n/messages';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -58,15 +59,6 @@ const shapes = ['landscape', 'portrait'] as const;
         })
       }
     </ul>
-    <dialog class="video-dialog" aria-labelledby="video-dialog-title" data-video-dialog>
-      <div class="video-dialog-bar">
-        <h2 id="video-dialog-title" lang={contentLang} data-video-title></h2>
-        <button type="button" data-video-close aria-label={messages.videos.close}>×</button>
-      </div>
-      <video controls playsinline preload="none" data-video-player></video>
-    </dialog>
+    <VideoDialog close={messages.videos.close} contentLang={contentLang} />
   </div>
-  <script>
-    import '../../scripts/video-player.ts';
-  </script>
 </BaseLayout>

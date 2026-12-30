@@ -1,0 +1,20 @@
+---
+// The full player, driven by src/scripts/video-player.ts from any `a[data-video]` link on the page.
+interface Props {
+  close: string;
+  contentLang: string;
+}
+
+const { close, contentLang } = Astro.props;
+---
+
+<dialog class="video-dialog" aria-labelledby="video-dialog-title" data-video-dialog>
+  <div class="video-dialog-bar">
+    <h2 id="video-dialog-title" lang={contentLang} data-video-title></h2>
+    <button type="button" data-video-close aria-label={close}>×</button>
+  </div>
+  <video controls playsinline preload="none" data-video-player></video>
+</dialog>
+<script>
+  import '../../scripts/video-player.ts';
+</script>

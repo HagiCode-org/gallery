@@ -1,18 +1,19 @@
 ---
 import { renderQqGroup } from '@hagicode/hagilight-core/qq-group';
 import AlbumCard from '@/components/gallery/AlbumCard.astro';
-import ModelPanel from '@/components/gallery/ModelPanel.astro';
 import Thumb from '@/components/gallery/Thumb.astro';
+import VideoDialog from '@/components/site/VideoDialog.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { albumText } from '@/i18n/albums';
 import { formatCount, localePath } from '@/i18n/locales';
 import { messagesFor } from '@/i18n/messages';
-import { isPending, loadAlbums, type LoadedAlbum } from '@/lib/gallery/albums';
+import { dominantAspect, isPending, loadAlbums, type LoadedAlbum } from '@/lib/gallery/albums';
 import { ogImageFor } from '@/lib/gallery/ogImage';
 import { coverFragment } from '@/lib/gallery/home';
 import { homeSelection } from '@/lib/gallery/homeThumbs';
+import { groupTopics } from '@/lib/gallery/topics';
 import { homeStructuredData } from '@/lib/seo';
-import { layoutSky, narrowFieldRem, satellitesPerStar } from '@/lib/gallery/constellation';
+import { VIDEOS, videoLanguage, type Video } from '@/lib/videos';
 import { DEFAULT_LOCALE, SITE_NAME, type Locale } from '@/config/site';
 
 interface Props {
@@ -21,53 +22,40 @@ interface Props {
 
 const { locale = DEFAULT_LOCALE } = Astro.props;
 const messages = messagesFor(locale);
+const language = videoLanguage(locale);
+const contentLang = language === 'zh' ? 'zh-CN' : 'en-US';
 
 // The same memoized load serves the album pages, so each album's index is requested once per build.
-const albums = [...await loadAlbums()].sort((a, b) =>
-  Number(b.album.featuredOnHome === true && !isPending(b)) - Number(a.album.featuredOnHome === true && !isPending(a)),
-);
-// The agent and model albums get a room of their own; every other album stays on the wall below it.
-const models = albums.filter((loaded) => loaded.album.featuredOnHome === true);
-const others = albums.filter((loaded) => loaded.album.featuredOnHome !== true);
+const albums = await loadAlbums();
+const published = albums.filter((loaded) => !isPending(loaded));
 const sum = (list: readonly LoadedAlbum[]) => list.reduce((total, loaded) => total + loaded.index.range.count, 0);
 const images = (count: number) => formatCount(locale, messages.images, count);
-// The first cards of the wall load at once only when no model room sits above them.
-const EAGER_CARDS = models.length > 0 ? 0 : 4;
-
-// An album with no images yet has nothing to show in the sky, so it appears on the wall only.
-const skyAlbums = albums.filter((loaded) => !isPending(loaded));
-const bodies = layoutSky(skyAlbums.map((loaded) => loaded.index.range.count));
-const hanging = satellitesPerStar(skyAlbums.length);
-// The pictures are drawn at random once per build and shared by every language, then cut down to small files, so the live
-// page is the same for every visitor and loads a few small images. A card fans three; a star shows its cover and the
-// pictures that hang off it.
-const { pictures: chosen } = await homeSelection(Math.max(3, hanging + 1));
+const films = (count: number) => formatCount(locale, messages.videoCount, count);
+// How many of an album's pictures stand on the stage. The cards below fan the first three of the same ones.
+const ON_STAGE = 12;
+// Drawn at random once per build and shared by every language, then cut down to small files.
+const { pictures: chosen } = await homeSelection(ON_STAGE);
 const picturesOf = (loaded: LoadedAlbum) => chosen.get(loaded.album.slug) ?? [];
-
-// One star per album, placed by the same geometry on every build.
-const stars = skyAlbums.flatMap((loaded, position) => {
-  const body = bodies[position];
-  const [cover, ...rest] = picturesOf(loaded);
-  if (!body || !cover) return [];
-  // The pictures after the cover. Fewer than asked for when the album is short.
-  const extras = rest.slice(0, hanging).map((picture) => picture.small);
-  return [{ loaded, position, body, cover: cover.small, extras }];
-});
-const [firstAlbum] = skyAlbums;
+const topics = groupTopics(VIDEOS, published, (loaded) => loaded.album.topic);
+const [firstAlbum] = published;
 const structuredData = homeStructuredData(
   locale,
   messages.siteDescription,
   albums.map((loaded) => ({ slug: loaded.album.slug, title: albumText(loaded.album, locale).title })),
 );
-const skyStyle = `--n:${skyAlbums.length};--field:${narrowFieldRem(skyAlbums.length)}rem;`;
-const starStyle = (position: number, size: number, wx: number, wy: number, nx: number, ny: number) =>
-  `--i:${position};--s:${size};--wx:${wx}%;--wy:${wy}%;--nx:${nx}%;--nxn:${nx};--ny:${ny}%;`;
-const label = (loaded: LoadedAlbum) =>
-  `${albumText(loaded.album, locale).title}, ${isPending(loaded) ? messages.album.pending : images(loaded.index.range.count)}`;
-// Every way into an album opens it at the picture shown as its cover.
-const albumHref = (loaded: LoadedAlbum) => {
-  const [first] = picturesOf(loaded);
-  return `${localePath(locale, `/albums/${loaded.album.slug}/`)}${first ? coverFragment(first.key) : ''}`;
+const counts = (filmCount: number, imageCount: number) =>
+  [filmCount > 0 ? films(filmCount) : '', imageCount > 0 ? images(imageCount) : ''].filter(Boolean).join(' · ');
+const albumPath = (loaded: LoadedAlbum, key?: string) =>
+  `${localePath(locale, `/albums/${loaded.album.slug}/`)}${key ? coverFragment(key) : ''}`;
+// The link data video-player.ts and stage.ts read. Without script the link opens the H.264 file.
+const filmLink = (video: Video) => {
+  const text = video[language];
+  return {
+    href: text.landscape.h264,
+    'data-av1': text.landscape.av1,
+    'data-poster': text.landscape.poster,
+    'data-title': text.title,
+  };
 };
 ---
 
@@ -77,95 +65,99 @@ const albumHref = (loaded: LoadedAlbum) => {
   image={firstAlbum ? await ogImageFor(firstAlbum) : undefined}
   structuredData={structuredData}
 >
-  <section class="sky" data-sky style={skyStyle} aria-labelledby="sky-title">
-    <canvas class="sky-canvas" data-sky-canvas aria-hidden="true"></canvas>
-    <div class="sky-copy">
-      <h1 id="sky-title">{SITE_NAME}</h1>
-      <p class="sky-lede">
-        {messages.home.lede}
-      </p>
-      <a class="sky-cta" href={models.length > 0 ? '#models' : '#albums'}>
-        {messages.home.browse}
-        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"></path>
-        </svg>
-      </a>
-      <div class="sky-community" set:html={renderQqGroup({ locale })} />
-    </div>
-    {
-      stars.length > 0 && (
-        <ul class="sky-field" data-sky-field>
-          {stars.map(({ loaded, position, body, cover, extras }) => (
-            <li
-              class="sky-node"
-              data-sky-node
-              data-home-album={loaded.album.slug}
-              style={starStyle(position, body.size, body.wideX, body.wideY, body.narrowX, body.narrowY)}
-            >
-              <a
-                class="sky-star"
-                href={albumHref(loaded)}
-                aria-label={label(loaded)}
-                data-album-link
-                data-sky-star
-              >
-                <span class="sky-cover" aria-hidden="true">
-                  <Thumb thumb={cover} class="sky-img" eager={position < 5} alt={albumText(loaded.album, locale).title} />
-                </span>
-                <span class="sky-label" aria-hidden="true">
-                  <strong>{albumText(loaded.album, locale).title}</strong>
-                  <span class="sky-count">{images(loaded.index.range.count)}</span>
-                </span>
-              </a>
-              {extras.map((thumb, step) => {
-                const satellite = body.satellites[step];
-                return satellite ? (
-                  <span
-                    class="sky-sat"
-                    data-sky-sat
-                    aria-hidden="true"
-                    style={`--sx:${satellite.sx};--sy:${satellite.sy};--ss:${satellite.size};--k:${step};`}
-                  >
-                    <Thumb thumb={thumb} class="sky-img" />
-                  </span>
-                ) : null;
-              })}
-            </li>
-          ))}
-        </ul>
-      )
-    }
-  </section>
+  <h1 class="sr-only">{SITE_NAME}</h1>
   {
-    models.length > 0 && (
-      <section class="roster" id="models" aria-labelledby="models-title">
-        <div class="roster-head">
-          <p class="roster-title" id="models-title">{messages.home.modelsHeading}</p>
-          <p class="roster-tally">
-            <span>{formatCount(locale, messages.albums, models.length)}</span>
-            <span aria-hidden="true">/</span>
-            <span>{images(sum(models))}</span>
-          </p>
-        </div>
-        <ul class="roster-row" data-roster>
-          {models.map((loaded) => (
-            <ModelPanel loaded={loaded} pictures={picturesOf(loaded)} locale={locale} />
+    topics.length > 0 && (
+      <section class="stage" data-stage aria-label={messages.home.topics}>
+        <nav class="stage-rail" data-stage-rail aria-label={messages.home.topics}>
+          {topics.map((topic) => (
+            <a class="stage-tab" id={`tab-${topic.id}`} href={`#topic-${topic.id}`} data-stage-tab={topic.id}>
+              <strong>{messages.topics[topic.id]}</strong>
+              <span>{counts(topic.films.length, sum(topic.albums))}</span>
+            </a>
           ))}
-        </ul>
+        </nav>
+        <div class="stage-deck">
+          <canvas class="stage-ambient" width="32" height="18" data-stage-ambient aria-hidden="true" />
+          {topics.map((topic, position) => {
+            const [first] = topic.films;
+            const pictures = topic.albums.flatMap((loaded) => picturesOf(loaded).map((picture) => ({ loaded, picture })));
+            return (
+              <div class="stage-panel" id={`topic-${topic.id}`} data-stage-panel={topic.id} data-active={position === 0 ? '' : undefined}>
+                {first && (
+                  <>
+                    <div class="stage-frame">
+                      <a class="stage-screen" data-video="landscape" data-stage-screen {...filmLink(first)}>
+                        <img src={first[language].landscape.poster} width="1280" height="720" alt="" loading={position === 0 ? 'eager' : 'lazy'} decoding="async" />
+                        <span class="stage-watch">
+                          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+                          {messages.home.watch}
+                        </span>
+                        <span class="stage-progress" data-stage-progress aria-hidden="true" />
+                      </a>
+                      <button type="button" class="stage-toggle" data-stage-toggle data-play-label={messages.home.playPreview} data-pause-label={messages.home.pausePreview} aria-label={messages.home.playPreview} hidden>
+                        <svg data-icon="play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+                        <svg data-icon="pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+                      </button>
+                    </div>
+                    <h2 class="stage-title" lang={contentLang} data-stage-title>{first[language].title}</h2>
+                    <p class="stage-desc" lang={contentLang} data-stage-desc>{first[language].description}</p>
+                  </>
+                )}
+                {!first && <h2 class="stage-title">{messages.topics[topic.id]}</h2>}
+                {pictures.length > 0 && (
+                  <>
+                    <div class="stage-row-head">
+                      <h3>{messages.home.pictures} · {images(sum(topic.albums))}</h3>
+                      {topic.albums.map((loaded) => (
+                        <a href={albumPath(loaded)} data-album-link>{albumText(loaded.album, locale).title}</a>
+                      ))}
+                    </div>
+                    <ul class="stage-pics">
+                      {pictures.map(({ loaded, picture }, index) => (
+                        <li style={`--i:${index};--ratio:${dominantAspect(loaded.index)};`}>
+                          <a href={albumPath(loaded, picture.key)} data-album-link>
+                            <Thumb thumb={picture.card} alt={`${albumText(loaded.album, locale).title} ${picture.key}`} />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                {first && (
+                  <>
+                    <div class="stage-row-head">
+                      <h3>{messages.topics[topic.id]} · {films(topic.films.length)}</h3>
+                      <a href={`${localePath(locale, '/videos/')}#${first.id}`}>{messages.home.allFilms}</a>
+                    </div>
+                    <ul class="stage-films">
+                      {topic.films.map((video, index) => (
+                        <li style={`--i:${index};`}>
+                          <a class="stage-film" data-stage-film data-desc={video[language].description} aria-current={index === 0 ? 'true' : undefined} {...filmLink(video)}>
+                            <img src={video[language].landscape.poster} width="320" height="180" alt="" loading="lazy" decoding="async" />
+                            <span lang={contentLang}>{video[language].title}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </section>
     )
   }
-  {
-    (others.length > 0 || models.length === 0) && (
   <section class="wall" id="albums" aria-labelledby="albums-title">
     <div class="wall-head">
-      <p class="wall-title" id="albums-title">{models.length > 0 ? messages.home.moreHeading : messages.home.albumsHeading}</p>
+      <p class="wall-title" id="albums-title">{messages.home.albumsHeading}</p>
       {
-        others.length > 0 && (
+        albums.length > 0 && (
           <p class="wall-tally">
-            <span>{formatCount(locale, messages.albums, others.length)}</span>
+            <span>{formatCount(locale, messages.albums, albums.length)}</span>
             <span aria-hidden="true">/</span>
-            <span>{images(sum(others))}</span>
+            <span>{images(sum(albums))}</span>
           </p>
         )
       }
@@ -175,20 +167,20 @@ const albumHref = (loaded: LoadedAlbum) => {
         <p>{messages.home.empty}</p>
       ) : (
         <ul class="album-wall" data-album-wall aria-labelledby="albums-title">
-          {others.map((loaded, position) => (
+          {albums.map((loaded, position) => (
             <li class="min-w-0" data-home-album={loaded.album.slug} style={`--i: ${position};`}>
-              <AlbumCard loaded={loaded} pictures={picturesOf(loaded)} locale={locale} eager={position < EAGER_CARDS} />
+              <AlbumCard loaded={loaded} pictures={picturesOf(loaded)} locale={locale} />
             </li>
           ))}
         </ul>
       )
     }
   </section>
-    )
-  }
+  <div class="home-community" set:html={renderQqGroup({ locale })} />
+  <VideoDialog close={messages.videos.close} contentLang={contentLang} />
   <script>
     import '../../scripts/gallery-client.ts';
-    import '../../scripts/sky.ts';
+    import '../../scripts/stage.ts';
     import { installQqGroup } from '@hagicode/hagilight-core/qq-group';
 
     installQqGroup();

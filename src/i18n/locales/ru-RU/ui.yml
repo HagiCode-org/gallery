@@ -1,4 +1,4 @@
-siteDescription: Изображения из пайплайна img-gen HagiCode. Для каждой картинки показаны промпты, seed и сведения о генерации.
+siteDescription: "Короткие ролики о возможностях HagiCode и изображения из конвейера img-gen. У каждого изображения есть промпты, seed и сведения о генерации."
 header:
   videos: "Видео"
   language: Язык
@@ -7,12 +7,25 @@ header:
   themeLight: Светлая
   themeDark: Тёмная
 home:
-  lede: "Портреты героев, на которых строится HagiCode. Каждый создан в img-gen и открывается вместе с промптом, по которому он получен."
-  browse: Смотреть альбомы
-  albumsHeading: Альбомы
-  modelsHeading: Модели
-  moreHeading: Другие альбомы
-  empty: Опубликованных альбомов пока нет.
+  topics: "Темы"
+  watch: "Смотреть со звуком"
+  pausePreview: "Приостановить превью"
+  playPreview: "Воспроизвести превью"
+  allFilms: "Все видео"
+  pictures: "Изображения"
+  albumsHeading: "Альбомы"
+  empty: "Опубликованных альбомов пока нет."
+topics:
+  overview: "Обзор"
+  agent: "Agent"
+  proposal: "Предложения"
+  session: "Сессии"
+  automation: "Автоматизация"
+  monitor: "Мониторинг"
+  views: "Представления"
+  knowledge: "База знаний"
+  project: "Проекты и Git"
+  system: "Система и CLI"
 images:
   one: "{{n}} изображение"
   few: "{{n}} изображения"

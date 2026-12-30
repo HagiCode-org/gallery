@@ -236,8 +236,8 @@ for (const locale of SUPPORTED_LOCALES) {
     const url = siteUrl(href)
     expect(url !== null && distFileFor(url) !== null, `${relative(root, homeFile)} links to an album page missing from dist/: ${href}`)
   }
-  // The sky and the album wall each link every album, so the distinct targets are what is counted.
-  const distinctLinks = new Set(homeLinks)
+  // The stage and the album wall may both link an album, so the distinct targets are what is counted.
+  const distinctLinks = new Set(homeLinks.map((href) => href.split("#")[0]))
   expect(distinctLinks.size === albumPagesByLocale(locale).length, `${relative(root, homeFile)} links ${distinctLinks.size} albums but ${locale} has ${albumPagesByLocale(locale).length} album pages`)
 }
 expect(

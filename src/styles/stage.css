@@ -1,0 +1,443 @@
+/* The home page: a screening room (the stage and its topics) and the album list under it. The room stays dark in both
+   page themes, the way the viewer does, so it carries its own palette. Without script every topic is shown, one after
+   another; with it the topics are tabs and one is on stage. */
+@layer components {
+  .stage {
+    --room: #080d19;
+    --room-raised: #111b31;
+    --room-fg: #eaf0fa;
+    --room-muted: #b4c2d9;
+    --room-line: #243453;
+    --room-blue: #8fb0ff;
+    --room-ink: #0b1424;
+    --screen-max: 52svh;
+    --ease-room: cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(0.75rem, 1.6vw, 1.25rem);
+    padding: clamp(0.75rem, 1.6vw, 1.25rem);
+    overflow: clip;
+    border: 1px solid var(--room-line);
+    border-radius: var(--radius-xl);
+    background: var(--room);
+    color: var(--room-fg);
+  }
+
+  .stage ::selection {
+    background: color-mix(in oklab, var(--room-blue) 45%, transparent);
+    color: #fff;
+  }
+
+  .stage :focus-visible {
+    outline-color: var(--room-blue);
+  }
+
+  .stage-rail {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 0.375rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .stage-tab {
+    display: grid;
+    flex: none;
+    align-content: center;
+    min-height: 2.75rem;
+    padding: 0.375rem 0.875rem;
+    border-radius: var(--radius-lg);
+    background: color-mix(in oklab, var(--room-raised) 82%, transparent);
+    color: var(--room-fg);
+    text-decoration: none;
+    transition: background-color 0.25s var(--ease-room);
+  }
+
+  .stage-tab:hover {
+    background: #1b2945;
+  }
+
+  .stage-tab[aria-selected="true"] {
+    background: var(--room-blue);
+    color: var(--room-ink);
+    view-transition-name: stage-tab;
+  }
+
+  .stage-tab strong {
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+
+  .stage-tab span {
+    color: var(--room-muted);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .stage-tab[aria-selected="true"] span {
+    color: #1f3b75;
+  }
+
+  .stage-deck {
+    position: relative;
+    min-width: 0;
+  }
+
+  /* The light the picture on stage throws into the room: a tiny copy of the current frame, blurred wide. */
+  .stage-ambient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: min(56vw, var(--screen-max));
+    filter: blur(64px) saturate(1.8);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .stage-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    scroll-margin-top: 1rem;
+  }
+
+  .stage-panel + .stage-panel {
+    margin-top: 2.5rem;
+  }
+
+  .stage[data-enhanced] .stage-panel:not([data-active]) {
+    display: none;
+  }
+
+  .stage[data-enhanced] .stage-panel + .stage-panel {
+    margin-top: 0;
+  }
+
+  .stage-frame {
+    position: relative;
+    width: min(100%, var(--screen-max) * 16 / 9);
+    margin-inline: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .stage-panel[data-active] .stage-frame {
+    view-transition-name: stage-screen;
+  }
+
+  .stage-screen {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: #05070c;
+  }
+
+  .stage-screen :is(img, video) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* The preview stays invisible over its poster until it has a frame to show. */
+  .stage-screen video {
+    opacity: 0;
+    transition: opacity 0.6s var(--ease-room);
+  }
+
+  .stage-screen video[data-ready] {
+    opacity: 1;
+  }
+
+  /* The controls sit at the top right: the films burn their titles into the lower half and their logo into the top left. */
+  .stage-watch,
+  .stage-toggle {
+    position: absolute;
+    top: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    border-radius: 999px;
+    background: rgb(5 7 12 / 0.78);
+    color: var(--room-fg);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .stage-watch {
+    right: 4rem;
+    z-index: 1;
+    padding: 0 1.125rem 0 0.875rem;
+    transition:
+      background-color 0.25s var(--ease-room),
+      color 0.25s var(--ease-room);
+  }
+
+  .stage-screen:is(:hover, :focus-visible) .stage-watch {
+    background: var(--room-blue);
+    color: var(--room-ink);
+  }
+
+  .stage-toggle {
+    right: 0.75rem;
+    width: 2.75rem;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .stage-toggle[hidden] {
+    display: none;
+  }
+
+  .stage-toggle [data-icon="pause"],
+  .stage-toggle[data-playing] [data-icon="play"] {
+    display: none;
+  }
+
+  .stage-toggle[data-playing] [data-icon="pause"] {
+    display: block;
+  }
+
+  .stage-progress {
+    position: absolute;
+    inset: auto 0.75rem 0;
+    height: 3px;
+    background: var(--room-blue);
+    border-radius: 999px;
+    pointer-events: none;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .stage-title {
+    margin: 0;
+    color: var(--room-fg);
+    font-size: clamp(1.375rem, 3vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .stage-panel[data-active] .stage-title {
+    view-transition-name: stage-title;
+  }
+
+  .stage p.stage-desc {
+    max-width: 70ch;
+    margin: -0.25rem 0 0;
+    color: var(--room-muted);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 64rem) {
+    .stage p.stage-desc {
+      display: -webkit-box;
+      max-width: 100ch;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 1;
+    }
+  }
+
+  .stage-row-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 1rem;
+  }
+
+  .stage-row-head h3 {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .stage-row-head a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--room-blue);
+    font-size: 0.875rem;
+  }
+
+  .stage-films,
+  .stage-pics {
+    display: flex;
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0.25rem;
+    overflow-x: auto;
+    list-style: none;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+  }
+
+  .stage-films li {
+    flex: 0 0 clamp(9rem, 14vw, 12rem);
+    scroll-snap-align: start;
+  }
+
+  .stage-film {
+    display: grid;
+    gap: 0.375rem;
+    color: var(--room-muted);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+
+  .stage-film img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    background: var(--room-raised);
+  }
+
+  .stage-film:hover,
+  .stage-film[aria-current="true"] {
+    color: var(--room-fg);
+  }
+
+  .stage-film[aria-current="true"] img {
+    border-color: var(--room-blue);
+  }
+
+  .stage-pics li {
+    flex: 0 0 clamp(6.5rem, 10vw, 9rem);
+    scroll-snap-align: start;
+  }
+
+  .stage-pics a {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--room-raised);
+    aspect-ratio: var(--ratio, 1);
+  }
+
+  .stage-pics :is(img, a > span) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background-repeat: no-repeat;
+    transition: scale 0.5s var(--ease-room);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .stage-pics a:hover :is(img, span) {
+      scale: 1.07;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .stage {
+      grid-template-columns: minmax(0, 1fr) clamp(13rem, 20vw, 21rem);
+    }
+
+    .stage-deck {
+      grid-area: 1 / 1;
+    }
+
+    .stage-rail {
+      grid-area: 1 / 2;
+      flex-direction: column;
+      align-self: start;
+      overflow: visible;
+    }
+  }
+
+  /* A topic change is one move: the light on the tab slides, the screen and title cross over, the pictures deal in.
+     The keyframes have no `to`, so the resting state is always the real page. */
+  @media (prefers-reduced-motion: no-preference) {
+    ::view-transition-group(stage-tab),
+    ::view-transition-group(stage-screen),
+    ::view-transition-group(stage-title) {
+      animation-duration: 0.45s;
+      animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .stage[data-switched] .stage-panel[data-active] :is(.stage-pics li, .stage-films li) {
+      animation: stage-deal 0.55s var(--ease-room) calc(min(var(--i), 10) * 40ms) backwards;
+    }
+  }
+
+  @keyframes stage-deal {
+    from {
+      opacity: 0;
+      translate: 0 1.25rem;
+    }
+  }
+
+  .home-community {
+    --hagilight-qq-surface: var(--card);
+    --hagilight-qq-text: var(--card-foreground);
+    --hagilight-qq-accent: var(--primary);
+    --hagilight-qq-on-accent: var(--primary-foreground);
+    margin-top: 2rem;
+  }
+
+  /* ---- The album list under the stage. */
+  .wall {
+    scroll-margin-top: 1rem;
+    padding-top: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .wall-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .wall-title {
+    margin: 0;
+    color: var(--foreground);
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .wall-tally {
+    display: flex;
+    gap: 0.6rem;
+    margin: 0;
+    color: var(--foreground);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wall-tally span[aria-hidden] {
+    color: var(--muted-foreground);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}

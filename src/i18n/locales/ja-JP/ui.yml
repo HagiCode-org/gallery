@@ -1,4 +1,4 @@
-siteDescription: HagiCode の img-gen パイプラインで生成した画像を閲覧できます。各画像にプロンプト、シード、生成の詳細を表示します。
+siteDescription: "HagiCode の機能紹介ショート動画と、img-gen パイプラインで生成した画像を公開しています。すべての画像にプロンプト、シード、生成の詳細が付きます。"
 header:
   videos: "動画"
   language: 言語
@@ -7,12 +7,25 @@ header:
   themeLight: ライト
   themeDark: ダーク
 home:
-  lede: HagiCode を支えるヒーローのポートレート。どれも img-gen で生成し、生成に使ったプロンプトと一緒に開けます。
-  browse: アルバムを見る
-  albumsHeading: アルバム
-  modelsHeading: モデル
-  moreHeading: ほかのアルバム
-  empty: 公開されているアルバムはまだありません。
+  topics: "テーマ"
+  watch: "音声付きで見る"
+  pausePreview: "プレビューを一時停止"
+  playPreview: "プレビューを再生"
+  allFilms: "すべての動画"
+  pictures: "画像"
+  albumsHeading: "アルバム"
+  empty: "公開されているアルバムはまだありません。"
+topics:
+  overview: "概要"
+  agent: "Agent"
+  proposal: "提案"
+  session: "セッション"
+  automation: "自動化"
+  monitor: "モニタリング"
+  views: "ビュー"
+  knowledge: "ナレッジ"
+  project: "プロジェクトと Git"
+  system: "システムと CLI"
 images:
   one: "{{n}} 枚"
   few: "{{n}} 枚"
