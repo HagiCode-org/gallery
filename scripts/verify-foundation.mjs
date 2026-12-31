@@ -148,9 +148,9 @@ for (const file of htmlFiles) {
   expect(!/astro-island|hydrat/iu.test(html), `${page} must not contain an island or hydration script`)
 
   // Language and theme controls: ten language links, the theme toggle, and the pre-paint theme script.
-  const languageLinks = [...html.matchAll(/<a\b[^>]*class="lang-link"[^>]*>/giu)].map((match) => match[0])
+  const languageLinks = [...html.matchAll(/<a\b[^>]*data-lang="[^>]*>/giu)].map((match) => match[0])
   expect(languageLinks.length === SUPPORTED_LOCALES.length, `${page} language menu must list ${SUPPORTED_LOCALES.length} languages, found ${languageLinks.length}`)
-  expect(html.includes("data-theme-toggle"), `${page} must render the theme toggle`)
+  expect(html.includes("hagilight-header__theme"), `${page} must render the theme toggle`)
   expect(html.includes("localStorage.getItem('starlight-theme')"), `${page} must apply the stored theme before first paint`)
   // Every page pairs its translations with hreflang links.
   const alternates = linkTags.filter((tag) => attr(tag, "rel") === "alternate" && attr(tag, "hreflang") !== undefined)

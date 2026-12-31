@@ -1,24 +1,27 @@
 ---
-import { SITE_NAME, type Locale } from '@/config/site';
-import { localePath } from '@/i18n/locales';
+import Header from '@hagicode/hagilight/Header';
+import { SITE_NAME, SUPPORTED_LOCALES, type Locale } from '@/config/site';
+import { LOCALE_LABELS, localePath } from '@/i18n/locales';
 import type { Messages } from '@/i18n/messages';
-import LanguageMenu from './LanguageMenu.astro';
-import ThemeToggle from './ThemeToggle.astro';
+import { THEME_CHOICES, THEME_STORAGE_KEY } from '@/lib/theme';
 
 interface Props {
   locale: Locale;
+  // The current page's locale-free path. Each language entry links to the same page.
   pagePath: string;
   messages: Messages['header'];
 }
 
 const { locale, pagePath, messages } = Astro.props;
+const videos = localePath(locale, '/videos/');
 ---
 
-<header class="site-header">
-  <a href={localePath(locale, '/')} class="site-brand">{SITE_NAME}</a>
-  <div class="site-controls">
-    <a href={localePath(locale, '/videos/')} class="site-nav-link" aria-current={pagePath.startsWith('/videos/') ? 'page' : undefined}>{messages.videos}</a>
-    <LanguageMenu locale={locale} pagePath={pagePath} messages={messages} />
-    <ThemeToggle messages={messages} />
-  </div>
-</header>
+<Header
+  locale={locale}
+  brand={{ name: SITE_NAME, href: localePath(locale, '/'), logo: false }}
+  nav={[{ id: 'videos', href: videos, label: messages.videos }]}
+  currentHref={pagePath.startsWith('/videos/') ? videos : undefined}
+  languages={SUPPORTED_LOCALES.map((code) => ({ lang: code, label: LOCALE_LABELS[code].nativeName, href: localePath(code, pagePath) }))}
+  themeToggle={{ storageKey: THEME_STORAGE_KEY, modes: THEME_CHOICES, defaultMode: 'system' }}
+  sticky={false}
+/>
