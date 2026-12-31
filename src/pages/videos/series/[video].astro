@@ -1,0 +1,16 @@
+---
+import WatchPage from '@/components/pages/WatchPage.astro';
+import { SERIES, type SeriesVideo } from '@/lib/videos';
+
+export function getStaticPaths() {
+  return SERIES.map((video) => ({ params: { video: video.id }, props: { video } }));
+}
+
+interface Props {
+  video: SeriesVideo;
+}
+
+const { video } = Astro.props;
+---
+
+<WatchPage video={video} series />

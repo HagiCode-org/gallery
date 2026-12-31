@@ -1,5 +1,5 @@
 ---
-// The video library: every film, one topic's or one collection's. Search and the watched marks are src/scripts/video-library.ts; the
+// The video library: every film, one topic's, one collection's, or the series. Search and the watched marks are src/scripts/video-library.ts; the
 // topic links and the cards work without it.
 import { DEFAULT_LOCALE, SITE_NAME, type Locale } from '@/config/site';
 import { formatCount, localePath } from '@/i18n/locales';
@@ -7,27 +7,30 @@ import { messagesFor } from '@/i18n/messages';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { COLLECTIONS, collectionFilms, type CollectionId } from '@/lib/collections';
 import { groupTopics, type TopicId } from '@/lib/gallery/topics';
-import { VIDEOS, formatDuration, videoLanguage } from '@/lib/videos';
+import { SERIES, VIDEOS, formatDuration, videoLanguage } from '@/lib/videos';
 
 interface Props {
   locale?: Locale;
   topic?: TopicId;
   collection?: CollectionId;
+  series?: boolean;
 }
 
-const { locale = DEFAULT_LOCALE, topic, collection } = Astro.props;
+const { locale = DEFAULT_LOCALE, topic, collection, series = false } = Astro.props;
 const messages = messagesFor(locale);
 const language = videoLanguage(locale);
 const contentLang = language === 'zh' ? 'zh-CN' : 'en-US';
 const topics = groupTopics(VIDEOS, [], () => undefined);
 const picked = COLLECTIONS.find((entry) => entry.id === collection);
-const films = picked
+const films = series
+  ? SERIES
+  : picked
   ? collectionFilms(VIDEOS, picked.films)
   : topic
     ? (topics.find((group) => group.id === topic)?.films ?? [])
     : VIDEOS;
-const heading = picked ? messages.collections[picked.id] : topic ? messages.topics[topic] : messages.videos.title;
-const pagePath = picked ? `/videos/collections/${picked.id}/` : topic ? `/videos/topics/${topic}/` : '/videos/';
+const heading = series ? messages.videos.series : picked ? messages.collections[picked.id] : topic ? messages.topics[topic] : messages.videos.title;
+const pagePath = series ? '/videos/series/' : picked ? `/videos/collections/${picked.id}/` : topic ? `/videos/topics/${topic}/` : '/videos/';
 const chips = [
   { id: undefined, label: messages.videos.all },
   ...topics.map((group) => ({ id: group.id, label: messages.topics[group.id] })),
@@ -35,15 +38,15 @@ const chips = [
 ---
 
 <BaseLayout
-  title={`${topic || picked ? `${heading} · ${messages.videos.title}` : heading} · ${SITE_NAME}`}
-  description={messages.videos.lede}
+  title={`${topic || picked || series ? `${heading} · ${messages.videos.title}` : heading} · ${SITE_NAME}`}
+  description={series ? messages.videos.seriesLede : messages.videos.lede}
   locale={locale}
   pagePath={pagePath}
 >
   <div class="videos-page">
     <header class="videos-head">
       <h1>{heading}</h1>
-      <p>{messages.videos.lede}</p>
+      <p>{series ? messages.videos.seriesLede : messages.videos.lede}</p>
       <p class="videos-count">{formatCount(locale, messages.videoCount, films.length)}</p>
     </header>
     <form class="video-search" role="search" data-video-search hidden>
@@ -57,10 +60,16 @@ const chips = [
           <span>{formatCount(locale, messages.videoCount, entry.films.length)}</span>
         </a>
       ))}
+      {SERIES.length > 0 && (
+        <a href={localePath(locale, '/videos/series/')} aria-current={series ? 'page' : undefined}>
+          <strong>{messages.videos.series}</strong>
+          <span>{formatCount(locale, messages.videoCount, SERIES.length)}</span>
+        </a>
+      )}
     </nav>
     <nav class="video-topics" aria-label={messages.home.topics}>
       {chips.map((chip) => (
-        <a href={localePath(locale, chip.id ? `/videos/topics/${chip.id}/` : '/videos/')} aria-current={!picked && chip.id === topic ? 'page' : undefined}>
+        <a href={localePath(locale, chip.id ? `/videos/topics/${chip.id}/` : '/videos/')} aria-current={!picked && !series && chip.id === topic ? 'page' : undefined}>
           {chip.label}
         </a>
       ))}
@@ -69,16 +78,17 @@ const chips = [
       {
         films.map((video, position) => {
           const text = video[language];
-          const href = `${localePath(locale, `/videos/${video.id}/`)}${picked ? `?list=${picked.id}` : ''}`;
+          const href = `${localePath(locale, `/videos/${series ? 'series/' : ''}${video.id}/`)}${picked ? `?list=${picked.id}` : ''}`;
+          const episode = 'episode' in video ? `#${video.episode} ` : '';
           return (
-            <li class="video-card" id={video.id} data-video-id={video.id} data-search={`${text.title} ${text.description}`}>
+            <li class="video-card" id={video.id} data-video-id={video.id} data-search={`${episode}${text.title} ${text.description}`}>
               <a class="video-poster" href={href} aria-hidden="true" tabindex="-1">
                 <img src={text.landscape.poster} width="1280" height="720" alt="" loading={position < 3 ? 'eager' : 'lazy'} decoding="async" />
                 <span class="video-time">{formatDuration(text.duration)}</span>
                 <span class="video-watched" data-watched hidden>{messages.videos.watched}</span>
               </a>
               <h2 lang={contentLang}>
-                <a href={href}>{text.title}</a>
+                <a href={href}>{episode}{text.title}</a>
               </h2>
               <p lang={contentLang}>{text.description}</p>
             </li>

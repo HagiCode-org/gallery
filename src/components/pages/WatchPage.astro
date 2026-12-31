@@ -8,44 +8,49 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { COLLECTIONS, collectionFilms } from '@/lib/collections';
 import { groupTopics } from '@/lib/gallery/topics';
 import { videoStructuredData } from '@/lib/seo';
-import { AV1_TYPE, H264_TYPE, VIDEOS, formatDuration, videoLanguage, type Video } from '@/lib/videos';
+import { AV1_TYPE, H264_TYPE, SERIES, VIDEOS, formatDuration, videoLanguage, type SeriesVideo } from '@/lib/videos';
 
 interface Props {
-  video: Video;
+  video: SeriesVideo;
   locale?: Locale;
+  series?: boolean;
 }
 
-const { video, locale = DEFAULT_LOCALE } = Astro.props;
+const { video, locale = DEFAULT_LOCALE, series = false } = Astro.props;
 const messages = messagesFor(locale);
 const language = videoLanguage(locale);
 const contentLang = language === 'zh' ? 'zh-CN' : 'en-US';
 const text = video[language];
 const topics = groupTopics(VIDEOS, [], () => undefined);
-// The next film runs through the whole library topic by topic, so the last of one topic leads into the next.
-const order = topics.flatMap((group) => group.films);
-const topic = topics.find((group) => group.films.includes(video))!;
+// The next film runs through the whole library topic by topic, so the last of one topic leads into the next. The
+// series plays in episode order and stops at its end.
+const order = series ? SERIES : topics.flatMap((group) => group.films);
+const topic = topics.find((group) => group.films.includes(video));
+const ends = series && order.indexOf(video) === order.length - 1;
 const next = order[(order.indexOf(video) + 1) % order.length]!;
-const path = (film: Video) => localePath(locale, `/videos/${film.id}/`);
-const topicName = messages.topics[topic.id];
-const topicPath = `/videos/topics/${topic.id}/`;
+const root = series ? '/videos/series/' : '/videos/';
+const path = (film: SeriesVideo) => localePath(locale, `${root}${film.id}/`);
+const name = (film: SeriesVideo) => `${film.episode ? `#${film.episode} ` : ''}${film[language].title}`;
+const topicName = topic ? messages.topics[topic.id] : messages.videos.series;
+const topicPath = topic ? `/videos/topics/${topic.id}/` : '/videos/series/';
 const shapes = ['landscape', 'portrait'] as const;
 // The topic's list, then one for each collection that holds this film. watch.ts shows the one the address asks for.
 const lists = [
-  { id: undefined, name: topicName, films: topic.films },
+  { id: undefined, name: topicName, films: topic ? topic.films : SERIES },
   ...COLLECTIONS.map((entry) => ({ id: entry.id, name: messages.collections[entry.id], films: collectionFilms(VIDEOS, entry.films) }))
     .filter((list) => list.films.includes(video)),
 ];
 ---
 
 <BaseLayout
-  title={`${text.title} · ${SITE_NAME}`}
+  title={`${name(video)} · ${SITE_NAME}`}
   description={text.description}
   locale={locale}
-  pagePath={`/videos/${video.id}/`}
+  pagePath={`${root}${video.id}/`}
   image={text.landscape.poster}
-  structuredData={videoStructuredData(locale, video.id, text.title, messages.videos.title)}
+  structuredData={videoStructuredData(locale, `${root}${video.id}/`, text.title, messages.videos.title)}
 >
-  <div class="watch" data-watch data-video-id={video.id}>
+  <div class="watch" data-watch data-video-id={video.id} data-ends={ends ? '' : undefined}>
     <nav class="watch-crumbs">
       <a href={localePath(locale, '/videos/')}>{messages.home.allFilms}</a>
       <a href={localePath(locale, topicPath)}>{topicName}</a>
@@ -66,7 +71,7 @@ const lists = [
         </video>
         <div class="watch-next" data-watch-next hidden>
           <p>{messages.videos.upNext} <strong data-watch-count></strong></p>
-          <p lang={contentLang} data-watch-next-title>{next[language].title}</p>
+          <p lang={contentLang} data-watch-next-title>{name(next)}</p>
           <div>
             <a href={`${path(next)}?autoplay=1`} data-watch-next-link>{messages.videos.playNow}</a>
             <button type="button" data-watch-cancel>{messages.videos.cancel}</button>
@@ -76,7 +81,7 @@ const lists = [
       <p class="watch-error" role="alert" data-watch-error hidden>
         {messages.videos.loadError} <a href={text.landscape.h264} data-watch-file>{messages.videos.download}</a>
       </p>
-      <h1 lang={contentLang}>{text.title}</h1>
+      <h1 lang={contentLang}>{name(video)}</h1>
       <p class="watch-desc" lang={contentLang}>{text.description}</p>
       <div class="watch-shapes">
         {shapes.map((shape) => (
@@ -93,7 +98,7 @@ const lists = [
               <li data-video-id={film.id}>
                 <a href={`${path(film)}${list.id ? `?list=${list.id}` : ''}`} aria-current={film === video ? 'page' : undefined}>
                   <img src={film[language].landscape.poster} width="320" height="180" alt="" loading="lazy" decoding="async" />
-                  <span lang={contentLang}>{film[language].title}</span>
+                  <span lang={contentLang}>{name(film)}</span>
                   <small>
                     {formatDuration(film[language].duration)}
                     <span data-watched hidden> · {messages.videos.watched}</span>

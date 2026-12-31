@@ -1,0 +1,35 @@
+[
+  {
+    "id": "brand-film",
+    "zh": {
+      "title": "HagiCode 品牌片：一个人，带一队 Agent",
+      "description": "一个人指挥一队 Agent：并行开工，只回答需要你的问题。45 秒看完指挥视图、MonoSpecs、Skill Kit、OpenSpec 提案、Saga、Loop 和节律。",
+      "landscape": {
+        "av1": "https://video.hagicode.com/brand-film/brand-film.zh.31c77aaf.av1.mp4",
+        "h264": "https://video.hagicode.com/brand-film/brand-film.zh.8f062bc2.h264.mp4",
+        "poster": "https://video.hagicode.com/brand-film/brand-film.zh.7b25e94e.poster.avif"
+      },
+      "duration": 45,
+      "portrait": {
+        "av1": "https://video.hagicode.com/brand-film/portrait/brand-film.zh.0dba63a6.av1.mp4",
+        "h264": "https://video.hagicode.com/brand-film/portrait/brand-film.zh.9e52a268.h264.mp4",
+        "poster": "https://video.hagicode.com/brand-film/portrait/brand-film.zh.c559a44e.poster.avif"
+      }
+    },
+    "en": {
+      "title": "HagiCode: one person, a team of Agents",
+      "description": "Run a team of agents and answer only when one needs you. In 45 seconds: Command View, MonoSpecs, Skill Kit, OpenSpec proposals, Saga, Loop and Cadence.",
+      "landscape": {
+        "av1": "https://video.hagicode.com/brand-film/brand-film.en.b0163adc.av1.mp4",
+        "h264": "https://video.hagicode.com/brand-film/brand-film.en.e50d0a11.h264.mp4",
+        "poster": "https://video.hagicode.com/brand-film/brand-film.en.e5270d46.poster.avif"
+      },
+      "duration": 45,
+      "portrait": {
+        "av1": "https://video.hagicode.com/brand-film/portrait/brand-film.en.7c1d65cf.av1.mp4",
+        "h264": "https://video.hagicode.com/brand-film/portrait/brand-film.en.b53e6c1e.h264.mp4",
+        "poster": "https://video.hagicode.com/brand-film/portrait/brand-film.en.3e9ded01.poster.avif"
+      }
+    }
+  }
+]

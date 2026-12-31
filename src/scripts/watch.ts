@@ -17,7 +17,7 @@ function setupWatch(root: HTMLElement, video: HTMLVideoElement): void {
   let timer = 0
 
   // Watching a collection: its list takes the topic's place, the next film follows it, and it ends with its last film.
-  let ends = false
+  let ends = root.dataset.ends !== undefined
   const asked = query.get("list")
   const list = [...root.querySelectorAll<HTMLElement>("[data-watch-list]")].find((entry) => asked && entry.dataset.watchList === asked)
   if (list) {
@@ -64,6 +64,10 @@ function setupWatch(root: HTMLElement, video: HTMLVideoElement): void {
   const position = read<Record<string, number>>(POSITIONS, {})[id] ?? 0
   shape(stored === "portrait" || stored === "landscape" ? stored : phone ? "portrait" : "landscape", position)
   markWatched()
+  // A long list scrolls by itself; bring the film on screen into it without moving the page.
+  const current = [...root.querySelectorAll<HTMLElement>("[data-watch-list]:not([hidden]) [aria-current]")][0]
+  const scroller = current?.closest("ol")
+  if (current && scroller) scroller.scrollTop = current.offsetTop - scroller.offsetTop
 
   for (const link of links) {
     link.setAttribute("role", "button")
