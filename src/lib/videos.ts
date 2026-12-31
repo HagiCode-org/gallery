@@ -12,6 +12,8 @@ export interface VideoFiles {
 export interface VideoText {
   readonly title: string
   readonly description: string
+  /** Seconds. */
+  readonly duration: number
   readonly landscape: VideoFiles
   readonly portrait: VideoFiles
 }
@@ -27,4 +29,12 @@ export const VIDEOS: readonly Video[] = data
 // Every film exists in Chinese and English: Chinese pages show the Chinese one, all other languages the English one.
 export function videoLanguage(locale: Locale): "zh" | "en" {
   return locale === "zh-CN" || locale === "zh-Hant" ? "zh" : "en"
+}
+
+// The codecs a player declares; they match what video-go's web_export.py encodes.
+export const AV1_TYPE = 'video/mp4; codecs="av01.0.08M.10, mp4a.40.2"'
+export const H264_TYPE = 'video/mp4; codecs="avc1.640028, mp4a.40.2"'
+
+export function formatDuration(seconds: number): string {
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`
 }

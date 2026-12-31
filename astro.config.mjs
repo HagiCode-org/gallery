@@ -18,9 +18,9 @@ export default defineConfig({
       prefixDefaultLocale: false,
     },
   },
-  // Link previews re-encode an album's first image, which lives on the image host, so Astro must be allowed to fetch it.
+  // Link previews re-encode an album's first image or a film's poster, so Astro must be allowed to fetch from both hosts.
   image: {
-    domains: [new URL(IMAGE_BASE_URL).hostname],
+    domains: [new URL(IMAGE_BASE_URL).hostname, "video.hagicode.com"],
   },
   vite: {
     plugins: [tailwindcss()],

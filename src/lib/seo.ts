@@ -81,6 +81,21 @@ export function homeStructuredData(locale: Locale, description: string, albums: 
   ]
 }
 
+// A watch page: the breadcrumb from the video library. VideoObject is left out, because it needs an upload date that
+// the film list does not carry.
+export function videoStructuredData(locale: Locale, id: string, title: string, libraryLabel: string): StructuredData[] {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: libraryLabel, item: absoluteUrl(locale, "/videos/") },
+        { "@type": "ListItem", position: 2, name: title, item: absoluteUrl(locale, `/videos/${id}/`) },
+      ],
+    },
+  ]
+}
+
 export interface AlbumStructuredInput {
   readonly locale: Locale
   readonly slug: string

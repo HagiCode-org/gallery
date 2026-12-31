@@ -1,5 +1,7 @@
 // The player of /videos/. A plain module: it turns the links to the files into a modal dialog with a <video>.
 // AV1 is listed first and H.264 second, because Safari plays AV1 only where the hardware decodes it.
+import { AV1_TYPE, H264_TYPE } from "../lib/videos.ts"
+
 const dialog = document.querySelector<HTMLDialogElement>("[data-video-dialog]")
 const video = dialog?.querySelector<HTMLVideoElement>("[data-video-player]")
 const title = dialog?.querySelector<HTMLElement>("[data-video-title]")
@@ -21,8 +23,8 @@ if (dialog && video && title) {
     dialog.dataset.shape = link.dataset.video
     video.poster = link.dataset.poster ?? ""
     video.replaceChildren(
-      source(link.dataset.av1 ?? "", 'video/mp4; codecs="av01.0.08M.10, mp4a.40.2"'),
-      source(link.href, 'video/mp4; codecs="avc1.640028, mp4a.40.2"'),
+      source(link.dataset.av1 ?? "", AV1_TYPE),
+      source(link.href, H264_TYPE),
     )
     video.load()
     dialog.showModal()

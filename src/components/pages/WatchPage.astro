@@ -1,0 +1,101 @@
+---
+// One film: the player in a dark room, its topic's films beside it. Without script the player shows the landscape film
+// and the two shape links open the files; src/scripts/watch.ts adds the shape switch, resume and the next film.
+import { DEFAULT_LOCALE, SITE_NAME, type Locale } from '@/config/site';
+import { localePath } from '@/i18n/locales';
+import { messagesFor } from '@/i18n/messages';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { groupTopics } from '@/lib/gallery/topics';
+import { videoStructuredData } from '@/lib/seo';
+import { AV1_TYPE, H264_TYPE, VIDEOS, formatDuration, videoLanguage, type Video } from '@/lib/videos';
+
+interface Props {
+  video: Video;
+  locale?: Locale;
+}
+
+const { video, locale = DEFAULT_LOCALE } = Astro.props;
+const messages = messagesFor(locale);
+const language = videoLanguage(locale);
+const contentLang = language === 'zh' ? 'zh-CN' : 'en-US';
+const text = video[language];
+const topics = groupTopics(VIDEOS, [], () => undefined);
+// The next film runs through the whole library topic by topic, so the last of one topic leads into the next.
+const order = topics.flatMap((group) => group.films);
+const topic = topics.find((group) => group.films.includes(video))!;
+const next = order[(order.indexOf(video) + 1) % order.length]!;
+const path = (film: Video) => localePath(locale, `/videos/${film.id}/`);
+const topicName = messages.topics[topic.id];
+const topicPath = `/videos/topics/${topic.id}/`;
+const shapes = ['landscape', 'portrait'] as const;
+---
+
+<BaseLayout
+  title={`${text.title} · ${SITE_NAME}`}
+  description={text.description}
+  locale={locale}
+  pagePath={`/videos/${video.id}/`}
+  image={text.landscape.poster}
+  structuredData={videoStructuredData(locale, video.id, text.title, messages.videos.title)}
+>
+  <div class="watch" data-watch data-video-id={video.id}>
+    <nav class="watch-crumbs">
+      <a href={localePath(locale, '/videos/')}>{messages.home.allFilms}</a>
+      <a href={localePath(locale, topicPath)}>{topicName}</a>
+    </nav>
+    <div class="watch-main">
+      <div class="watch-screen" data-shape="landscape">
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster={text.landscape.poster}
+          data-watch-player
+          data-landscape={JSON.stringify(text.landscape)}
+          data-portrait={JSON.stringify(text.portrait)}
+        >
+          <source src={text.landscape.av1} type={AV1_TYPE} />
+          <source src={text.landscape.h264} type={H264_TYPE} />
+        </video>
+        <div class="watch-next" data-watch-next hidden>
+          <p>{messages.videos.upNext} <strong data-watch-count></strong></p>
+          <p lang={contentLang}>{next[language].title}</p>
+          <div>
+            <a href={`${path(next)}?autoplay=1`} data-watch-next-link>{messages.videos.playNow}</a>
+            <button type="button" data-watch-cancel>{messages.videos.cancel}</button>
+          </div>
+        </div>
+      </div>
+      <p class="watch-error" role="alert" data-watch-error hidden>
+        {messages.videos.loadError} <a href={text.landscape.h264} data-watch-file>{messages.videos.download}</a>
+      </p>
+      <h1 lang={contentLang}>{text.title}</h1>
+      <p class="watch-desc" lang={contentLang}>{text.description}</p>
+      <div class="watch-shapes">
+        {shapes.map((shape) => (
+          <a href={text[shape].h264} data-watch-shape={shape}>{messages.videos[shape]}</a>
+        ))}
+      </div>
+    </div>
+    <aside class="watch-list" aria-labelledby="watch-list-title">
+      <h2 id="watch-list-title">{topicName}</h2>
+      <ol>
+        {topic.films.map((film) => (
+          <li data-video-id={film.id}>
+            <a href={path(film)} aria-current={film === video ? 'page' : undefined}>
+              <img src={film[language].landscape.poster} width="320" height="180" alt="" loading="lazy" decoding="async" />
+              <span lang={contentLang}>{film[language].title}</span>
+              <small>
+                {formatDuration(film[language].duration)}
+                <span data-watched hidden> · {messages.videos.watched}</span>
+              </small>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </aside>
+  </div>
+  <script>
+    import '../../scripts/watch.ts';
+  </script>
+</BaseLayout>

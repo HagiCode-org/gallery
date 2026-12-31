@@ -46,6 +46,16 @@ export interface Messages {
     readonly portrait: string
     readonly close: string
     readonly play: string
+    readonly search: string
+    readonly noResults: string
+    readonly clear: string
+    readonly all: string
+    readonly upNext: string
+    readonly playNow: string
+    readonly cancel: string
+    readonly watched: string
+    readonly loadError: string
+    readonly download: string
   }
   readonly videoCount: PluralForms
   readonly images: PluralForms

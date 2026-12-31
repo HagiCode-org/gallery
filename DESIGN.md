@@ -151,7 +151,7 @@ A blue-tinted neutral page with one cobalt accent in light and a soft periwinkle
 ### Named Rules
 **The One Blue Rule.** Links, actions and focus use the single blue (Cobalt Link in light, Periwinkle Glow in dark). A second accent hue is not introduced; colour variety comes from the images.
 
-**The Fixed Dark Rule.** The stage and the viewer stay dark in a light theme. They own a palette; page tokens do not leak into them and theirs do not leak out.
+**The Fixed Dark Rule.** The stage, the watch page's screen and the viewer stay dark in a light theme. They own a palette; page tokens do not leak into them and theirs do not leak out.
 
 **The Picture Tint Rule.** Where a surface needs colour, borrow it from the album's own cover (the blurred wash behind a card, the glow under an album page, the ambient light behind the viewer picture and the stage screen) instead of picking a decorative hue.
 
@@ -239,6 +239,9 @@ A fan of three pictures that settle with a spring and open wider on hover (a fin
 
 ### Stage (signature)
 A dark framed room (14px radius) holding one topic at a time: its film on the screen, the film's title and description, the topic's pictures, then its other films. The topic list is a tab list; the selected topic is a Periwinkle Glow fill with ink text. The screen plays a muted preview over the poster, moves on to the topic's next film when one ends, and throws its colours into the room. The preview runs only while the screen is in view and the full player is closed, does not start by itself with reduced motion or data saving, and always has a pause button. A topic change is one view transition (the tab fill slides, the screen and title cross over) with the thumbnails dealing in. Without script every topic is shown in turn and every film links to its file.
+
+### Film library and watch page
+The library is a plain grid on the page colour: a search field, the home stage's topics as link chips (the current one takes the secondary fill and a primary edge), and cards with a mono length badge. The watch page puts the player in a dark 14px room with the topic's films as a list beside it from 64rem up, below it on smaller screens. A portrait film stands in the middle of the room, at most 75svh tall. When a film ends, a five-second countdown to the next covers the screen and can be cancelled.
 
 ## Do's and Don'ts
 

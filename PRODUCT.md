@@ -26,8 +26,9 @@ Every image shows how it was made. Prompts, seed, pixel and byte size and genera
 ## Capabilities and Constraints
 - Picture content comes only from img-gen's published R2 data. The gallery does not invent captions, counts, credits or descriptions that the index and metadata do not carry. (Confirmed by the user.)
 - Film content comes only from `video-go`'s generated list; titles and descriptions are not written in the gallery.
-- Planned, confirmed by the user on 2026-12-30 and not yet built: a watch page per film, collections by feature domain with a few hand-picked ones, search, and autoplay of the next film; later the 《HagiCode 实战录》 series and the brand film.
-- Capabilities in the codebase today: album list, per-album grid, image viewer with zoom, pan, swipe and a details panel (key, size, prompts with copy buttons, seed, generation time), deep links through the URL fragment, a Cache API image cache, a `/videos/` page that plays films in a dialog with the browser's own video controls.
+- Films have a library under `/videos/` with search and one page per topic (the home stage's topics), and a watch page each, with a shape switch, resume, watched marks and a countdown to the next film. These memories stay in the visitor's browser.
+- Planned, confirmed by the user on 2026-12-30 and not yet built: a few hand-picked collections (the user still has to approve the film lists), and the 《HagiCode 实战录》 series and the brand film.
+- Capabilities in the codebase today: album list, per-album grid, image viewer with zoom, pan, swipe and a details panel (key, size, prompts with copy buttons, seed, generation time), deep links through the URL fragment, a Cache API image cache, the home stage's dialog player and the film library and watch pages, all with the browser's own video controls.
 - Existing technical constraints, stated in the README and not re-confirmed in this interview: static Astro output, no hydrated islands, pages usable with JavaScript disabled, ten interface languages, theme follows `prefers-color-scheme` unless the visitor picks light or dark, motion steps aside for `prefers-reduced-motion`, Hagilight pinned to one exact version, shadcn components added only through the CLI.
 - Undecided: whether the public should also see a statement about how the images were generated, beyond the prompts the metadata already shows.
 

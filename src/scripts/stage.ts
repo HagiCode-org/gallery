@@ -1,6 +1,7 @@
 // The home page's stage. The markup is already a finished page: every topic is shown and every film links to its file.
 // This module turns the topics into tabs, lets a film take the screen, plays a muted preview of it and throws the
 // preview's colours into the room behind it.
+import { AV1_TYPE, H264_TYPE } from "../lib/videos.ts"
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
 const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData === true
@@ -65,8 +66,8 @@ function setupStage(stage: HTMLElement): void {
       preview.removeAttribute("data-ready")
       preview.replaceChildren(
         ...[
-          [screen.dataset.av1 ?? "", 'video/mp4; codecs="av01.0.08M.10, mp4a.40.2"'],
-          [screen.href, 'video/mp4; codecs="avc1.640028, mp4a.40.2"'],
+          [screen.dataset.av1 ?? "", AV1_TYPE],
+          [screen.href, H264_TYPE],
         ].map(([src = "", type = ""]) => Object.assign(document.createElement("source"), { src, type })),
       )
       preview.load()

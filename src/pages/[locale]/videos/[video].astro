@@ -1,0 +1,18 @@
+---
+import WatchPage from '@/components/pages/WatchPage.astro';
+import type { Locale } from '@/config/site';
+import { PREFIXED_LOCALES } from '@/i18n/locales';
+import { VIDEOS, type Video } from '@/lib/videos';
+
+export function getStaticPaths() {
+  return PREFIXED_LOCALES.flatMap((locale) => VIDEOS.map((video) => ({ params: { locale, video: video.id }, props: { video } })));
+}
+
+interface Props {
+  video: Video;
+}
+
+const { video } = Astro.props;
+---
+
+<WatchPage video={video} locale={Astro.params.locale as Locale} />

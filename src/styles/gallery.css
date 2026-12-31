@@ -1348,10 +1348,27 @@
     line-height: 1.3;
   }
 
+  .video-card h2 a {
+    color: inherit;
+    text-decoration: none;
+    text-underline-offset: 0.2em;
+  }
+
+  .video-card h2 a:hover {
+    text-decoration: underline;
+  }
+
   .video-card p {
-    flex: 1;
     color: var(--muted-foreground);
     font-size: 0.875rem;
+  }
+
+  .video-card[hidden],
+  .video-none[hidden],
+  .video-search[hidden],
+  .watch-next[hidden],
+  .watch-error[hidden] {
+    display: none;
   }
 
   .video-poster {
@@ -1369,23 +1386,50 @@
     aspect-ratio: 16 / 9;
   }
 
-  .video-play {
+  .video-time,
+  .video-watched {
     position: absolute;
-    right: 0.75rem;
-    bottom: 0.75rem;
-    box-sizing: content-box;
-    padding: 0.625rem;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    padding: 0.125rem 0.5rem;
     border-radius: 999px;
-    background: rgb(5 7 12 / 0.72);
+    background: rgb(5 7 12 / 0.78);
     color: #eef2f9;
+    font-size: 0.75rem;
   }
 
-  .video-shapes {
+  .video-time,
+  .watch-list small {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .video-watched {
+    top: 0.5rem;
+    bottom: auto;
+  }
+
+  .video-search input {
+    width: min(100%, 28rem);
+    min-height: 2.75rem;
+    padding: 0 0.875rem;
+    border: 1px solid var(--input);
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--foreground);
+    font-size: 1rem;
+  }
+
+  .video-topics {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
+    margin: 1rem 0 2rem;
   }
 
-  .video-shapes a {
+  .video-topics a,
+  .watch-shapes a,
+  .video-none button {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
@@ -1396,10 +1440,208 @@
     color: var(--foreground);
     font-size: 0.875rem;
     text-decoration: none;
+    cursor: pointer;
+  }
+
+  .video-topics a[aria-current="page"],
+  .watch-shapes a[aria-pressed="true"] {
+    border-color: var(--primary);
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+  }
+
+  .video-none {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .watch {
+    --gutter: clamp(1rem, 3vw, 2.5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem 2rem;
+    padding: 0.5rem var(--gutter) 4rem;
+  }
+
+  @media (min-width: 64rem) {
+    .watch {
+      grid-template-columns: minmax(0, 1fr) 22rem;
+    }
+
+    .watch-crumbs {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .watch-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.25rem;
+  }
+
+  .watch-crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--primary);
+    font-size: 0.875rem;
+  }
+
+  .watch-main,
+  .watch-list {
+    min-width: 0;
+  }
+
+  /* The room stays dark in both themes; a portrait film stands in the middle of it. */
+  .watch-screen {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #05070c;
+    color: #eef2f9;
+  }
+
+  .watch-screen video {
+    display: block;
+    width: 100%;
+    max-height: 75svh;
+    aspect-ratio: 16 / 9;
+  }
+
+  .watch-screen[data-shape="portrait"] video {
+    aspect-ratio: 9 / 16;
+  }
+
+  .watch-next {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: rgb(5 7 12 / 0.9);
+    text-align: center;
+  }
+
+  .watch-next p {
+    color: inherit;
+  }
+
+  .watch-next div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .watch-next :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    border-radius: var(--radius);
+    color: #eef2f9;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .watch-next a {
+    border-color: #8fb0ff;
+    background: #8fb0ff;
+    color: #0b1424;
+  }
+
+  .watch-error {
+    margin-top: 0.75rem;
+  }
+
+  .watch-error a {
+    color: var(--primary);
+  }
+
+  .watch-main h1 {
+    margin: 1.25rem 0 0.5rem;
+    font-size: clamp(1.375rem, 3vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .watch-desc {
+    max-width: 68ch;
+    color: var(--muted-foreground);
+  }
+
+  .watch-shapes {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .watch-list h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .watch-list ol {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .watch-list a {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 0.75rem;
+    padding: 0.375rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    color: var(--foreground);
+    font-size: 0.875rem;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+
+  .watch-list a:hover {
+    background: var(--muted);
+  }
+
+  .watch-list a[aria-current="page"] {
+    border-color: var(--primary);
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+  }
+
+  .watch-list img {
+    grid-row: 1 / -1;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+  }
+
+  .watch-list small {
+    color: var(--muted-foreground);
   }
 
   .video-poster:focus-visible,
-  .video-shapes a:focus-visible,
+  .video-card h2 a:focus-visible,
+  .video-search input:focus-visible,
+  .video-topics a:focus-visible,
+  .video-none button:focus-visible,
+  .watch a:focus-visible,
+  .watch button:focus-visible,
   .video-dialog button:focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;

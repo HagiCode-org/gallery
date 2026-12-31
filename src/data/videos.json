@@ -4,6 +4,7 @@
     "zh": {
       "title": "每类工作，指定谁来做",
       "description": "提案、HagiTask 和提示词可以各配一组 Agent。同一类工作里先用编组成员，系统默认 Agent 排在后面，都不可用时回退到兜底班组。命令行也能指定。",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/agent-choose-scenarios/agent-choose-scenarios.zh.5237880d.av1.mp4",
         "h264": "https://video.hagicode.com/films/agent-choose-scenarios/agent-choose-scenarios.zh.ba740308.h264.mp4",
@@ -18,6 +19,7 @@
     "en": {
       "title": "Pick who runs each job",
       "description": "Proposals, HagiTasks and prompts can each have their own roster of agents. Roster members are tried first, then the system default Agent, and a fallback team takes over when none is available. You can set this from the command line too.",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/agent-choose-scenarios/agent-choose-scenarios.en.5a4b1665.av1.mp4",
         "h264": "https://video.hagicode.com/films/agent-choose-scenarios/agent-choose-scenarios.en.d1a0cb39.h264.mp4",
@@ -35,6 +37,7 @@
     "zh": {
       "title": "装好的 CLI，接着用",
       "description": "本机装好并登录过的 Agent CLI，在 HagiCode 里接着用。视频里先看 CLI 检测结果，再新建一个 Agent 选好 CLI，最后在会话里发任务。会话沿用 CLI 自己的登录。",
+      "duration": 28,
       "landscape": {
         "av1": "https://video.hagicode.com/films/agent-connect-cli/agent-connect-cli.zh.e0467c21.av1.mp4",
         "h264": "https://video.hagicode.com/films/agent-connect-cli/agent-connect-cli.zh.d6d850f6.h264.mp4",
@@ -49,6 +52,7 @@
     "en": {
       "title": "Keep your agent CLI",
       "description": "The agent CLI you already installed and signed in to keeps working in HagiCode. See the detected CLIs, create an Agent on one of them, and send it a task. The session uses the CLI's own sign-in.",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/agent-connect-cli/agent-connect-cli.en.2d5de84f.av1.mp4",
         "h264": "https://video.hagicode.com/films/agent-connect-cli/agent-connect-cli.en.7fb797d1.h264.mp4",
@@ -66,6 +70,7 @@
     "zh": {
       "title": "配一个自己的 Agent",
       "description": "起个名字，选好 AgentCLI 和模型，一个 Agent 就配好了。推理强度可以用默认值，可选档位随 CLI 和模型变化。以后点开卡片随时能改，修改自动保存。",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/agent-create-new/agent-create-new.zh.ce201f19.av1.mp4",
         "h264": "https://video.hagicode.com/films/agent-create-new/agent-create-new.zh.c16db892.h264.mp4",
@@ -80,6 +85,7 @@
     "en": {
       "title": "Set up your own Agent",
       "description": "Name it, pick an AgentCLI and a model, and your Agent is ready. Effort can stay on default, and the available levels depend on the CLI and model. Open the card to change it later; edits save automatically.",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/agent-create-new/agent-create-new.en.94ac9d0d.av1.mp4",
         "h264": "https://video.hagicode.com/films/agent-create-new/agent-create-new.en.a0dbdfa6.h264.mp4",
@@ -97,6 +103,7 @@
     "zh": {
       "title": "技能打包，装备给 Agent",
       "description": "把几项相关技能组成套件，装备给 Agent，按排列顺序加载。核心套件总是最先加载，同名技能以靠前的套件为准。需要 Agent CLI 支持内置技能，例如 GitHub Copilot、Claude Code。",
+      "duration": 28,
       "landscape": {
         "av1": "https://video.hagicode.com/films/agent-create-skill-kits/agent-create-skill-kits.zh.58067c13.av1.mp4",
         "h264": "https://video.hagicode.com/films/agent-create-skill-kits/agent-create-skill-kits.zh.4b310141.h264.mp4",
@@ -111,6 +118,7 @@
     "en": {
       "title": "Pack skills into kits",
       "description": "Group related skills into a kit, equip it on an Agent, and kits load in order. The core kit always loads first, and for skills with the same name the earlier kit wins. Needs an agent CLI that supports built-in skills, such as GitHub Copilot or Claude Code.",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/agent-create-skill-kits/agent-create-skill-kits.en.431d9b3f.av1.mp4",
         "h264": "https://video.hagicode.com/films/agent-create-skill-kits/agent-create-skill-kits.en.03b11f56.h264.mp4",
@@ -128,6 +136,7 @@
     "zh": {
       "title": "多个 CLI，一个网关",
       "description": "多个 Agent CLI 可以共用一个 Magpie 网关和它的模型目录。每个 CLI 单独显示是否连上，已连接的直接选模型。选“保留 native”就沿用原来的模型来源。",
+      "duration": 29,
       "landscape": {
         "av1": "https://video.hagicode.com/films/agent-model-provider/agent-model-provider.zh.f929cc75.av1.mp4",
         "h264": "https://video.hagicode.com/films/agent-model-provider/agent-model-provider.zh.a124443e.h264.mp4",
@@ -142,6 +151,7 @@
     "en": {
       "title": "Many CLIs, one gateway",
       "description": "Several agent CLIs can share one Magpie gateway and its model catalog. Each CLI shows its own connection state, and connected ones pick a model directly. Keeping \"native\" leaves a CLI on its original model source.",
+      "duration": 28,
       "landscape": {
         "av1": "https://video.hagicode.com/films/agent-model-provider/agent-model-provider.en.973a279f.av1.mp4",
         "h264": "https://video.hagicode.com/films/agent-model-provider/agent-model-provider.en.25e48b1b.h264.mp4",
@@ -159,6 +169,7 @@
     "zh": {
       "title": "夜里也能干活",
       "description": "节律让任务按时间或事件自己开跑。给触发器设唤醒方式和门控，例如额度够不够、距上次多久、要不要人工确认。每次触发都有记录，未来 14 天什么时候跑也能看到。",
+      "duration": 35,
       "landscape": {
         "av1": "https://video.hagicode.com/films/automation-cadence/automation-cadence.zh.182ba5a9.av1.mp4",
         "h264": "https://video.hagicode.com/films/automation-cadence/automation-cadence.zh.038b5362.h264.mp4",
@@ -173,6 +184,7 @@
     "en": {
       "title": "Work that runs overnight",
       "description": "Cadence starts tasks on time or on events. Give a trigger a wake-up rule and gates, such as remaining quota, time since the last run, or a manual confirmation. Every firing is recorded, and a 14-day view shows what runs next.",
+      "duration": 34,
       "landscape": {
         "av1": "https://video.hagicode.com/films/automation-cadence/automation-cadence.en.2f11abde.av1.mp4",
         "h264": "https://video.hagicode.com/films/automation-cadence/automation-cadence.en.79652651.h264.mp4",
@@ -190,6 +202,7 @@
     "zh": {
       "title": "开工前先预检",
       "description": "任务开始前先跑一段预检脚本，退出码为 0 才发送首条消息。脚本放在项目里，支持 Node.js、Python 和 Bash，超时可设 1 到 300 秒。",
+      "duration": 30,
       "landscape": {
         "av1": "https://video.hagicode.com/films/automation-cadence-preflight/automation-cadence-preflight.zh.8ded2ba8.av1.mp4",
         "h264": "https://video.hagicode.com/films/automation-cadence-preflight/automation-cadence-preflight.zh.c99f69ec.h264.mp4",
@@ -204,6 +217,7 @@
     "en": {
       "title": "Preflight before it starts",
       "description": "A preflight script runs before the task starts, and the first message is sent only when it exits with 0. Keep the script in your project, write it in Node.js, Python or Bash, and set a timeout from 1 to 300 seconds.",
+      "duration": 29,
       "landscape": {
         "av1": "https://video.hagicode.com/films/automation-cadence-preflight/automation-cadence-preflight.en.f03d495c.av1.mp4",
         "h264": "https://video.hagicode.com/films/automation-cadence-preflight/automation-cadence-preflight.en.2af2617e.h264.mp4",
@@ -221,6 +235,7 @@
     "zh": {
       "title": "长目标，一轮轮做",
       "description": "目标太长，就交给 Loop 分轮做。写清目标、范围和上限，进度记在账本里。需要你拿主意时它会列出来，答复带给下一轮。连续失败、连续没有进展或目标达成时，它自己停下。",
+      "duration": 32,
       "landscape": {
         "av1": "https://video.hagicode.com/films/automation-loop/automation-loop.zh.e808e74f.av1.mp4",
         "h264": "https://video.hagicode.com/films/automation-loop/automation-loop.zh.795fb83f.h264.mp4",
@@ -235,6 +250,7 @@
     "en": {
       "title": "Long goals, round by round",
       "description": "Hand a long goal to a Loop and it works in rounds. State the goal, scope and limits, and progress is kept in a ledger. Decisions that need you are listed there, and your answer goes to the next round. It pauses itself after repeated failures, after rounds with no progress, or when the goal is met.",
+      "duration": 31,
       "landscape": {
         "av1": "https://video.hagicode.com/films/automation-loop/automation-loop.en.e1cd3df4.av1.mp4",
         "h264": "https://video.hagicode.com/films/automation-loop/automation-loop.en.1fd2d955.h264.mp4",
@@ -252,6 +268,7 @@
     "zh": {
       "title": "失败后，按设定自动补发",
       "description": "可重试的失败按设定的次数和间隔自动补发，默认最多 5 次。每个 CLI 可以单独设节奏，例如让 Codex 只重试 2 次。",
+      "duration": 24,
       "landscape": {
         "av1": "https://video.hagicode.com/films/automation-on-state-error-retry/automation-on-state-error-retry.zh.b4a10ebd.av1.mp4",
         "h264": "https://video.hagicode.com/films/automation-on-state-error-retry/automation-on-state-error-retry.zh.580f6e7a.h264.mp4",
@@ -266,6 +283,7 @@
     "en": {
       "title": "Retry a failure on schedule",
       "description": "Retryable failures are retried automatically on the count and delays you set, five times by default. Each CLI can have its own schedule, for example two retries for Codex.",
+      "duration": 23,
       "landscape": {
         "av1": "https://video.hagicode.com/films/automation-on-state-error-retry/automation-on-state-error-retry.en.1ef4ea8a.av1.mp4",
         "h264": "https://video.hagicode.com/films/automation-on-state-error-retry/automation-on-state-error-retry.en.88548f86.h264.mp4",
@@ -283,6 +301,7 @@
     "zh": {
       "title": "顶栏看见未完成的 Saga",
       "description": "顶栏显示未完成 Saga 的数量，点开按项目分组，能按状态筛选。进度、状态和待办一眼看全，点一行直接进项目，过期的快照会标出来。",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/automation-saga-status/automation-saga-status.zh.e771418e.av1.mp4",
         "h264": "https://video.hagicode.com/films/automation-saga-status/automation-saga-status.zh.3dfb09b8.h264.mp4",
@@ -297,6 +316,7 @@
     "en": {
       "title": "Unfinished Sagas at a glance",
       "description": "The header counts unfinished Sagas. Open it to see them grouped by project and filtered by state, with progress and open items. Click a row to go to the project; stale snapshots are marked.",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/automation-saga-status/automation-saga-status.en.ddf23c29.av1.mp4",
         "h264": "https://video.hagicode.com/films/automation-saga-status/automation-saga-status.en.eda14dc9.h264.mp4",
@@ -314,6 +334,7 @@
     "zh": {
       "title": "系统重置要二次确认",
       "description": "重置系统数据无法撤销，所以要确认两次。界面上要输入 RESET，命令行要带 --confirm RESET。",
+      "duration": 29,
       "landscape": {
         "av1": "https://video.hagicode.com/films/cli-hagi-confirm-gates/cli-hagi-confirm-gates.zh.fd425fbb.av1.mp4",
         "h264": "https://video.hagicode.com/films/cli-hagi-confirm-gates/cli-hagi-confirm-gates.zh.0e88bd04.h264.mp4",
@@ -328,6 +349,7 @@
     "en": {
       "title": "A system reset asks twice",
       "description": "A system reset cannot be undone, so it asks twice. In the app you type RESET, and on the command line you pass --confirm RESET.",
+      "duration": 28,
       "landscape": {
         "av1": "https://video.hagicode.com/films/cli-hagi-confirm-gates/cli-hagi-confirm-gates.en.50a87d7e.av1.mp4",
         "h264": "https://video.hagicode.com/films/cli-hagi-confirm-gates/cli-hagi-confirm-gates.en.f957370e.h264.mp4",
@@ -345,6 +367,7 @@
     "zh": {
       "title": "后端地址在哪设",
       "description": "hagi 命令行从哪里读后端地址：命令参数、环境变量或配置文件，设任意一处就行。三处都设了，优先级是参数、环境变量、配置文件。",
+      "duration": 29,
       "landscape": {
         "av1": "https://video.hagicode.com/films/cli-hagi-connect/cli-hagi-connect.zh.96637fe2.av1.mp4",
         "h264": "https://video.hagicode.com/films/cli-hagi-connect/cli-hagi-connect.zh.690daabb.h264.mp4",
@@ -359,6 +382,7 @@
     "en": {
       "title": "Where hagi finds it",
       "description": "Point the hagi command line at your backend with a flag, an environment variable or the config file. Any one is enough. When several are set, the flag wins over the environment variable, which wins over the file.",
+      "duration": 28,
       "landscape": {
         "av1": "https://video.hagicode.com/films/cli-hagi-connect/cli-hagi-connect.en.93a843e4.av1.mp4",
         "h264": "https://video.hagicode.com/films/cli-hagi-connect/cli-hagi-connect.en.011d977e.h264.mp4",
@@ -376,6 +400,7 @@
     "zh": {
       "title": "失败原因看退出码",
       "description": "脚本调用 hagi 失败时，看退出码就知道原因，不用解析报错文字。例如 2 是用法或配置错误，60 是连不上后端。",
+      "duration": 29,
       "landscape": {
         "av1": "https://video.hagicode.com/films/cli-hagi-exit-codes/cli-hagi-exit-codes.zh.d2cadb55.av1.mp4",
         "h264": "https://video.hagicode.com/films/cli-hagi-exit-codes/cli-hagi-exit-codes.zh.56257f93.h264.mp4",
@@ -390,6 +415,7 @@
     "en": {
       "title": "Read the exit code",
       "description": "When a hagi command fails, a script can read the exit code instead of parsing the message. For example, 2 means a usage or configuration error and 60 means the backend is unreachable.",
+      "duration": 28,
       "landscape": {
         "av1": "https://video.hagicode.com/films/cli-hagi-exit-codes/cli-hagi-exit-codes.en.e5a04284.av1.mp4",
         "h264": "https://video.hagicode.com/films/cli-hagi-exit-codes/cli-hagi-exit-codes.en.e0604ed5.h264.mp4",
@@ -407,6 +433,7 @@
     "zh": {
       "title": "全局成就里的赞助成就",
       "description": "在状态栏打开成就面板，全局成就的首次体验分组里有一张微软商店赞助成就卡片。",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/commerce-sponsor/commerce-sponsor.zh.8f5e3b5c.av1.mp4",
         "h264": "https://video.hagicode.com/films/commerce-sponsor/commerce-sponsor.zh.f07ce9b4.h264.mp4",
@@ -421,6 +448,7 @@
     "en": {
       "title": "A sponsor card on the board",
       "description": "Open the achievements panel from the status bar. In the global tab, the first-experience group has a Microsoft Store Sponsor card.",
+      "duration": 25,
       "landscape": {
         "av1": "https://video.hagicode.com/films/commerce-sponsor/commerce-sponsor.en.1f94db3b.av1.mp4",
         "h264": "https://video.hagicode.com/films/commerce-sponsor/commerce-sponsor.en.29eb7a4e.h264.mp4",
@@ -438,6 +466,7 @@
     "zh": {
       "title": "品牌设置需要 DLC",
       "description": "自定义品牌需要 TurboEngine DLC。解锁前，Logo 上传和品牌文字框能看到但改不了，解锁并重启后才能修改。基础功能照常使用。",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/commerce-turbo-locks/commerce-turbo-locks.zh.67b1801f.av1.mp4",
         "h264": "https://video.hagicode.com/films/commerce-turbo-locks/commerce-turbo-locks.zh.9df0f652.h264.mp4",
@@ -452,6 +481,7 @@
     "en": {
       "title": "Needs TurboEngine DLC",
       "description": "Custom branding needs the TurboEngine DLC. Until you unlock it, logo upload and the brand text fields are visible but locked. Unlock and restart to edit them. Basic features work as usual.",
+      "duration": 25,
       "landscape": {
         "av1": "https://video.hagicode.com/films/commerce-turbo-locks/commerce-turbo-locks.en.e2c877f9.av1.mp4",
         "h264": "https://video.hagicode.com/films/commerce-turbo-locks/commerce-turbo-locks.en.b77a9999.h264.mp4",
@@ -469,6 +499,7 @@
     "zh": {
       "title": "数据都在本机，一处看清",
       "description": "设置的数据管理里，能看到主数据库大小和已归档会话、消息分片文件和图片各占多少空间。数据都在你自己的机器上。",
+      "duration": 25,
       "landscape": {
         "av1": "https://video.hagicode.com/films/data-manage-storage/data-manage-storage.zh.d91558c9.av1.mp4",
         "h264": "https://video.hagicode.com/films/data-manage-storage/data-manage-storage.zh.ca0961c0.h264.mp4",
@@ -483,6 +514,7 @@
     "en": {
       "title": "Your data, on this machine",
       "description": "Data Management in Settings shows the main database and archived sessions, the message shard files, and image storage, with the space each uses. The data stays on your machine.",
+      "duration": 24,
       "landscape": {
         "av1": "https://video.hagicode.com/films/data-manage-storage/data-manage-storage.en.9cddbd8e.av1.mp4",
         "h264": "https://video.hagicode.com/films/data-manage-storage/data-manage-storage.en.4eea4f1f.h264.mp4",
@@ -500,6 +532,7 @@
     "zh": {
       "title": "切换存档前，先看状态",
       "description": "每个存档有自己的数据。存档分当前、可切换和已阻塞三种状态，只有可切换的存档有切换按钮，切换后按指引刷新数据管理工作区。",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/data-migrate-save-switch/data-migrate-save-switch.zh.c97a5d24.av1.mp4",
         "h264": "https://video.hagicode.com/films/data-migrate-save-switch/data-migrate-save-switch.zh.7e885c10.h264.mp4",
@@ -514,6 +547,7 @@
     "en": {
       "title": "Check before you switch",
       "description": "Each save keeps its own data. A save is current, available or blocked, and only available saves have a switch button. After switching, follow the guide and refresh the Data Management workspace.",
+      "duration": 25,
       "landscape": {
         "av1": "https://video.hagicode.com/films/data-migrate-save-switch/data-migrate-save-switch.en.56a73f65.av1.mp4",
         "h264": "https://video.hagicode.com/films/data-migrate-save-switch/data-migrate-save-switch.en.82983328.h264.mp4",
@@ -531,6 +565,7 @@
     "zh": {
       "title": "改动交给 Agent 提交",
       "description": "改动很多时，用超级提交交给 Agent。开跑前选好提交身份和要不要推送，确认后在后台运行，由 Agent 分组改动、写提交信息并提交。没有分组的文件留在工作区。",
+      "duration": 32,
       "landscape": {
         "av1": "https://video.hagicode.com/films/git-agent-commit/git-agent-commit.zh.442c7a47.av1.mp4",
         "h264": "https://video.hagicode.com/films/git-agent-commit/git-agent-commit.zh.21a69723.h264.mp4",
@@ -545,6 +580,7 @@
     "en": {
       "title": "Let the agent commit",
       "description": "Hand a pile of changes to an agent with Super Commit. Pick the commit identity and whether to push, confirm, and it runs in the background: the agent groups the changes, writes the messages and commits. Files left out of every group stay in the working tree.",
+      "duration": 31,
       "landscape": {
         "av1": "https://video.hagicode.com/films/git-agent-commit/git-agent-commit.en.e8d10de5.av1.mp4",
         "h264": "https://video.hagicode.com/films/git-agent-commit/git-agent-commit.en.59a21365.h264.mp4",
@@ -562,6 +598,7 @@
     "zh": {
       "title": "提交习惯，设一次就好",
       "description": "在 Git 设置里把提交身份和推送方式存一次，超级提交就按你的习惯来。用熟了也可以跳过确认。",
+      "duration": 29,
       "landscape": {
         "av1": "https://video.hagicode.com/films/git-agent-commit-defaults/git-agent-commit-defaults.zh.b73de2d9.av1.mp4",
         "h264": "https://video.hagicode.com/films/git-agent-commit-defaults/git-agent-commit-defaults.zh.a3d7519e.h264.mp4",
@@ -576,6 +613,7 @@
     "en": {
       "title": "Set it once",
       "description": "Save commit identities and push behavior once in Git settings, and Super Commit follows them. You can also skip the confirmation once you trust it.",
+      "duration": 28,
       "landscape": {
         "av1": "https://video.hagicode.com/films/git-agent-commit-defaults/git-agent-commit-defaults.en.8d9fcd1c.av1.mp4",
         "h264": "https://video.hagicode.com/films/git-agent-commit-defaults/git-agent-commit-defaults.en.0f8ccd25.h264.mp4",
@@ -593,6 +631,7 @@
     "zh": {
       "title": "多个仓库，一处同步",
       "description": "项目里的多个仓库放在一个 Git 面板里，落后、领先、分叉和未提交的改动一眼看清。可以勾选多个仓库一起推送或拉取，分叉的仓库可以 Rebase 到上游。",
+      "duration": 32,
       "landscape": {
         "av1": "https://video.hagicode.com/films/git-sync-repos/git-sync-repos.zh.b82fee9d.av1.mp4",
         "h264": "https://video.hagicode.com/films/git-sync-repos/git-sync-repos.zh.106a6298.h264.mp4",
@@ -607,6 +646,7 @@
     "en": {
       "title": "Every repository, one panel",
       "description": "One Git panel shows every repository of a project, with uncommitted changes and whether each is behind, ahead or diverged. Push or pull several at once, and rebase a diverged one onto its upstream.",
+      "duration": 31,
       "landscape": {
         "av1": "https://video.hagicode.com/films/git-sync-repos/git-sync-repos.en.e0692f70.av1.mp4",
         "h264": "https://video.hagicode.com/films/git-sync-repos/git-sync-repos.en.9f9af236.h264.mp4",
@@ -624,6 +664,7 @@
     "zh": {
       "title": "先看状态栏",
       "description": "Agent 跑不起来时，先把鼠标停在状态栏的 AI 监控上，看健康状态和可执行文件路径。找不到可执行文件，就确认 CLI 已安装并在 PATH 里，再点刷新。",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/help-troubleshoot-check/help-troubleshoot-check.zh.76a9f7ba.av1.mp4",
         "h264": "https://video.hagicode.com/films/help-troubleshoot-check/help-troubleshoot-check.zh.a4a8c02b.h264.mp4",
@@ -638,6 +679,7 @@
     "en": {
       "title": "Start with the status bar",
       "description": "When an agent will not run, hover the AI monitor in the status bar first and check its health and executable path. If the executable is missing, make sure the CLI is installed and on PATH, then refresh.",
+      "duration": 25,
       "landscape": {
         "av1": "https://video.hagicode.com/films/help-troubleshoot-check/help-troubleshoot-check.en.a1334864.av1.mp4",
         "h264": "https://video.hagicode.com/films/help-troubleshoot-check/help-troubleshoot-check.en.fbb40240.h264.mp4",
@@ -655,6 +697,7 @@
     "zh": {
       "title": "只读不是安全边界",
       "description": "只读开关只挡住改文件，读取和联网不受影响。密钥在存档配置里以明文保存，HagiCode 也没有登录功能，监听 0.0.0.0 之前请先配好防火墙。完整清单在安全说明页。",
+      "duration": 28,
       "landscape": {
         "av1": "https://video.hagicode.com/films/help-trust/help-trust.zh.349386cc.av1.mp4",
         "h264": "https://video.hagicode.com/films/help-trust/help-trust.zh.461bf826.h264.mp4",
@@ -669,6 +712,7 @@
     "en": {
       "title": "Read-only is not a sandbox",
       "description": "The read-only switch stops file edits only; reading and network access are unaffected. Keys are stored in plain text in the save configuration, and there is no login, so set up a firewall before listening on 0.0.0.0. The security page has the full list.",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/help-trust/help-trust.en.0e1c4f7d.av1.mp4",
         "h264": "https://video.hagicode.com/films/help-trust/help-trust.en.620a6c48.h264.mp4",
@@ -686,6 +730,7 @@
     "zh": {
       "title": "社区任务，看清要求再装",
       "description": "在社区市场按名称、标签或分类搜任务。安装前能看到它需要哪些 Agent、命令行工具和技能，装没装、能不能升级也标在卡片上。",
+      "duration": 30,
       "landscape": {
         "av1": "https://video.hagicode.com/films/knowledge-hagitask-community/knowledge-hagitask-community.zh.de85c399.av1.mp4",
         "h264": "https://video.hagicode.com/films/knowledge-hagitask-community/knowledge-hagitask-community.zh.d36065bd.h264.mp4",
@@ -700,6 +745,7 @@
     "en": {
       "title": "Know its needs, then install",
       "description": "Search the community gallery by name, tag or category. Before installing, you can see which agents, command line tools and skills a task needs, and each card shows whether it is installed or has an upgrade.",
+      "duration": 29,
       "landscape": {
         "av1": "https://video.hagicode.com/films/knowledge-hagitask-community/knowledge-hagitask-community.en.b1f9aaad.av1.mp4",
         "h264": "https://video.hagicode.com/films/knowledge-hagitask-community/knowledge-hagitask-community.en.5a949f19.h264.mp4",
@@ -717,6 +763,7 @@
     "zh": {
       "title": "收藏预设任务的表单",
       "description": "填好预设任务的表单后另存为收藏，下次从收藏列表加载。收藏保存表单里的值，加载时不会改变当前所选项目，不用了可以删除。",
+      "duration": 24,
       "landscape": {
         "av1": "https://video.hagicode.com/films/knowledge-hagitask-favorites/knowledge-hagitask-favorites.zh.78b21f4a.av1.mp4",
         "h264": "https://video.hagicode.com/films/knowledge-hagitask-favorites/knowledge-hagitask-favorites.zh.c21697d2.h264.mp4",
@@ -731,6 +778,7 @@
     "en": {
       "title": "Save a form as a favorite",
       "description": "Fill in a preset task form, save it as a favorite and load it next time. A favorite keeps the form values, loading it leaves your selected project alone, and you can delete it.",
+      "duration": 23,
       "landscape": {
         "av1": "https://video.hagicode.com/films/knowledge-hagitask-favorites/knowledge-hagitask-favorites.en.e50f926b.av1.mp4",
         "h264": "https://video.hagicode.com/films/knowledge-hagitask-favorites/knowledge-hagitask-favorites.en.5ffa7f60.h264.mp4",
@@ -748,6 +796,7 @@
     "zh": {
       "title": "给任务换个图标",
       "description": "在任务详情里点“更改图标”，可以搜索 Lucide 图标的英文名。大图和会话标题栏的小图一起更新。图标只存在当前浏览器，任务包不变。",
+      "duration": 28,
       "landscape": {
         "av1": "https://video.hagicode.com/films/knowledge-hagitask-icon/knowledge-hagitask-icon.zh.02ee0a1b.av1.mp4",
         "h264": "https://video.hagicode.com/films/knowledge-hagitask-icon/knowledge-hagitask-icon.zh.3c6bb6c9.h264.mp4",
@@ -762,6 +811,7 @@
     "en": {
       "title": "Give a task a new icon",
       "description": "Choose \"Change icon\" in a task's details and search Lucide icons by name. The large icon and the one in the session header update together. The choice stays in this browser, and the task package is unchanged.",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/knowledge-hagitask-icon/knowledge-hagitask-icon.en.17f2e6bb.av1.mp4",
         "h264": "https://video.hagicode.com/films/knowledge-hagitask-icon/knowledge-hagitask-icon.en.8718e8fb.h264.mp4",
@@ -779,6 +829,7 @@
     "zh": {
       "title": "任务从哪来，一眼看清",
       "description": "在 HagiTask 工作台查看装了哪些任务、来自哪里。来源可以是内置任务或服务器上的文件夹，来源失效时能看到原因，停用的任务不出现在新建会话里。",
+      "duration": 31,
       "landscape": {
         "av1": "https://video.hagicode.com/films/knowledge-hagitask-workspace/knowledge-hagitask-workspace.zh.eb77fb71.av1.mp4",
         "h264": "https://video.hagicode.com/films/knowledge-hagitask-workspace/knowledge-hagitask-workspace.zh.3f7907d6.h264.mp4",
@@ -793,6 +844,7 @@
     "en": {
       "title": "Where each task comes from",
       "description": "The HagiTask workspace lists installed tasks and where each comes from: built in or a folder on the server. A broken source shows why it fails, and disabled tasks stay out of new sessions.",
+      "duration": 30,
       "landscape": {
         "av1": "https://video.hagicode.com/films/knowledge-hagitask-workspace/knowledge-hagitask-workspace.en.f51b9ce4.av1.mp4",
         "h264": "https://video.hagicode.com/films/knowledge-hagitask-workspace/knowledge-hagitask-workspace.en.643138ce.h264.mp4",
@@ -810,6 +862,7 @@
     "zh": {
       "title": "核心套件，人人都有",
       "description": "把基础技能放进核心套件，每个 Agent 都会加载，这一项无法关闭。其他套件按需要装备给 Agent。",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/knowledge-skill-kits/knowledge-skill-kits.zh.1ecf9af6.av1.mp4",
         "h264": "https://video.hagicode.com/films/knowledge-skill-kits/knowledge-skill-kits.zh.4c5d606e.h264.mp4",
@@ -824,6 +877,7 @@
     "en": {
       "title": "A core kit every agent loads",
       "description": "Put your base skills in the core kit and every agent loads it; this cannot be turned off. Equip other kits per agent as needed.",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/knowledge-skill-kits/knowledge-skill-kits.en.a11b6eed.av1.mp4",
         "h264": "https://video.hagicode.com/films/knowledge-skill-kits/knowledge-skill-kits.en.b2e7413c.h264.mp4",
@@ -841,6 +895,7 @@
     "zh": {
       "title": "Agent 装了哪些技能？",
       "description": "查看每个 Agent 装备了哪些技能套件，按来源浏览全部技能，内置技能可以单独开关。也能登记自己的技能文件夹，排除不想收录的目录，加载失败的会写明原因。",
+      "duration": 30,
       "landscape": {
         "av1": "https://video.hagicode.com/films/knowledge-skills/knowledge-skills.zh.c3ae9d42.av1.mp4",
         "h264": "https://video.hagicode.com/films/knowledge-skills/knowledge-skills.zh.849d70d7.h264.mp4",
@@ -855,6 +910,7 @@
     "en": {
       "title": "Which skills do agents get?",
       "description": "See which skill kits each agent has, browse every skill by source, and switch built-in skills on or off. Register your own skill folders, exclude the ones you do not want, and read why a skill failed to load.",
+      "duration": 29,
       "landscape": {
         "av1": "https://video.hagicode.com/films/knowledge-skills/knowledge-skills.en.30567e03.av1.mp4",
         "h264": "https://video.hagicode.com/films/knowledge-skills/knowledge-skills.en.f5bd2998.h264.mp4",
@@ -872,6 +928,7 @@
     "zh": {
       "title": "定时提醒，站起来活动",
       "description": "按设定的间隔提醒你喝水、伸展或站起来活动。开关、间隔和十个提醒主题都在同一页。",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/monitor-progress-break/monitor-progress-break.zh.819b0442.av1.mp4",
         "h264": "https://video.hagicode.com/films/monitor-progress-break/monitor-progress-break.zh.26fcac03.h264.mp4",
@@ -886,6 +943,7 @@
     "en": {
       "title": "Break reminders on a timer",
       "description": "Get reminded to drink water, stretch or stand up at the interval you set. The switch, the interval and ten themes are on one page.",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/monitor-progress-break/monitor-progress-break.en.7d63e1f3.av1.mp4",
         "h264": "https://video.hagicode.com/films/monitor-progress-break/monitor-progress-break.en.c54313fb.h264.mp4",
@@ -903,6 +961,7 @@
     "zh": {
       "title": "状态栏一眼看全",
       "description": "底部状态栏显示 Agent CLI 能不能用、有几个会话在运行。点“运行中”进入 Agent 调度，查看会话上限、剩余槽位，以及谁占着资源、谁在排队。",
+      "duration": 29,
       "landscape": {
         "av1": "https://video.hagicode.com/films/monitor-status-bar/monitor-status-bar.zh.8712d2fb.av1.mp4",
         "h264": "https://video.hagicode.com/films/monitor-status-bar/monitor-status-bar.zh.30e71a8b.h264.mp4",
@@ -917,6 +976,7 @@
     "en": {
       "title": "Status bar at a glance",
       "description": "The status bar shows which agent CLIs are ready and how many sessions are running. Click \"Running\" to open agent scheduling, with the session limit, free slots, and who holds or waits for a resource.",
+      "duration": 28,
       "landscape": {
         "av1": "https://video.hagicode.com/films/monitor-status-bar/monitor-status-bar.en.568a4c42.av1.mp4",
         "h264": "https://video.hagicode.com/films/monitor-status-bar/monitor-status-bar.en.b9f9a4fe.h264.mp4",
@@ -934,6 +994,7 @@
     "zh": {
       "title": "提醒怎么发，按你的来",
       "description": "会话状态变化时怎么提醒你，由你定。通知有四个通道，每种会话状态单独勾选，默认只开 Toast。还可以设面向整个工作区的提醒，例如全部会话停下后通知。",
+      "duration": 28,
       "landscape": {
         "av1": "https://video.hagicode.com/films/monitor-status-notify/monitor-status-notify.zh.4b0aa758.av1.mp4",
         "h264": "https://video.hagicode.com/films/monitor-status-notify/monitor-status-notify.zh.a4cd82da.h264.mp4",
@@ -948,6 +1009,7 @@
     "en": {
       "title": "Choose what alerts you",
       "description": "Decide how you hear about session changes. There are four channels, each session status is ticked separately, and only toasts are on by default. Workspace-wide rules can also notify you, for example when all sessions have stopped.",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/monitor-status-notify/monitor-status-notify.en.c0d56cd8.av1.mp4",
         "h264": "https://video.hagicode.com/films/monitor-status-notify/monitor-status-notify.en.e5f18896.h264.mp4",
@@ -965,6 +1027,7 @@
     "zh": {
       "title": "通知文字，自己写",
       "description": "每种会话状态的通知标题和正文都可以自己写，支持 {sessionTitle} 这样的变量。改乱了可以只重置当前状态，也可以确认后重置整页。",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/monitor-status-template/monitor-status-template.zh.2da98c07.av1.mp4",
         "h264": "https://video.hagicode.com/films/monitor-status-template/monitor-status-template.zh.a61fe86d.h264.mp4",
@@ -979,6 +1042,7 @@
     "en": {
       "title": "Write your own alert text",
       "description": "Write your own notification title and body for each session status, with variables such as {sessionTitle}. Reset one status, or reset the whole page after confirming.",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/monitor-status-template/monitor-status-template.en.547621f3.av1.mp4",
         "h264": "https://video.hagicode.com/films/monitor-status-template/monitor-status-template.en.55506244.h264.mp4",
@@ -996,6 +1060,7 @@
     "zh": {
       "title": "额度快重置，多用一截",
       "description": "点一下就能看每个额度窗口已用多少、剩多少、几时重置。快重置时打开超级燃烧模式，让子会话并行多做一些，随时可以停。目前支持 Claude Code 和 Codex。",
+      "duration": 28,
       "landscape": {
         "av1": "https://video.hagicode.com/films/monitor-usage/monitor-usage.zh.773b1b63.av1.mp4",
         "h264": "https://video.hagicode.com/films/monitor-usage/monitor-usage.zh.32b99102.h264.mp4",
@@ -1010,6 +1075,7 @@
     "en": {
       "title": "Use it before it resets",
       "description": "See how much of each quota window is used, what is left and when it resets. Near the reset, turn on Super Burn Mode to run more child sessions in parallel, and stop it any time. Supports Claude Code and Codex.",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/monitor-usage/monitor-usage.en.477f9a31.av1.mp4",
         "h264": "https://video.hagicode.com/films/monitor-usage/monitor-usage.en.c8266e0e.h264.mp4",
@@ -1027,6 +1093,7 @@
     "zh": {
       "title": "超级燃烧，谁能开",
       "description": "超级燃烧让你在额度窗口结束前加快用掉剩余额度。它按 CLI 单独开关，目前支持 Claude 和 Codex，首次开启要确认，可以设为窗口重置时自动关闭。",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/monitor-usage-burn/monitor-usage-burn.zh.eb3ce052.av1.mp4",
         "h264": "https://video.hagicode.com/films/monitor-usage-burn/monitor-usage-burn.zh.fcaf91e6.h264.mp4",
@@ -1041,6 +1108,7 @@
     "en": {
       "title": "Who can Super Burn?",
       "description": "Super Burn Mode puts remaining quota to work before the window resets. It is switched per CLI, currently for Claude and Codex, asks for confirmation the first time, and can turn itself off at the reset.",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/monitor-usage-burn/monitor-usage-burn.en.74bab167.av1.mp4",
         "h264": "https://video.hagicode.com/films/monitor-usage-burn/monitor-usage-burn.en.862c8b72.h264.mp4",
@@ -1058,6 +1126,7 @@
     "zh": {
       "title": "Token 花在哪个小时",
       "description": "点一下状态栏就能打开用量报表，按天和小时看 Token 用在哪里，可选 7、14、30、90 天，还能把当前速度和自己的历史比较。费用是用量来源给出的估算。",
+      "duration": 30,
       "landscape": {
         "av1": "https://video.hagicode.com/films/monitor-usage-report/monitor-usage-report.zh.384ca5a5.av1.mp4",
         "h264": "https://video.hagicode.com/films/monitor-usage-report/monitor-usage-report.zh.452c87f2.h264.mp4",
@@ -1072,6 +1141,7 @@
     "en": {
       "title": "Which hour used tokens?",
       "description": "Click the status bar to open the usage report and see which days and hours used your tokens, over 7, 14, 30 or 90 days, and compare your current pace with your own history. Costs are estimates from the usage source.",
+      "duration": 29,
       "landscape": {
         "av1": "https://video.hagicode.com/films/monitor-usage-report/monitor-usage-report.en.60730498.av1.mp4",
         "h264": "https://video.hagicode.com/films/monitor-usage-report/monitor-usage-report.en.7f9f3ea5.h264.mp4",
@@ -1089,6 +1159,7 @@
     "zh": {
       "title": "数据从哪读，你定",
       "description": "用量和限额的读取来源可以分开设置。可选 Tokscale、Magpie、TokenHub 或本地数据文件，限额默认直接读本机已安装的 Agent CLI。",
+      "duration": 31,
       "landscape": {
         "av1": "https://video.hagicode.com/films/monitor-usage-sources/monitor-usage-sources.zh.01d95012.av1.mp4",
         "h264": "https://video.hagicode.com/films/monitor-usage-sources/monitor-usage-sources.zh.5fb4baa5.h264.mp4",
@@ -1103,6 +1174,7 @@
     "en": {
       "title": "Choose your sources",
       "description": "Choose where usage and quota limits come from, separately. Options include Tokscale, Magpie, TokenHub and local data files, and limits are read from your installed agent CLIs by default.",
+      "duration": 30,
       "landscape": {
         "av1": "https://video.hagicode.com/films/monitor-usage-sources/monitor-usage-sources.en.bd672d5c.av1.mp4",
         "h264": "https://video.hagicode.com/films/monitor-usage-sources/monitor-usage-sources.en.176dfe22.h264.mp4",
@@ -1120,6 +1192,7 @@
     "zh": {
       "title": "顶栏入口一览",
       "description": "认一遍顶栏从左到右的主要入口，包括 Agents 工作台、HagiTask、技能和 Vault。点开的面板叠在工作台上。",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/overview-concepts-header/overview-concepts-header.zh.562ba1fb.av1.mp4",
         "h264": "https://video.hagicode.com/films/overview-concepts-header/overview-concepts-header.zh.a671dc71.h264.mp4",
@@ -1134,6 +1207,7 @@
     "en": {
       "title": "The header at a glance",
       "description": "A tour of the main entries in the header, including the Agents workbench, HagiTask, Skills and Vault. Each panel opens over the workbench.",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/overview-concepts-header/overview-concepts-header.en.14022b21.av1.mp4",
         "h264": "https://video.hagicode.com/films/overview-concepts-header/overview-concepts-header.en.cec9c255.h264.mp4",
@@ -1151,6 +1225,7 @@
     "zh": {
       "title": "同时指挥多个 Agent",
       "description": "HagiCode 是让多个 AI Agent 同时为你干活的工作台。视频里用一面墙盯住多个会话，就地回答 Agent 的提问，大改动先走提案，多个项目看矩阵找出谁在等你。沿用你自己的 Agent CLI，基础功能免费，支持 Windows 和 Linux，也可以先在网页演示里试。",
+      "duration": 36,
       "landscape": {
         "av1": "https://video.hagicode.com/films/overview-intro/overview-intro.zh.30e18708.av1.mp4",
         "h264": "https://video.hagicode.com/films/overview-intro/overview-intro.zh.09b9a661.h264.mp4",
@@ -1165,6 +1240,7 @@
     "en": {
       "title": "Run many Agents at once",
       "description": "HagiCode is a workbench where several AI agents work for you at once. Watch sessions on one wall, answer their questions in place, send big changes through a proposal first, and find the project that is waiting for you. It works with your own agent CLI, the basic features are free, it runs on Windows and Linux, and you can try the web demo first.",
+      "duration": 35,
       "landscape": {
         "av1": "https://video.hagicode.com/films/overview-intro/overview-intro.en.7c2fb1d3.av1.mp4",
         "h264": "https://video.hagicode.com/films/overview-intro/overview-intro.en.1cf61ae7.h264.mp4",
@@ -1182,6 +1258,7 @@
     "zh": {
       "title": "首次启动，跟着向导走",
       "description": "第一次打开 HagiCode，向导带你依次完成语言与主题、Hagicoder、项目和可选的社区步骤，结束后直接开始第一个任务。",
+      "duration": 30,
       "landscape": {
         "av1": "https://video.hagicode.com/films/platform-first-run/platform-first-run.zh.d1b9028d.av1.mp4",
         "h264": "https://video.hagicode.com/films/platform-first-run/platform-first-run.zh.b673e73a.h264.mp4",
@@ -1196,6 +1273,7 @@
     "en": {
       "title": "First run, step by step",
       "description": "The first time you open HagiCode, a setup wizard covers language and theme, your Hagicoder, a project and an optional community step, then takes you to your first task.",
+      "duration": 29,
       "landscape": {
         "av1": "https://video.hagicode.com/films/platform-first-run/platform-first-run.en.a251c039.av1.mp4",
         "h264": "https://video.hagicode.com/films/platform-first-run/platform-first-run.en.50d7c7be.h264.mp4",
@@ -1213,6 +1291,7 @@
     "zh": {
       "title": "四步认完首页",
       "description": "第一次进入 Desktop 仪表盘时，导览分四步介绍可用更新、服务状态、日志目录和当前版本。想再看一遍，可以在设置里重置首页导览。",
+      "duration": 24,
       "landscape": {
         "av1": "https://video.hagicode.com/films/platform-first-run-tour/platform-first-run-tour.zh.e34684ea.av1.mp4",
         "h264": "https://video.hagicode.com/films/platform-first-run-tour/platform-first-run-tour.zh.215b5c83.h264.mp4",
@@ -1227,6 +1306,7 @@
     "en": {
       "title": "Meet the dashboard",
       "description": "The first time you reach the Desktop dashboard, a four-step tour covers available updates, service status, log folders and the current version. You can replay it from Settings.",
+      "duration": 23,
       "landscape": {
         "av1": "https://video.hagicode.com/films/platform-first-run-tour/platform-first-run-tour.en.b3476439.av1.mp4",
         "h264": "https://video.hagicode.com/films/platform-first-run-tour/platform-first-run-tour.en.82f9c862.h264.mp4",
@@ -1244,6 +1324,7 @@
     "zh": {
       "title": "关于页可看版本与构建时间",
       "description": "在设置的“关于”页查看当前版本和构建时间。版本附带更新说明时，这里也能看到本版本的更新内容。",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/platform-update-about/platform-update-about.zh.87f48b5c.av1.mp4",
         "h264": "https://video.hagicode.com/films/platform-update-about/platform-update-about.zh.6f862915.h264.mp4",
@@ -1258,6 +1339,7 @@
     "en": {
       "title": "Version and build info",
       "description": "Open About in Settings to see the current version and build time. When the release ships with notes, you can read what is new there.",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/platform-update-about/platform-update-about.en.8c1b9594.av1.mp4",
         "h264": "https://video.hagicode.com/films/platform-update-about/platform-update-about.en.8a14c9ed.h264.mp4",
@@ -1275,6 +1357,7 @@
     "zh": {
       "title": "项目用词，统一写一处",
       "description": "把团队用语和停用词写进仓库，大家共用一份。编辑先留在草稿里，点保存才写盘，以后改用词只改这一处。",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/project-conventions/project-conventions.zh.34ff5c7a.av1.mp4",
         "h264": "https://video.hagicode.com/films/project-conventions/project-conventions.zh.4905210f.h264.mp4",
@@ -1289,6 +1372,7 @@
     "en": {
       "title": "One shared glossary",
       "description": "Keep preferred and banned terms in the repository as one shared glossary. Edits stay in a draft until you save, and a term is changed in one place.",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/project-conventions/project-conventions.en.854534b2.av1.mp4",
         "h264": "https://video.hagicode.com/films/project-conventions/project-conventions.en.86c677b5.h264.mp4",
@@ -1306,6 +1390,7 @@
     "zh": {
       "title": "多个仓库，一个项目",
       "description": "把多个仓库登记进一个项目，每个仓库的状态一列看完，还能各配图标。可以设置归档时自动提交，并用本机覆盖文件换成镜像地址，清单本身不用改。",
+      "duration": 30,
       "landscape": {
         "av1": "https://video.hagicode.com/films/project-multi-repo/project-multi-repo.zh.9af31c6c.av1.mp4",
         "h264": "https://video.hagicode.com/films/project-multi-repo/project-multi-repo.zh.23ec2a6d.h264.mp4",
@@ -1320,6 +1405,7 @@
     "en": {
       "title": "Many repos, one project",
       "description": "Register several repositories in one project, see the state of each in one column and give each an icon. You can turn on commit on archive, and use a local override file to point at a mirror without editing the manifest.",
+      "duration": 29,
       "landscape": {
         "av1": "https://video.hagicode.com/films/project-multi-repo/project-multi-repo.en.6584a05f.av1.mp4",
         "h264": "https://video.hagicode.com/films/project-multi-repo/project-multi-repo.en.ee4b579d.h264.mp4",
@@ -1337,6 +1423,7 @@
     "zh": {
       "title": "常用命令，做成项目按钮",
       "description": "在设置里把常用命令存成快速操作，填名称、图标和命令，支持 {workingDir}。之后在项目面板点一下就运行，终端行为有三种可选。",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/project-quick-actions-setup/project-quick-actions-setup.zh.09fb329c.av1.mp4",
         "h264": "https://video.hagicode.com/films/project-quick-actions-setup/project-quick-actions-setup.zh.eb6c0c93.h264.mp4",
@@ -1351,6 +1438,7 @@
     "en": {
       "title": "Save commands as buttons",
       "description": "Save a command as a quick action in Settings with a name, an icon and the command, including {workingDir}. Then run it with one click from the project panel, with three choices for how the terminal behaves.",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/project-quick-actions-setup/project-quick-actions-setup.en.82cddaf3.av1.mp4",
         "h264": "https://video.hagicode.com/films/project-quick-actions-setup/project-quick-actions-setup.en.82f1071e.h264.mp4",
@@ -1368,6 +1456,7 @@
     "zh": {
       "title": "先看方案，再动代码",
       "description": "改代码之前先看方案。写一段需求提交主意，经过起草和规划，你审过确认后才执行，做完确认再归档。",
+      "duration": 32,
       "landscape": {
         "av1": "https://video.hagicode.com/films/proposal-change-flow/proposal-change-flow.zh.7283fdea.av1.mp4",
         "h264": "https://video.hagicode.com/films/proposal-change-flow/proposal-change-flow.zh.a453041a.h264.mp4",
@@ -1382,6 +1471,7 @@
     "en": {
       "title": "See the plan first",
       "description": "See the plan before any code changes. Submit an idea, let it be drafted and planned, review it and confirm before it runs, then confirm again to archive.",
+      "duration": 31,
       "landscape": {
         "av1": "https://video.hagicode.com/films/proposal-change-flow/proposal-change-flow.en.eb093bdb.av1.mp4",
         "h264": "https://video.hagicode.com/films/proposal-change-flow/proposal-change-flow.en.b0c55963.h264.mp4",
@@ -1399,6 +1489,7 @@
     "zh": {
       "title": "改哪里，你来划",
       "description": "建提案时为每个仓库、Vault 和项目选择可编辑还是参考。参考项只读取不修改，这条限制写在任务说明里，由 Agent 遵守。",
+      "duration": 29,
       "landscape": {
         "av1": "https://video.hagicode.com/films/proposal-change-scope/proposal-change-scope.zh.a496cd8a.av1.mp4",
         "h264": "https://video.hagicode.com/films/proposal-change-scope/proposal-change-scope.zh.f2994943.h264.mp4",
@@ -1413,6 +1504,7 @@
     "en": {
       "title": "You set the scope",
       "description": "When you create a proposal, mark each repository, vault and project as editable or reference. References are read and left unchanged; the rule is written into the task instructions for the agent to follow.",
+      "duration": 28,
       "landscape": {
         "av1": "https://video.hagicode.com/films/proposal-change-scope/proposal-change-scope.en.4f9483dc.av1.mp4",
         "h264": "https://video.hagicode.com/films/proposal-change-scope/proposal-change-scope.en.dd823d4e.h264.mp4",
@@ -1430,6 +1522,7 @@
     "zh": {
       "title": "提案设置，照习惯来",
       "description": "提案的阶段图可以选完整或精简，最近和常用仓库各显示几张卡片可以自己定，还能设置描述优化成功后是否自动开始规划。",
+      "duration": 32,
       "landscape": {
         "av1": "https://video.hagicode.com/films/proposal-change-settings/proposal-change-settings.zh.ec7dfd22.av1.mp4",
         "h264": "https://video.hagicode.com/films/proposal-change-settings/proposal-change-settings.zh.7f9c9ac1.h264.mp4",
@@ -1444,6 +1537,7 @@
     "en": {
       "title": "Proposals, your way",
       "description": "Choose a full or compact stage diagram, set how many recent and frequent repository cards are shown, and decide whether planning starts automatically after the description is optimized.",
+      "duration": 31,
       "landscape": {
         "av1": "https://video.hagicode.com/films/proposal-change-settings/proposal-change-settings.en.a4ee4150.av1.mp4",
         "h264": "https://video.hagicode.com/films/proposal-change-settings/proposal-change-settings.en.5b815b10.h264.mp4",
@@ -1461,6 +1555,7 @@
     "zh": {
       "title": "每个 Agent 一套默认",
       "description": "在设置里为每个 Agent CLI 定默认规划方向。勾选探索模式，生成计划前先读仓库，计划更贴近真实代码。单个 Hero 还可以另行覆盖。",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/proposal-planning-direction/proposal-planning-direction.zh.3316f0a4.av1.mp4",
         "h264": "https://video.hagicode.com/films/proposal-planning-direction/proposal-planning-direction.zh.bad4d2d7.h264.mp4",
@@ -1475,6 +1570,7 @@
     "en": {
       "title": "A default set per agent",
       "description": "Set a default planning direction for each agent CLI. With explore mode on, the agent reads the repository before writing the plan, so the plan matches the real code. Individual Heroes can override it.",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/proposal-planning-direction/proposal-planning-direction.en.2e9556eb.av1.mp4",
         "h264": "https://video.hagicode.com/films/proposal-planning-direction/proposal-planning-direction.en.64cd9871.h264.mp4",
@@ -1492,6 +1588,7 @@
     "zh": {
       "title": "提问不打断，卡片里答",
       "description": "Agent 提问时，直接在卡片里逐题选择，检查一遍再提交。",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/session-answer-question/session-answer-question.zh.ce8bcb6b.av1.mp4",
         "h264": "https://video.hagicode.com/films/session-answer-question/session-answer-question.zh.4cd8f94b.h264.mp4",
@@ -1506,6 +1603,7 @@
     "en": {
       "title": "Answer in the card",
       "description": "When the agent has questions, answer them in the card one by one, review your choices and submit.",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/session-answer-question/session-answer-question.en.2d4b0edf.av1.mp4",
         "h264": "https://video.hagicode.com/films/session-answer-question/session-answer-question.en.54ea4306.h264.mp4",
@@ -1523,6 +1621,7 @@
     "zh": {
       "title": "旧会话，接着做",
       "description": "旧会话可以接着做。选新会话、新提案或 HagiTask 预设作为去向，系统先总结原会话，再把摘要带过去。",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/session-continue/session-continue.zh.0ed782ec.av1.mp4",
         "h264": "https://video.hagicode.com/films/session-continue/session-continue.zh.60d35535.h264.mp4",
@@ -1537,6 +1636,7 @@
     "en": {
       "title": "Carry on in a new session",
       "description": "Carry an old chat on. Choose a new session, a new proposal or a HagiTask preset, and a summary of the chat is made first and brought along.",
+      "duration": 25,
       "landscape": {
         "av1": "https://video.hagicode.com/films/session-continue/session-continue.en.9708cf2a.av1.mp4",
         "h264": "https://video.hagicode.com/films/session-continue/session-continue.en.42061388.h264.mp4",
@@ -1554,6 +1654,7 @@
     "zh": {
       "title": "把事交给 Agent",
       "description": "在一个对话框里选项目、写下任务、点一个 Agent，会话就开始了。项目和第一条消息必填，会话标题可以不填。",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/session-create/session-create.zh.ec6637b0.av1.mp4",
         "h264": "https://video.hagicode.com/films/session-create/session-create.zh.51a39d4c.h264.mp4",
@@ -1568,6 +1669,7 @@
     "en": {
       "title": "Hand it to an agent",
       "description": "Pick a project, write the task and click an agent in one dialog to start the session. The project and first message are required; the title is optional.",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/session-create/session-create.en.7b4a8fcd.av1.mp4",
         "h264": "https://video.hagicode.com/films/session-create/session-create.en.dc2dd894.h264.mp4",
@@ -1585,6 +1687,7 @@
     "zh": {
       "title": "上次的范围，一键套用",
       "description": "最近用过的项目和仓库范围记在这台电脑上，点一下就能套用。前四组有快捷键，Windows 和 Linux 是 Ctrl+Shift+1 到 4，macOS 是 Option+1 到 4。",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/session-create-recent-setups/session-create-recent-setups.zh.a980bb4c.av1.mp4",
         "h264": "https://video.hagicode.com/films/session-create-recent-setups/session-create-recent-setups.zh.ab9edf1b.h264.mp4",
@@ -1599,6 +1702,7 @@
     "en": {
       "title": "Reuse your last setup",
       "description": "Recent project and repository setups are remembered on this computer and applied in one click. The first four have shortcuts: Ctrl+Shift+1 to 4 on Windows and Linux, Option+1 to 4 on macOS.",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/session-create-recent-setups/session-create-recent-setups.en.42222058.av1.mp4",
         "h264": "https://video.hagicode.com/films/session-create-recent-setups/session-create-recent-setups.en.30159f2c.h264.mp4",
@@ -1616,6 +1720,7 @@
     "zh": {
       "title": "多选会话，批量处理",
       "description": "双击一个聊天进入多选，可以批量归档、删除，或把同一条消息发给所选会话。归档和删除前都会确认，只有已完成且未在运行的聊天能归档。",
+      "duration": 28,
       "landscape": {
         "av1": "https://video.hagicode.com/films/session-manage-bulk/session-manage-bulk.zh.834d123b.av1.mp4",
         "h264": "https://video.hagicode.com/films/session-manage-bulk/session-manage-bulk.zh.7587cdc0.h264.mp4",
@@ -1630,6 +1735,7 @@
     "en": {
       "title": "Act on many sessions at once",
       "description": "Double-click a chat to select several, then archive or delete them, or send one message to all. Archive and delete ask first, and only completed chats that are not running can be archived.",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/session-manage-bulk/session-manage-bulk.en.c5702d24.av1.mp4",
         "h264": "https://video.hagicode.com/films/session-manage-bulk/session-manage-bulk.en.aacb3d44.h264.mp4",
@@ -1647,6 +1753,7 @@
     "zh": {
       "title": "长消息和旧工具调用折叠起来",
       "description": "超过十行的旧消息折叠成预览，可以展开全文；较早的工具调用收成右侧的小标记。开关在设置里。",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/session-manage-fold/session-manage-fold.zh.81ff46e0.av1.mp4",
         "h264": "https://video.hagicode.com/films/session-manage-fold/session-manage-fold.zh.9c217690.h264.mp4",
@@ -1661,6 +1768,7 @@
     "en": {
       "title": "Fold long and old messages",
       "description": "Old messages over ten lines fold into a preview you can expand, and earlier tool calls collapse into small badges. The switch is in Settings.",
+      "duration": 25,
       "landscape": {
         "av1": "https://video.hagicode.com/films/session-manage-fold/session-manage-fold.en.41f41028.av1.mp4",
         "h264": "https://video.hagicode.com/films/session-manage-fold/session-manage-fold.en.6f0c80b0.h264.mp4",
@@ -1678,6 +1786,7 @@
     "zh": {
       "title": "用键盘和右键处理会话",
       "description": "在会话列表里按 j、k 上下移动，按 c 新建会话，右键归档或删除单个会话。删除前会确认。",
+      "duration": 28,
       "landscape": {
         "av1": "https://video.hagicode.com/films/session-manage-list/session-manage-list.zh.c8206e0a.av1.mp4",
         "h264": "https://video.hagicode.com/films/session-manage-list/session-manage-list.zh.d3be1a09.h264.mp4",
@@ -1692,6 +1801,7 @@
     "en": {
       "title": "Act on sessions from the list",
       "description": "Move through the session list with j and k, press c for a new session, and right-click to archive or delete one. Delete asks first.",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/session-manage-list/session-manage-list.en.6cc99d09.av1.mp4",
         "h264": "https://video.hagicode.com/films/session-manage-list/session-manage-list.en.f5d9d186.h264.mp4",
@@ -1709,6 +1819,7 @@
     "zh": {
       "title": "下一步卡片：点选即备稿",
       "description": "回复末尾的后续建议可以点选，也可以多选。选中的内容进入消息框，按发送之后才执行。",
+      "duration": 28,
       "landscape": {
         "av1": "https://video.hagicode.com/films/session-next-steps-adopt/session-next-steps-adopt.zh.ce24556d.av1.mp4",
         "h264": "https://video.hagicode.com/films/session-next-steps-adopt/session-next-steps-adopt.zh.d372daf3.h264.mp4",
@@ -1723,6 +1834,7 @@
     "en": {
       "title": "Next steps: pick, then draft",
       "description": "Pick one or more of the next steps suggested at the end of a reply. They go into the message box and run only when you press Send.",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/session-next-steps-adopt/session-next-steps-adopt.en.b0d53d77.av1.mp4",
         "h264": "https://video.hagicode.com/films/session-next-steps-adopt/session-next-steps-adopt.en.1df5b4c5.h264.mp4",
@@ -1740,6 +1852,7 @@
     "zh": {
       "title": "几个 Agent 同时跑",
       "description": "几个会话同时跑，给它们点图钉放到一面墙上，看状态和最新动作。哪个 Agent 提问，就在卡片里回答。",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/session-parallel/session-parallel.zh.4a0b3f7d.av1.mp4",
         "h264": "https://video.hagicode.com/films/session-parallel/session-parallel.zh.5987c7da.h264.mp4",
@@ -1754,6 +1867,7 @@
     "en": {
       "title": "Several agents at once",
       "description": "Run several sessions at once, pin them to one wall and watch their status and latest action. When an agent asks something, answer right in its card.",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/session-parallel/session-parallel.en.e33a7d7e.av1.mp4",
         "h264": "https://video.hagicode.com/films/session-parallel/session-parallel.en.cd9fc8b9.h264.mp4",
@@ -1771,6 +1885,7 @@
     "zh": {
       "title": "AI 改了什么，看得清",
       "description": "提交之前，把本次会话编辑过的文件逐个过一遍。打开差异可以左右对照改前改后，用 [ 和 ] 在变更文件间切换。",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/session-review-changes/session-review-changes.zh.d7189861.av1.mp4",
         "h264": "https://video.hagicode.com/films/session-review-changes/session-review-changes.zh.2e0d8e4e.h264.mp4",
@@ -1785,6 +1900,7 @@
     "en": {
       "title": "See what the AI changed",
       "description": "Before you commit, go through the files the session edited. Open a diff to compare before and after side by side, and use [ and ] to move between files.",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/session-review-changes/session-review-changes.en.56328105.av1.mp4",
         "h264": "https://video.hagicode.com/films/session-review-changes/session-review-changes.en.92a02c7b.h264.mp4",
@@ -1802,6 +1918,7 @@
     "zh": {
       "title": "必填内容，清单替你看",
       "description": "创建提案前，清单会提示项目和需求描述是否填好。范围不在清单里，需要自己检查。",
+      "duration": 24,
       "landscape": {
         "av1": "https://video.hagicode.com/films/session-scope-checklist/session-scope-checklist.zh.9f1dfc81.av1.mp4",
         "h264": "https://video.hagicode.com/films/session-scope-checklist/session-scope-checklist.zh.2e88d894.h264.mp4",
@@ -1816,6 +1933,7 @@
     "en": {
       "title": "Two checks before you start",
       "description": "Before you create a proposal, a checklist shows whether the project and the requirement are filled in. It does not check the scope, so look at that yourself.",
+      "duration": 23,
       "landscape": {
         "av1": "https://video.hagicode.com/films/session-scope-checklist/session-scope-checklist.en.8e9fa1bb.av1.mp4",
         "h264": "https://video.hagicode.com/films/session-scope-checklist/session-scope-checklist.en.ee673830.h264.mp4",
@@ -1833,6 +1951,7 @@
     "zh": {
       "title": "只读还是编辑，先选好",
       "description": "让 Agent 改文件之前，先看输入框旁的可编辑与只读开关。只读时多数 Agent 不改文件，默认值在聊天视图设置里。",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/session-scope-mode/session-scope-mode.zh.937d8600.av1.mp4",
         "h264": "https://video.hagicode.com/films/session-scope-mode/session-scope-mode.zh.73e0af89.h264.mp4",
@@ -1847,6 +1966,7 @@
     "en": {
       "title": "Choose read-only or edit first",
       "description": "Before the agent edits, check the Editable or Read-only switch beside the input. In read-only mode most agents leave files alone, and the default is set in Chat View settings.",
+      "duration": 25,
       "landscape": {
         "av1": "https://video.hagicode.com/films/session-scope-mode/session-scope-mode.en.fb153bb9.av1.mp4",
         "h264": "https://video.hagicode.com/films/session-scope-mode/session-scope-mode.en.cc76ea91.h264.mp4",
@@ -1864,6 +1984,7 @@
     "zh": {
       "title": "跑着也能发消息",
       "description": "Agent 还在运行时也能继续发消息。插话进入当前这一轮，发送排到下一轮，定时发送到点再发。插话需要 Agent CLI 支持，例如 Claude Code、Codex。",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/session-send-message/session-send-message.zh.275b8911.av1.mp4",
         "h264": "https://video.hagicode.com/films/session-send-message/session-send-message.zh.43af13e9.h264.mp4",
@@ -1878,6 +1999,7 @@
     "en": {
       "title": "Send while it runs",
       "description": "Keep sending messages while the agent runs. Steer joins the current turn, Send queues for the next one, and Schedule sends at the time you set. Steer needs an agent CLI that supports it, such as Claude Code or Codex.",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/session-send-message/session-send-message.en.e7b94505.av1.mp4",
         "h264": "https://video.hagicode.com/films/session-send-message/session-send-message.en.97041cb6.h264.mp4",
@@ -1895,6 +2017,7 @@
     "zh": {
       "title": "换主题，点一下生效",
       "description": "打开主题选择器，按分类或明暗筛选，点一下界面马上换色。亮色或暗色主题还可以定时轮换。",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/settings-appearance/settings-appearance.zh.415ad430.av1.mp4",
         "h264": "https://video.hagicode.com/films/settings-appearance/settings-appearance.zh.d4d98f65.h264.mp4",
@@ -1909,6 +2032,7 @@
     "en": {
       "title": "Pick a theme, see it applied",
       "description": "Open the theme picker, filter by category or light and dark, and click a theme to recolor the whole interface. Light or dark themes can also rotate on a timer.",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/settings-appearance/settings-appearance.en.7a77e4de.av1.mp4",
         "h264": "https://video.hagicode.com/films/settings-appearance/settings-appearance.en.9b6b40ee.h264.mp4",
@@ -1926,6 +2050,7 @@
     "zh": {
       "title": "启动画面与图表外观",
       "description": "设置里还有两处外观：启动画面和 Mermaid 图表样式。",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/settings-appearance-more/settings-appearance-more.zh.573f4bd9.av1.mp4",
         "h264": "https://video.hagicode.com/films/settings-appearance-more/settings-appearance-more.zh.e343a1c9.h264.mp4",
@@ -1940,6 +2065,7 @@
     "en": {
       "title": "Splash and chart looks",
       "description": "Settings also covers the startup splash and the look of Mermaid charts.",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/settings-appearance-more/settings-appearance-more.en.5f8f5023.av1.mp4",
         "h264": "https://video.hagicode.com/films/settings-appearance-more/settings-appearance-more.en.f34e8782.h264.mp4",
@@ -1957,6 +2083,7 @@
     "zh": {
       "title": "设置那么多，搜一下就到",
       "description": "设置项很多时直接搜。按名称、说明或关键词匹配，点结果就打开对应的标签页。",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/settings-preferences/settings-preferences.zh.42d85c2c.av1.mp4",
         "h264": "https://video.hagicode.com/films/settings-preferences/settings-preferences.zh.23938032.h264.mp4",
@@ -1971,6 +2098,7 @@
     "en": {
       "title": "Too many settings? Search",
       "description": "With many settings, search for the one you want by name, description or keyword, and click a result to open its tab.",
+      "duration": 25,
       "landscape": {
         "av1": "https://video.hagicode.com/films/settings-preferences/settings-preferences.en.2f2e2628.av1.mp4",
         "h264": "https://video.hagicode.com/films/settings-preferences/settings-preferences.en.a8ee0600.h264.mp4",
@@ -1988,6 +2116,7 @@
     "zh": {
       "title": "三种 Vault 的区别",
       "description": "添加 Vault 时有三种类型。文件夹只登记已有目录，代码引用保存时补齐约定的目录和文件，Obsidian 类型补齐 .obsidian/ 和 app.json。",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/vault-register/vault-register.zh.3674ffd9.av1.mp4",
         "h264": "https://video.hagicode.com/films/vault-register/vault-register.zh.e321745e.h264.mp4",
@@ -2002,6 +2131,7 @@
     "en": {
       "title": "Three vault types",
       "description": "There are three vault types. Folder registers an existing directory as it is, CodeRef adds the expected folders and files on save, and Obsidian adds .obsidian/ and app.json.",
+      "duration": 25,
       "landscape": {
         "av1": "https://video.hagicode.com/films/vault-register/vault-register.en.991435ca.av1.mp4",
         "h264": "https://video.hagicode.com/films/vault-register/vault-register.en.373dc15f.h264.mp4",
@@ -2019,6 +2149,7 @@
     "zh": {
       "title": "待办一眼看清",
       "description": "把要做的事放进 Backlog，按状态分四列往前推。里程碑显示目标日期和进度，顶栏提示逾期，点“阻塞”只看卡住的。",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/views-backlog/views-backlog.zh.4dda067e.av1.mp4",
         "h264": "https://video.hagicode.com/films/views-backlog/views-backlog.zh.91627847.h264.mp4",
@@ -2033,6 +2164,7 @@
     "en": {
       "title": "See the whole backlog",
       "description": "Put work in the Backlog and move it across four status columns. Milestones show target dates and progress, the header flags overdue work, and \"Blocked\" filters to what is stuck.",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/views-backlog/views-backlog.en.05e70f6a.av1.mp4",
         "h264": "https://video.hagicode.com/films/views-backlog/views-backlog.en.39a48a03.h264.mp4",
@@ -2050,6 +2182,7 @@
     "zh": {
       "title": "验收完，关闭并归档",
       "description": "验收过的条目先选原因关闭，再从菜单归档移出看板。完成列只保留最近 7 天关闭的条目，条目和里程碑都能取消归档。",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/views-backlog-archive/views-backlog-archive.zh.2d3d5325.av1.mp4",
         "h264": "https://video.hagicode.com/films/views-backlog-archive/views-backlog-archive.zh.9c515265.h264.mp4",
@@ -2064,6 +2197,7 @@
     "en": {
       "title": "Accept, close, then archive",
       "description": "Close an accepted item with a reason, then archive it off the board. The Done column keeps items closed in the last 7 days, and items and milestones can be unarchived.",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/views-backlog-archive/views-backlog-archive.en.6a8a01f3.av1.mp4",
         "h264": "https://video.hagicode.com/films/views-backlog-archive/views-backlog-archive.en.88e5190c.h264.mp4",
@@ -2081,6 +2215,7 @@
     "zh": {
       "title": "点开一条待办看全部",
       "description": "点开一个待办条目，负责方、里程碑、验收标准和关联的提案或会话都在里面。可以直接交给 Agent 开提案或会话。",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/views-backlog-item/views-backlog-item.zh.5ceff04f.av1.mp4",
         "h264": "https://video.hagicode.com/films/views-backlog-item/views-backlog-item.zh.5575e841.h264.mp4",
@@ -2095,6 +2230,7 @@
     "en": {
       "title": "Everything about one item",
       "description": "Open a Backlog item to see its owner, milestone, acceptance criteria and linked proposals or sessions. You can hand it to an agent as a proposal or a session.",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/views-backlog-item/views-backlog-item.en.1f2d5fe5.av1.mp4",
         "h264": "https://video.hagicode.com/films/views-backlog-item/views-backlog-item.en.5b657465.h264.mp4",
@@ -2112,6 +2248,7 @@
     "zh": {
       "title": "进度，一眼看清",
       "description": "会话一多就换个看板。经典视图把对话放在列表旁，执行流看板按阶段显示进度，操作台看板列出哪些在等你。",
+      "duration": 28,
       "landscape": {
         "av1": "https://video.hagicode.com/films/views-board/views-board.zh.37e7fe21.av1.mp4",
         "h264": "https://video.hagicode.com/films/views-board/views-board.zh.dc93cdc7.h264.mp4",
@@ -2126,6 +2263,7 @@
     "en": {
       "title": "See where work stands",
       "description": "With many sessions, switch the view. Classic keeps the chat beside the list, the flow board shows each stage, and the console board shows what is waiting for you.",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/views-board/views-board.en.178e7ca6.av1.mp4",
         "h264": "https://video.hagicode.com/films/views-board/views-board.en.724b6c4c.h264.mp4",
@@ -2143,6 +2281,7 @@
     "zh": {
       "title": "视图，按习惯来",
       "description": "会话的排序方式和是否显示归档会话可以在视图设置里定一次，各个列表都按它来。",
+      "duration": 25,
       "landscape": {
         "av1": "https://video.hagicode.com/films/views-board-settings/views-board-settings.zh.fd305769.av1.mp4",
         "h264": "https://video.hagicode.com/films/views-board-settings/views-board-settings.zh.041cfb37.h264.mp4",
@@ -2157,6 +2296,7 @@
     "en": {
       "title": "Views, your way",
       "description": "Set session sorting and whether archived sessions are shown once in view settings, and the lists follow.",
+      "duration": 24,
       "landscape": {
         "av1": "https://video.hagicode.com/films/views-board-settings/views-board-settings.en.d066b62d.av1.mp4",
         "h264": "https://video.hagicode.com/films/views-board-settings/views-board-settings.en.ea5d8c4b.h264.mp4",
@@ -2174,6 +2314,7 @@
     "zh": {
       "title": "Ctrl K 一键直达",
       "description": "按 Ctrl K 打开面板，输入布局、页面、设置或会话的名字，回车直达。前缀 @ 只看会话，> 列出全部命令。",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/views-keyboard-palette/views-keyboard-palette.zh.77c67fea.av1.mp4",
         "h264": "https://video.hagicode.com/films/views-keyboard-palette/views-keyboard-palette.zh.c41bca28.h264.mp4",
@@ -2188,6 +2329,7 @@
     "en": {
       "title": "Ctrl K opens the palette",
       "description": "Press Ctrl K, type a layout, page, setting or session name, and press Enter to go there. Start with @ to see sessions only, or > to list commands.",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/views-keyboard-palette/views-keyboard-palette.en.9c1df317.av1.mp4",
         "h264": "https://video.hagicode.com/films/views-keyboard-palette/views-keyboard-palette.en.2db1af09.h264.mp4",
@@ -2205,6 +2347,7 @@
     "zh": {
       "title": "g 加字母直接跳转",
       "description": "按 g 再按一个字母跳转页面或切换布局，两次按键间隔不超过 1.5 秒。按 ? 查看当前页面能用的快捷键。",
+      "duration": 27,
       "landscape": {
         "av1": "https://video.hagicode.com/films/views-keyboard-sequences/views-keyboard-sequences.zh.442072a1.av1.mp4",
         "h264": "https://video.hagicode.com/films/views-keyboard-sequences/views-keyboard-sequences.zh.c8703cd1.h264.mp4",
@@ -2219,6 +2362,7 @@
     "en": {
       "title": "g then a letter jumps",
       "description": "Press g and then a letter, within 1.5 seconds, to jump to a page or switch layouts. Press ? to list the shortcuts available on the current screen.",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/views-keyboard-sequences/views-keyboard-sequences.en.9f8b8258.av1.mp4",
         "h264": "https://video.hagicode.com/films/views-keyboard-sequences/views-keyboard-sequences.en.98b89767.h264.mp4",
@@ -2236,6 +2380,7 @@
     "zh": {
       "title": "一面墙盯住多个会话",
       "description": "指挥视图把多个会话按状态放在一面实时卡片墙上，等你回复的排在最前，提问直接在卡片里答。磁贴数、固定方式和布局可以在设置里定。",
+      "duration": 30,
       "landscape": {
         "av1": "https://video.hagicode.com/films/views-multi-project-command/views-multi-project-command.zh.b408b28f.av1.mp4",
         "h264": "https://video.hagicode.com/films/views-multi-project-command/views-multi-project-command.zh.e4015cfb.h264.mp4",
@@ -2250,6 +2395,7 @@
     "en": {
       "title": "One wall, many sessions",
       "description": "Command View puts many sessions on one live wall of cards, grouped by status, with the ones waiting for your reply first. Answer questions in the card, and set tile count, pinning and layout in Settings.",
+      "duration": 28,
       "landscape": {
         "av1": "https://video.hagicode.com/films/views-multi-project-command/views-multi-project-command.en.9e2859f8.av1.mp4",
         "h264": "https://video.hagicode.com/films/views-multi-project-command/views-multi-project-command.en.c0d17b44.h264.mp4",
@@ -2267,6 +2413,7 @@
     "zh": {
       "title": "哪个项目在等你",
       "description": "项目和状态组成一张矩阵，一行一个项目，一列一个状态。哪个项目在等你一眼就能找到，点开格子看会话，每行放哪些创建按钮可以自己定。",
+      "duration": 29,
       "landscape": {
         "av1": "https://video.hagicode.com/films/views-multi-project-matrix/views-multi-project-matrix.zh.6e30c1bd.av1.mp4",
         "h264": "https://video.hagicode.com/films/views-multi-project-matrix/views-multi-project-matrix.zh.001e2659.h264.mp4",
@@ -2281,6 +2428,7 @@
     "en": {
       "title": "Who is waiting for you?",
       "description": "A matrix with one row per project and one column per status shows which project is waiting for you. Open a cell to see its sessions, and choose which create buttons each row has.",
+      "duration": 28,
       "landscape": {
         "av1": "https://video.hagicode.com/films/views-multi-project-matrix/views-multi-project-matrix.en.7c552901.av1.mp4",
         "h264": "https://video.hagicode.com/films/views-multi-project-matrix/views-multi-project-matrix.en.d61ec02e.h264.mp4",
@@ -2298,6 +2446,7 @@
     "zh": {
       "title": "Haginput 开关在这里",
       "description": "Haginput 语音输入的开关在设置的“输入与效率”里。在模式里选择开启方式，选“已关闭”即可关闭。",
+      "duration": 26,
       "landscape": {
         "av1": "https://video.hagicode.com/films/voice-input-settings/voice-input-settings.zh.c71e5b11.av1.mp4",
         "h264": "https://video.hagicode.com/films/voice-input-settings/voice-input-settings.zh.0115b42a.h264.mp4",
@@ -2312,6 +2461,7 @@
     "en": {
       "title": "The Haginput switch is here",
       "description": "The Haginput voice input switch is under Input and efficiency in Settings. Choose a mode there, or pick \"Disabled\" to turn it off.",
+      "duration": 25,
       "landscape": {
         "av1": "https://video.hagicode.com/films/voice-input-settings/voice-input-settings.en.f45f29be.av1.mp4",
         "h264": "https://video.hagicode.com/films/voice-input-settings/voice-input-settings.en.75400e3b.h264.mp4",

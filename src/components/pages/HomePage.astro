@@ -128,7 +128,7 @@ const filmLink = (video: Video) => {
                   <>
                     <div class="stage-row-head">
                       <h3>{messages.topics[topic.id]} · {films(topic.films.length)}</h3>
-                      <a href={`${localePath(locale, '/videos/')}#${first.id}`}>{messages.home.allFilms}</a>
+                      <a href={localePath(locale, `/videos/topics/${topic.id}/`)}>{messages.home.allFilms}</a>
                     </div>
                     <ul class="stage-films">
                       {topic.films.map((video, index) => (

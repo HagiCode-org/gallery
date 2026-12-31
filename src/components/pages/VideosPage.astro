@@ -1,64 +1,81 @@
 ---
+// The video library: every film, or one topic's. Search and the watched marks are src/scripts/video-library.ts; the
+// topic links and the cards work without it.
 import { DEFAULT_LOCALE, SITE_NAME, type Locale } from '@/config/site';
-import VideoDialog from '@/components/site/VideoDialog.astro';
-import { formatCount } from '@/i18n/locales';
+import { formatCount, localePath } from '@/i18n/locales';
 import { messagesFor } from '@/i18n/messages';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { VIDEOS, videoLanguage } from '@/lib/videos';
+import { groupTopics, type TopicId } from '@/lib/gallery/topics';
+import { VIDEOS, formatDuration, videoLanguage } from '@/lib/videos';
 
 interface Props {
   locale?: Locale;
+  topic?: TopicId;
 }
 
-const { locale = DEFAULT_LOCALE } = Astro.props;
+const { locale = DEFAULT_LOCALE, topic } = Astro.props;
 const messages = messagesFor(locale);
 const language = videoLanguage(locale);
 const contentLang = language === 'zh' ? 'zh-CN' : 'en-US';
-const shapes = ['landscape', 'portrait'] as const;
+const topics = groupTopics(VIDEOS, [], () => undefined);
+const films = topic ? (topics.find((group) => group.id === topic)?.films ?? []) : VIDEOS;
+const heading = topic ? messages.topics[topic] : messages.videos.title;
+const pagePath = topic ? `/videos/topics/${topic}/` : '/videos/';
+const chips = [
+  { id: undefined, label: messages.videos.all },
+  ...topics.map((group) => ({ id: group.id, label: messages.topics[group.id] })),
+];
 ---
 
 <BaseLayout
-  title={`${messages.videos.title} · ${SITE_NAME}`}
+  title={`${topic ? `${heading} · ${messages.videos.title}` : heading} · ${SITE_NAME}`}
   description={messages.videos.lede}
   locale={locale}
-  pagePath="/videos/"
+  pagePath={pagePath}
 >
   <div class="videos-page">
     <header class="videos-head">
-      <h1>{messages.videos.title}</h1>
+      <h1>{heading}</h1>
       <p>{messages.videos.lede}</p>
-      <p class="videos-count">{formatCount(locale, messages.videoCount, VIDEOS.length)}</p>
+      <p class="videos-count">{formatCount(locale, messages.videoCount, films.length)}</p>
     </header>
+    <form class="video-search" role="search" data-video-search hidden>
+      <input type="search" name="q" autocomplete="off" aria-label={messages.videos.search} placeholder={messages.videos.search} />
+    </form>
+    <nav class="video-topics" aria-label={messages.home.topics}>
+      {chips.map((chip) => (
+        <a href={localePath(locale, chip.id ? `/videos/topics/${chip.id}/` : '/videos/')} aria-current={chip.id === topic ? 'page' : undefined}>
+          {chip.label}
+        </a>
+      ))}
+    </nav>
     <ul class="video-wall">
       {
-        VIDEOS.map((video, position) => {
+        films.map((video, position) => {
           const text = video[language];
-          // Without JavaScript every one of these links opens the H.264 file.
-          const player = (shape: (typeof shapes)[number]) => ({
-            href: text[shape].h264,
-            'data-video': shape,
-            'data-av1': text[shape].av1,
-            'data-poster': text[shape].poster,
-            'data-title': text.title,
-          });
+          const href = localePath(locale, `/videos/${video.id}/`);
           return (
-            <li class="video-card" id={video.id}>
-              <a class="video-poster" {...player('landscape')} aria-label={`${messages.videos.play}: ${text.title}`}>
+            <li class="video-card" id={video.id} data-video-id={video.id} data-search={`${text.title} ${text.description}`}>
+              <a class="video-poster" href={href} aria-hidden="true" tabindex="-1">
                 <img src={text.landscape.poster} width="1280" height="720" alt="" loading={position < 3 ? 'eager' : 'lazy'} decoding="async" />
-                <svg class="video-play" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+                <span class="video-time">{formatDuration(text.duration)}</span>
+                <span class="video-watched" data-watched hidden>{messages.videos.watched}</span>
               </a>
-              <h2 lang={contentLang}>{text.title}</h2>
+              <h2 lang={contentLang}>
+                <a href={href}>{text.title}</a>
+              </h2>
               <p lang={contentLang}>{text.description}</p>
-              <div class="video-shapes">
-                {shapes.map((shape) => (
-                  <a {...player(shape)} aria-label={`${messages.videos[shape]}: ${text.title}`}>{messages.videos[shape]}</a>
-                ))}
-              </div>
             </li>
           );
         })
       }
     </ul>
-    <VideoDialog close={messages.videos.close} contentLang={contentLang} />
+    <div class="video-none" data-video-none hidden>
+      <p role="status">{messages.videos.noResults}</p>
+      <button type="button" data-video-clear>{messages.videos.clear}</button>
+    </div>
   </div>
+  <script>
+    import '../../scripts/video-library.ts';
+  </script>
 </BaseLayout>

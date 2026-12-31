@@ -1,0 +1,11 @@
+---
+import VideosPage from '@/components/pages/VideosPage.astro';
+import { groupTopics, type TopicId } from '@/lib/gallery/topics';
+import { VIDEOS } from '@/lib/videos';
+
+export function getStaticPaths() {
+  return groupTopics(VIDEOS, [], () => undefined).map((topic) => ({ params: { topic: topic.id } }));
+}
+---
+
+<VideosPage topic={Astro.params.topic as TopicId} />
