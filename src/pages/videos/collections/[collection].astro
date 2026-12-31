@@ -1,0 +1,10 @@
+---
+import VideosPage from '@/components/pages/VideosPage.astro';
+import { COLLECTIONS, type CollectionId } from '@/lib/collections';
+
+export function getStaticPaths() {
+  return COLLECTIONS.map((collection) => ({ params: { collection: collection.id } }));
+}
+---
+
+<VideosPage collection={Astro.params.collection as CollectionId} />

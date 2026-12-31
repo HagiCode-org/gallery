@@ -1,3 +1,4 @@
+import type { CollectionId } from "../../lib/collections.ts"
 import type { TopicId } from "../../lib/gallery/topics.ts"
 import type { PluralForms } from "../locales.ts"
 
@@ -56,7 +57,9 @@ export interface Messages {
     readonly watched: string
     readonly loadError: string
     readonly download: string
+    readonly collections: string
   }
+  readonly collections: Readonly<Record<CollectionId, string>>
   readonly videoCount: PluralForms
   readonly images: PluralForms
   readonly albums: PluralForms

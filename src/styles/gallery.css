@@ -1450,6 +1450,46 @@
     color: var(--secondary-foreground);
   }
 
+  .video-collections {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .video-collections h2 {
+    grid-column: 1 / -1;
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .video-collections a {
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--foreground);
+    text-decoration: none;
+  }
+
+  .video-collections span {
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+  }
+
+  .video-collections a[aria-current="page"] {
+    border-color: var(--primary);
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+  }
+
+  .video-collections a:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
   .video-none {
     display: flex;
     flex-direction: column;

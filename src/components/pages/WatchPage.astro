@@ -5,6 +5,7 @@ import { DEFAULT_LOCALE, SITE_NAME, type Locale } from '@/config/site';
 import { localePath } from '@/i18n/locales';
 import { messagesFor } from '@/i18n/messages';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { COLLECTIONS, collectionFilms } from '@/lib/collections';
 import { groupTopics } from '@/lib/gallery/topics';
 import { videoStructuredData } from '@/lib/seo';
 import { AV1_TYPE, H264_TYPE, VIDEOS, formatDuration, videoLanguage, type Video } from '@/lib/videos';
@@ -28,6 +29,12 @@ const path = (film: Video) => localePath(locale, `/videos/${film.id}/`);
 const topicName = messages.topics[topic.id];
 const topicPath = `/videos/topics/${topic.id}/`;
 const shapes = ['landscape', 'portrait'] as const;
+// The topic's list, then one for each collection that holds this film. watch.ts shows the one the address asks for.
+const lists = [
+  { id: undefined, name: topicName, films: topic.films },
+  ...COLLECTIONS.map((entry) => ({ id: entry.id, name: messages.collections[entry.id], films: collectionFilms(VIDEOS, entry.films) }))
+    .filter((list) => list.films.includes(video)),
+];
 ---
 
 <BaseLayout
@@ -59,7 +66,7 @@ const shapes = ['landscape', 'portrait'] as const;
         </video>
         <div class="watch-next" data-watch-next hidden>
           <p>{messages.videos.upNext} <strong data-watch-count></strong></p>
-          <p lang={contentLang}>{next[language].title}</p>
+          <p lang={contentLang} data-watch-next-title>{next[language].title}</p>
           <div>
             <a href={`${path(next)}?autoplay=1`} data-watch-next-link>{messages.videos.playNow}</a>
             <button type="button" data-watch-cancel>{messages.videos.cancel}</button>
@@ -77,22 +84,26 @@ const shapes = ['landscape', 'portrait'] as const;
         ))}
       </div>
     </div>
-    <aside class="watch-list" aria-labelledby="watch-list-title">
-      <h2 id="watch-list-title">{topicName}</h2>
-      <ol>
-        {topic.films.map((film) => (
-          <li data-video-id={film.id}>
-            <a href={path(film)} aria-current={film === video ? 'page' : undefined}>
-              <img src={film[language].landscape.poster} width="320" height="180" alt="" loading="lazy" decoding="async" />
-              <span lang={contentLang}>{film[language].title}</span>
-              <small>
-                {formatDuration(film[language].duration)}
-                <span data-watched hidden> · {messages.videos.watched}</span>
-              </small>
-            </a>
-          </li>
-        ))}
-      </ol>
+    <aside class="watch-list">
+      {lists.map((list) => (
+        <section data-watch-list={list.id ?? ''} hidden={list.id !== undefined}>
+          <h2>{list.name}</h2>
+          <ol>
+            {list.films.map((film) => (
+              <li data-video-id={film.id}>
+                <a href={`${path(film)}${list.id ? `?list=${list.id}` : ''}`} aria-current={film === video ? 'page' : undefined}>
+                  <img src={film[language].landscape.poster} width="320" height="180" alt="" loading="lazy" decoding="async" />
+                  <span lang={contentLang}>{film[language].title}</span>
+                  <small>
+                    {formatDuration(film[language].duration)}
+                    <span data-watched hidden> · {messages.videos.watched}</span>
+                  </small>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
     </aside>
   </div>
   <script>

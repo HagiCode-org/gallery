@@ -90,6 +90,12 @@ videos:
   watched: "Gesehen"
   loadError: "Dieses Video konnte nicht geladen werden."
   download: "Videodatei öffnen"
+  collections: "Sammlungen"
+collections:
+  first-steps: "Erste Schritte"
+  daily-sessions: "Sitzungen im Alltag"
+  hands-off: "Selbst laufen lassen"
+  keep-watch: "Fortschritt und Kontingent"
 videoCount:
   one: "{{n}} Video"
   few: "{{n}} Videos"

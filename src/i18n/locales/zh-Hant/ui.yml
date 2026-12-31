@@ -90,6 +90,12 @@ videos:
   watched: "看過"
   loadError: "影片載入失敗。"
   download: "開啟影片檔案"
+  collections: "精選合集"
+collections:
+  first-steps: "第一次上手"
+  daily-sessions: "日常會話"
+  hands-off: "讓它自己做事"
+  keep-watch: "盯住進度和額度"
 videoCount:
   one: "{{n}} 支影片"
   few: "{{n}} 支影片"

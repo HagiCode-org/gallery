@@ -90,6 +90,12 @@ videos:
   watched: "視聴済み"
   loadError: "動画を読み込めませんでした。"
   download: "動画ファイルを開く"
+  collections: "おすすめ集"
+collections:
+  first-steps: "はじめての一歩"
+  daily-sessions: "日々のセッション"
+  hands-off: "任せて進める"
+  keep-watch: "進捗と利用枠"
 videoCount:
   one: "{{n}} 本の動画"
   few: "{{n}} 本の動画"

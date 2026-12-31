@@ -90,6 +90,12 @@ videos:
   watched: "시청함"
   loadError: "동영상을 불러오지 못했습니다."
   download: "동영상 파일 열기"
+  collections: "추천 모음"
+collections:
+  first-steps: "처음 시작하기"
+  daily-sessions: "일상 세션"
+  hands-off: "알아서 일하게"
+  keep-watch: "진행 상황과 사용량"
 videoCount:
   one: "동영상 {{n}}개"
   few: "동영상 {{n}}개"

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
+import { COLLECTIONS, collectionFilms } from "../../src/lib/collections.ts"
 import { VIDEOS, formatDuration } from "../../src/lib/videos.ts"
 
 void describe("feature films", () => {
@@ -14,5 +15,13 @@ void describe("feature films", () => {
 
   void it("have ids that leave the topic pages their path", () => {
     assert.ok(VIDEOS.every((video) => video.id !== "topics"))
+  })
+})
+
+void describe("collections", () => {
+  void it("list only films that exist, so none drops out unnoticed", () => {
+    for (const collection of COLLECTIONS) {
+      assert.deepEqual(collectionFilms(VIDEOS, collection.films).map((video) => video.id), [...collection.films], collection.id)
+    }
   })
 })

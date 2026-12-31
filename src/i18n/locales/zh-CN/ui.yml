@@ -90,6 +90,12 @@ videos:
   watched: "看过"
   loadError: "视频加载失败。"
   download: "打开视频文件"
+  collections: "精选合集"
+collections:
+  first-steps: "第一次上手"
+  daily-sessions: "日常会话"
+  hands-off: "让它自己干活"
+  keep-watch: "盯住进度和额度"
 videoCount:
   one: "{{n}} 条视频"
   few: "{{n}} 条视频"

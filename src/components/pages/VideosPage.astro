@@ -1,26 +1,33 @@
 ---
-// The video library: every film, or one topic's. Search and the watched marks are src/scripts/video-library.ts; the
+// The video library: every film, one topic's or one collection's. Search and the watched marks are src/scripts/video-library.ts; the
 // topic links and the cards work without it.
 import { DEFAULT_LOCALE, SITE_NAME, type Locale } from '@/config/site';
 import { formatCount, localePath } from '@/i18n/locales';
 import { messagesFor } from '@/i18n/messages';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { COLLECTIONS, collectionFilms, type CollectionId } from '@/lib/collections';
 import { groupTopics, type TopicId } from '@/lib/gallery/topics';
 import { VIDEOS, formatDuration, videoLanguage } from '@/lib/videos';
 
 interface Props {
   locale?: Locale;
   topic?: TopicId;
+  collection?: CollectionId;
 }
 
-const { locale = DEFAULT_LOCALE, topic } = Astro.props;
+const { locale = DEFAULT_LOCALE, topic, collection } = Astro.props;
 const messages = messagesFor(locale);
 const language = videoLanguage(locale);
 const contentLang = language === 'zh' ? 'zh-CN' : 'en-US';
 const topics = groupTopics(VIDEOS, [], () => undefined);
-const films = topic ? (topics.find((group) => group.id === topic)?.films ?? []) : VIDEOS;
-const heading = topic ? messages.topics[topic] : messages.videos.title;
-const pagePath = topic ? `/videos/topics/${topic}/` : '/videos/';
+const picked = COLLECTIONS.find((entry) => entry.id === collection);
+const films = picked
+  ? collectionFilms(VIDEOS, picked.films)
+  : topic
+    ? (topics.find((group) => group.id === topic)?.films ?? [])
+    : VIDEOS;
+const heading = picked ? messages.collections[picked.id] : topic ? messages.topics[topic] : messages.videos.title;
+const pagePath = picked ? `/videos/collections/${picked.id}/` : topic ? `/videos/topics/${topic}/` : '/videos/';
 const chips = [
   { id: undefined, label: messages.videos.all },
   ...topics.map((group) => ({ id: group.id, label: messages.topics[group.id] })),
@@ -28,7 +35,7 @@ const chips = [
 ---
 
 <BaseLayout
-  title={`${topic ? `${heading} · ${messages.videos.title}` : heading} · ${SITE_NAME}`}
+  title={`${topic || picked ? `${heading} · ${messages.videos.title}` : heading} · ${SITE_NAME}`}
   description={messages.videos.lede}
   locale={locale}
   pagePath={pagePath}
@@ -42,9 +49,18 @@ const chips = [
     <form class="video-search" role="search" data-video-search hidden>
       <input type="search" name="q" autocomplete="off" aria-label={messages.videos.search} placeholder={messages.videos.search} />
     </form>
+    <nav class="video-collections" aria-labelledby="video-collections-title">
+      <h2 id="video-collections-title">{messages.videos.collections}</h2>
+      {COLLECTIONS.map((entry) => (
+        <a href={localePath(locale, `/videos/collections/${entry.id}/`)} aria-current={entry.id === collection ? 'page' : undefined}>
+          <strong>{messages.collections[entry.id]}</strong>
+          <span>{formatCount(locale, messages.videoCount, entry.films.length)}</span>
+        </a>
+      ))}
+    </nav>
     <nav class="video-topics" aria-label={messages.home.topics}>
       {chips.map((chip) => (
-        <a href={localePath(locale, chip.id ? `/videos/topics/${chip.id}/` : '/videos/')} aria-current={chip.id === topic ? 'page' : undefined}>
+        <a href={localePath(locale, chip.id ? `/videos/topics/${chip.id}/` : '/videos/')} aria-current={!picked && chip.id === topic ? 'page' : undefined}>
           {chip.label}
         </a>
       ))}
@@ -53,7 +69,7 @@ const chips = [
       {
         films.map((video, position) => {
           const text = video[language];
-          const href = localePath(locale, `/videos/${video.id}/`);
+          const href = `${localePath(locale, `/videos/${video.id}/`)}${picked ? `?list=${picked.id}` : ''}`;
           return (
             <li class="video-card" id={video.id} data-video-id={video.id} data-search={`${text.title} ${text.description}`}>
               <a class="video-poster" href={href} aria-hidden="true" tabindex="-1">

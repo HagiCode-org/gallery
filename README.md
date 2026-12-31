@@ -13,7 +13,7 @@ pipeline publishes.
   (`src/lib/gallery/homeThumbs.ts`, written under `/_astro/`). Only the hero avatars album is listed for now; the other
   albums were withdrawn on 2026-12-28. Every picture on the home page opens its album at that picture: the link carries
   `#cover=<image key>`, and the album page scrolls to it and rings it once.
-- **A video library.** `/videos/` lists HagiCode's feature films with search and a page per topic. Each film has a watch
+- **A video library.** `/videos/` lists HagiCode's feature films with search, a page per topic and four hand-picked collections. Each film has a watch
   page with landscape and portrait, resume, watched marks (kept in the browser) and a countdown to the next one.
   Chinese pages show the Chinese version, every other language the English one. The
   files are on `video.hagicode.com`; without JavaScript the player and the file links still work.

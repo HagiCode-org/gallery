@@ -1,0 +1,12 @@
+---
+import VideosPage from '@/components/pages/VideosPage.astro';
+import type { Locale } from '@/config/site';
+import { PREFIXED_LOCALES } from '@/i18n/locales';
+import { COLLECTIONS, type CollectionId } from '@/lib/collections';
+
+export function getStaticPaths() {
+  return PREFIXED_LOCALES.flatMap((locale) => COLLECTIONS.map((collection) => ({ params: { locale, collection: collection.id } })));
+}
+---
+
+<VideosPage locale={Astro.params.locale as Locale} collection={Astro.params.collection as CollectionId} />

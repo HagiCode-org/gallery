@@ -90,6 +90,12 @@ videos:
   watched: "Просмотрено"
   loadError: "Не удалось загрузить это видео."
   download: "Открыть видеофайл"
+  collections: "Подборки"
+collections:
+  first-steps: "Первые шаги"
+  daily-sessions: "Сессии каждый день"
+  hands-off: "Пусть работает сам"
+  keep-watch: "Прогресс и квота"
 videoCount:
   one: "{{n}} видео"
   few: "{{n}} видео"

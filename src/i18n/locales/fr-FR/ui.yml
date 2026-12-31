@@ -90,6 +90,12 @@ videos:
   watched: "Vue"
   loadError: "Impossible de charger cette vidéo."
   download: "Ouvrir le fichier vidéo"
+  collections: "Sélections"
+collections:
+  first-steps: "Premiers pas"
+  daily-sessions: "Sessions au quotidien"
+  hands-off: "Laisser travailler"
+  keep-watch: "Avancement et quota"
 videoCount:
   one: "{{n}} vidéo"
   few: "{{n}} vidéos"

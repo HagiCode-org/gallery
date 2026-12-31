@@ -16,6 +16,21 @@ function setupWatch(root: HTMLElement, video: HTMLVideoElement): void {
   const query = new URL(location.href).searchParams
   let timer = 0
 
+  // Watching a collection: its list takes the topic's place, the next film follows it, and it ends with its last film.
+  let ends = false
+  const asked = query.get("list")
+  const list = [...root.querySelectorAll<HTMLElement>("[data-watch-list]")].find((entry) => asked && entry.dataset.watchList === asked)
+  if (list) {
+    for (const entry of root.querySelectorAll<HTMLElement>("[data-watch-list]")) entry.hidden = entry !== list
+    const following = list.querySelector("[aria-current]")?.closest("li")?.nextElementSibling?.querySelector("a")
+    if (following) {
+      const url = new URL(following.href)
+      url.searchParams.set("autoplay", "1")
+      nextLink.href = url.href
+      next.querySelector("[data-watch-next-title]")!.textContent = following.querySelector("span")?.textContent ?? ""
+    } else ends = true
+  }
+
   function sources(files: VideoFiles): void {
     video.poster = files.poster
     video.replaceChildren(
@@ -82,6 +97,7 @@ function setupWatch(root: HTMLElement, video: HTMLVideoElement): void {
     delete positions[id]
     write(POSITIONS, positions)
     markWatched()
+    if (ends) return
     let left = COUNTDOWN
     count.textContent = String(left)
     next.hidden = false
