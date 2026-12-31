@@ -91,6 +91,8 @@ videos:
   loadError: "Dieses Video konnte nicht geladen werden."
   download: "Videodatei öffnen"
   collections: "Sammlungen"
+  series: "Praxisberichte"
+  seriesLede: "Die HagiCode-Serie mit Praxisberichten und der Markenfilm."
 collections:
   first-steps: "Erste Schritte"
   daily-sessions: "Sitzungen im Alltag"

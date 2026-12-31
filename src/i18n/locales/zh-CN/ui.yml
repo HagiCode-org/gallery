@@ -91,6 +91,8 @@ videos:
   loadError: "视频加载失败。"
   download: "打开视频文件"
   collections: "精选合集"
+  series: "实战录"
+  seriesLede: "《HagiCode 实战录》系列和品牌片。"
 collections:
   first-steps: "第一次上手"
   daily-sessions: "日常会话"

@@ -91,6 +91,8 @@ videos:
   loadError: "Impossible de charger cette vidéo."
   download: "Ouvrir le fichier vidéo"
   collections: "Sélections"
+  series: "Retours d’expérience"
+  seriesLede: "La série de retours d’expérience HagiCode et le film de marque."
 collections:
   first-steps: "Premiers pas"
   daily-sessions: "Sessions au quotidien"

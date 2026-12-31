@@ -91,6 +91,8 @@ videos:
   loadError: "Não foi possível carregar este vídeo."
   download: "Abrir o arquivo de vídeo"
   collections: "Coleções"
+  series: "Na prática"
+  seriesLede: "A série HagiCode na prática e o filme da marca."
 collections:
   first-steps: "Primeiros passos"
   daily-sessions: "Sessões do dia a dia"

@@ -91,6 +91,8 @@ videos:
   loadError: "Не удалось загрузить это видео."
   download: "Открыть видеофайл"
   collections: "Подборки"
+  series: "Из практики"
+  seriesLede: "Серия практических историй HagiCode и фирменный ролик."
 collections:
   first-steps: "Первые шаги"
   daily-sessions: "Сессии каждый день"

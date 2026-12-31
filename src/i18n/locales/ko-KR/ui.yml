@@ -91,6 +91,8 @@ videos:
   loadError: "동영상을 불러오지 못했습니다."
   download: "동영상 파일 열기"
   collections: "추천 모음"
+  series: "실전 기록"
+  seriesLede: "HagiCode 실전 기록 시리즈와 브랜드 영상."
 collections:
   first-steps: "처음 시작하기"
   daily-sessions: "일상 세션"

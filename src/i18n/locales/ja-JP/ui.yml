@@ -91,6 +91,8 @@ videos:
   loadError: "動画を読み込めませんでした。"
   download: "動画ファイルを開く"
   collections: "おすすめ集"
+  series: "実践録"
+  seriesLede: "HagiCode 実践録シリーズとブランド映像。"
 collections:
   first-steps: "はじめての一歩"
   daily-sessions: "日々のセッション"

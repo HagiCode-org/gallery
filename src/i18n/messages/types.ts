@@ -58,6 +58,8 @@ export interface Messages {
     readonly loadError: string
     readonly download: string
     readonly collections: string
+    readonly series: string
+    readonly seriesLede: string
   }
   readonly collections: Readonly<Record<CollectionId, string>>
   readonly videoCount: PluralForms

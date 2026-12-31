@@ -91,6 +91,8 @@ videos:
   loadError: "This video could not be loaded."
   download: "Open the video file"
   collections: "Collections"
+  series: "Field notes"
+  seriesLede: "The HagiCode field notes series and the brand film."
 collections:
   first-steps: "First steps"
   daily-sessions: "Everyday sessions"
