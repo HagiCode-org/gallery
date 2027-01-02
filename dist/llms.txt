@@ -1,0 +1,38 @@
+# HagiCode Gallery
+
+> Watch HagiCode feature films and browse images from its img-gen pipeline. Every image shows its prompts, seed and generation details.
+
+## Overview
+
+- [HagiCode Gallery](https://gallery.hagicode.com/): Watch HagiCode feature films and browse images from its img-gen pipeline. Every image shows its prompts, seed and generation details.
+
+## Videos
+
+- [Videos](https://gallery.hagicode.com/videos/)
+- [Pick who runs each job](https://gallery.hagicode.com/videos/agent-choose-scenarios/): Proposals, HagiTasks and prompts can each have their own roster of agents. Roster members are tried first, then the system default Agent, and a fallback team takes over when none is available. You can set this from the command line too.
+- [Keep your agent CLI](https://gallery.hagicode.com/videos/agent-connect-cli/): The agent CLI you already installed and signed in to keeps working in HagiCode. See the detected CLIs, create an Agent on one of them, and send it a task. The session uses the CLI's own sign-in.
+- [Set up your own Agent](https://gallery.hagicode.com/videos/agent-create-new/): Name it, pick an AgentCLI and a model, and your Agent is ready. Effort can stay on default, and the available levels depend on the CLI and model. Open the card to change it later; edits save automatically.
+- [Pack skills into kits](https://gallery.hagicode.com/videos/agent-create-skill-kits/): Group related skills into a kit, equip it on an Agent, and kits load in order. The core kit always loads first, and for skills with the same name the earlier kit wins. Needs an agent CLI that supports built-in skills, such as GitHub Copilot or Claude Code.
+- [Many CLIs, one gateway](https://gallery.hagicode.com/videos/agent-model-provider/): Several agent CLIs can share one Magpie gateway and its model catalog. Each CLI shows its own connection state, and connected ones pick a model directly. Keeping "native" leaves a CLI on its original model source.
+- [Preflight before it starts](https://gallery.hagicode.com/videos/automation-cadence-preflight/): A preflight script runs before the task starts, and the first message is sent only when it exits with 0. Keep the script in your project, write it in Node.js, Python or Bash, and set a timeout from 1 to 300 seconds.
+- [Work that runs overnight](https://gallery.hagicode.com/videos/automation-cadence/): Cadence starts tasks on time or on events. Give a trigger a wake-up rule and gates, such as remaining quota, time since the last run, or a manual confirmation. Every firing is recorded, and a 14-day view shows what runs next.
+- [Long goals, round by round](https://gallery.hagicode.com/videos/automation-loop/): Hand a long goal to a Loop and it works in rounds. State the goal, scope and limits, and progress is kept in a ledger. Decisions that need you are listed there, and your answer goes to the next round. It pauses itself after repeated failures, after rounds with no progress, or when the goal is met.
+- [Retry a failure on schedule](https://gallery.hagicode.com/videos/automation-on-state-error-retry/): Retryable failures are retried automatically on the count and delays you set, five times by default. Each CLI can have its own schedule, for example two retries for Codex.
+- [Unfinished Sagas at a glance](https://gallery.hagicode.com/videos/automation-saga-status/): The header counts unfinished Sagas. Open it to see them grouped by project and filtered by state, with progress and open items. Click a row to go to the project; stale snapshots are marked.
+- [A system reset asks twice](https://gallery.hagicode.com/videos/cli-hagi-confirm-gates/): A system reset cannot be undone, so it asks twice. In the app you type RESET, and on the command line you pass --confirm RESET.
+
+## Albums
+
+- [Hero avatars](https://gallery.hagicode.com/albums/hero-avatars/): Avatar portraits for the hero section. 132 images
+
+## Optional
+
+- [de-DE](https://gallery.hagicode.com/de-DE/)
+- [es-ES](https://gallery.hagicode.com/es-ES/)
+- [fr-FR](https://gallery.hagicode.com/fr-FR/)
+- [ja-JP](https://gallery.hagicode.com/ja-JP/)
+- [ko-KR](https://gallery.hagicode.com/ko-KR/)
+- [pt-BR](https://gallery.hagicode.com/pt-BR/)
+- [ru-RU](https://gallery.hagicode.com/ru-RU/)
+- [zh-CN](https://gallery.hagicode.com/zh-CN/)
+- [zh-Hant](https://gallery.hagicode.com/zh-Hant/)

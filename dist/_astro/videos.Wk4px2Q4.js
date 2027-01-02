@@ -1,0 +1,1 @@
+var e=`video/mp4; codecs="av01.0.08M.10, mp4a.40.2"`,t=`video/mp4; codecs="avc1.640028, mp4a.40.2"`;export{t as n,e as t};
